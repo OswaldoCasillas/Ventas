@@ -1,848 +1,1114 @@
 [
   {
-    "product_id": "74CEF70C",
     "item": "AGUA-FRESCA-CHICA",
     "descripcion": "AGUA FRESCA Chica",
+    "stock": 0,
     "precio": 25.0,
-    "stock": 9999999999999
+    "product_id": "74CEF70C",
+    "control_stock": "0"
   },
   {
-  "item": "BEBIDA-CHAMOYADA-PEQUENA",
-  "descripcion": "BEBIDA Chamoyada Pequeña",
-  "precio": 40,
-  "product_id": "CHAM40P"
-},
-  {
-    "product_id": "9C1B04E4",
     "item": "AGUA-FRESCA-GRANDE",
     "descripcion": "AGUA FRESCA Grande",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 9999999999999
+    "product_id": "9C1B04E4",
+    "control_stock": "0"
   },
   {
-    "product_id": "1C271C39",
     "item": "BEBIDA-CHAMOYADA",
     "descripcion": "BEBIDA Chamoyada",
+    "stock": 0,
     "precio": 60.0,
-    "stock": 9999999999999
+    "product_id": "1C271C39",
+    "control_stock": "0"
   },
   {
-    "product_id": "F76E2099",
     "item": "BEBIDA-CHOCOLATE-CALIENTE",
     "descripcion": "BEBIDA Chocolate Caliente",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 9999999999999
+    "product_id": "F76E2099",
+    "control_stock": "0"
   },
   {
-    "product_id": "1DD9CEE1",
     "item": "BEBIDA-CHOCOLATE-CALIENTE-VEGANO",
     "descripcion": "BEBIDA Chocolate Caliente Vegano",
-    "precio": 40.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 45.0,
+    "product_id": "1DD9CEE1",
+    "control_stock": "0"
   },
   {
-    "product_id": "2188FC39",
     "item": "BEBIDA-FRAPUCHINO",
     "descripcion": "BEBIDA Frapuchino",
+    "stock": 0,
     "precio": 60.0,
-    "stock": 9999999999999
+    "product_id": "2188FC39",
+    "control_stock": "0"
   },
   {
-    "product_id": "CFCEA938",
     "item": "BOTANA-DORILOCOS",
     "descripcion": "BOTANA Dorilocos",
-    "precio": 50.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 55.0,
+    "product_id": "CFCEA938",
+    "control_stock": "0"
   },
   {
-    "product_id": "7E9B8EC2",
     "item": "BOTANA-PLATANITOS",
     "descripcion": "BOTANA Platanitos",
+    "stock": 0,
     "precio": 15.0,
-    "stock": 9999999999999
+    "product_id": "7E9B8EC2",
+    "control_stock": "0"
   },
   {
-    "product_id": "062CFB68",
     "item": "EXTRA-COBERTURA-CHOCOLATE",
     "descripcion": "EXTRA Cobertura Chocolate",
+    "stock": 0,
     "precio": 10.0,
-    "stock": 9999999999999
+    "product_id": "062CFB68",
+    "control_stock": "0"
   },
   {
-    "product_id": "A9581B56",
     "item": "EXTRA-COBERTURA-CON-TOPPING",
     "descripcion": "EXTRA Cobertura con Topping",
+    "stock": 0,
     "precio": 15.0,
-    "stock": 9999999999999
+    "product_id": "A9581B56",
+    "control_stock": "0"
   },
   {
-    "product_id": "7E9B8EC1",
     "item": "EXTRA-CONO",
     "descripcion": "EXTRA Cono",
+    "stock": 0,
     "precio": 5.0,
-    "stock": 9999999999999
+    "product_id": "7E9B8EC1",
+    "control_stock": "0"
   },
   {
-    "product_id": "BD4D8B7F",
     "item": "HELADO-CLASICO-DOBLE",
     "descripcion": "Helado Clasico Doble",
-    "precio": 60.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 70.0,
+    "product_id": "BD4D8B7F",
+    "control_stock": "0"
   },
   {
-    "product_id": "7968996E",
     "item": "HELADO-CLASICO-LITRO",
     "descripcion": "Helado Clasico Litro",
-    "precio": 160.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 170.0,
+    "product_id": "7968996E",
+    "control_stock": "0"
   },
   {
-    "product_id": "AA40C33B",
     "item": "HELADO-CLASICO-MEDIO-LITRO",
     "descripcion": "Helado Clasico Medio Litro",
-    "precio": 85.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 90.0,
+    "product_id": "AA40C33B",
+    "control_stock": "0"
   },
   {
-    "product_id": "9D68612D",
     "item": "HELADO-CLASICO-SENCILLO",
     "descripcion": "Helado Clasico Sencillo",
-    "precio": 35.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 40.0,
+    "product_id": "9D68612D",
+    "control_stock": "0"
   },
   {
-    "product_id": "7888486E",
     "item": "HELADO-GOURMET-DOBLE",
     "descripcion": "Helado Gourmet Doble",
-    "precio": 70.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 80.0,
+    "product_id": "7888486E",
+    "control_stock": "0"
   },
   {
-    "product_id": "28C3B90F",
     "item": "HELADO-GOURMET-LITRO",
     "descripcion": "Helado Gourmet Litro",
-    "precio": 170.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 190.0,
+    "product_id": "28C3B90F",
+    "control_stock": "0"
   },
   {
-    "product_id": "2682D29D",
     "item": "HELADO-GOURMET-MEDIO-LITRO",
     "descripcion": "Helado Gourmet Medio Litro",
-    "precio": 90.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 100.0,
+    "product_id": "2682D29D",
+    "control_stock": "0"
   },
   {
-    "product_id": "97EEAB91",
     "item": "HELADO-GOURMET-SENCILLO",
     "descripcion": "Helado Gourmet Sencillo",
-    "precio": 40.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 45.0,
+    "product_id": "97EEAB91",
+    "control_stock": "0"
   },
   {
-    "product_id": "3021BE59",
     "item": "HELADO-NIEVE-DOBLE",
     "descripcion": "Helado Nieve Doble",
-    "precio": 45.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 55.0,
+    "product_id": "3021BE59",
+    "control_stock": "0"
   },
   {
-    "product_id": "D6B795F8",
     "item": "HELADO-NIEVE-LITRO",
     "descripcion": "Helado Nieve Litro",
+    "stock": 0,
     "precio": 150.0,
-    "stock": 9999999999999
+    "product_id": "D6B795F8",
+    "control_stock": "0"
   },
   {
-    "product_id": "7081D5FB",
     "item": "HELADO-NIEVE-MEDIO-LITRO",
     "descripcion": "Helado Nieve Medio Litro",
-    "precio": 75.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 80.0,
+    "product_id": "7081D5FB",
+    "control_stock": "0"
   },
   {
-    "product_id": "641AA19F",
     "item": "HELADO-NIEVE-SENCILLO",
     "descripcion": "Helado Nieve Sencillo",
-    "precio": 25.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "641AA19F",
+    "control_stock": "0"
   },
   {
-    "product_id": "93BBD957",
     "item": "HELADO-SIN-AZUCAR-DOBLE",
     "descripcion": "Helado Sin Azucar Doble",
-    "precio": 75.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 90.0,
+    "product_id": "93BBD957",
+    "control_stock": "0"
   },
   {
-    "product_id": "9DC9D6D6",
     "item": "HELADO-SIN-AZUCAR-LITRO",
     "descripcion": "Helado Sin Azucar Litro",
-    "precio": 180.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 200.0,
+    "product_id": "9DC9D6D6",
+    "control_stock": "0"
   },
   {
-    "product_id": "DA2364A6",
     "item": "HELADO-SIN-AZUCAR-MEDIO-LITRO",
     "descripcion": "Helado Sin Azucar Medio Litro",
-    "precio": 95.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 110.0,
+    "product_id": "DA2364A6",
+    "control_stock": "0"
   },
   {
-    "product_id": "9E69701A",
     "item": "HELADO-SIN-AZUCAR-SENCILLO",
     "descripcion": "Helado Sin Azucar Sencillo",
-    "precio": 45.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 50.0,
+    "product_id": "9E69701A",
+    "control_stock": "0"
   },
   {
-    "product_id": "D7361A46",
     "item": "MALTEADA-CLASICA",
     "descripcion": "MALTEADA Clasica",
-    "precio": 65.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 75.0,
+    "product_id": "D7361A46",
+    "control_stock": "0"
   },
   {
-    "product_id": "F63212B1",
+    "item": "BEBIDA-CHAMOYADA-PEQUENA",
+    "descripcion": "BEBIDA Chamoyada Pequeña",
+    "stock": 0,
+    "precio": 40.0,
+    "product_id": "CHAM40P",
+    "control_stock": "0"
+  },
+  {
     "item": "MALTEADA-GOURMET",
     "descripcion": "MALTEADA Gourmet",
-    "precio": 70.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 80.0,
+    "product_id": "F63212B1",
+    "control_stock": "0"
   },
   {
-    "product_id": "8E1F2139",
     "item": "MALTEADA-SIN-AZUCAR",
     "descripcion": "MALTEADA Sin Azucar",
-    "precio": 75.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 85.0,
+    "product_id": "8E1F2139",
+    "control_stock": "0"
   },
   {
-    "product_id": "6D8A2D50",
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "precio": 25.0,
-    "stock": 39
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "6D8A2D50",
+    "control_stock": "1"
   },
   {
-    "product_id": "81CEF3B7",
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "precio": 25.0,
-    "stock": 49
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "81CEF3B7",
+    "control_stock": "1"
   },
   {
-    "product_id": "K2F6E9F9",
     "item": "PALETA-AGUA-GUANABANA",
     "descripcion": "PALETA AGUA Guanabana",
-    "precio": 25.0,
-    "stock": 19
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "K2F6E9F9",
+    "control_stock": "1"
   },
   {
-    "product_id": "F2E6E9F9",
     "item": "PALETA-AGUA-GUAYABA",
     "descripcion": "PALETA AGUA Guayaba",
-    "precio": 25.0,
-    "stock": 36
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "F2E6E9F9",
+    "control_stock": "1"
   },
   {
-    "product_id": "FRTO8948",
     "item": "PALETA-AGUA-KIWI",
     "descripcion": "PALETA AGUA Kiwi",
-    "precio": 25.0,
-    "stock": 2
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "FRTO8948",
+    "control_stock": "1"
   },
   {
-    "product_id": "FFFB8948",
     "item": "PALETA-AGUA-LIMON",
     "descripcion": "PALETA AGUA Limon",
-    "precio": 25.0,
-    "stock": 30
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "FFFB8948",
+    "control_stock": "1"
   },
   {
-    "product_id": "3D2B18C9",
     "item": "PALETA-AGUA-MANDARINA",
     "descripcion": "PALETA AGUA Mandarina",
-    "precio": 25.0,
-    "stock": 22
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "3D2B18C9",
+    "control_stock": "1"
   },
   {
-    "product_id": "6263D0A1",
     "item": "PALETA-AGUA-MANGO",
     "descripcion": "PALETA AGUA Mango",
-    "precio": 25.0,
-    "stock": 55
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "6263D0A1",
+    "control_stock": "1"
   },
   {
-    "product_id": "4E1A8D0F",
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "precio": 25.0,
-    "stock": 21
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "4E1A8D0F",
+    "control_stock": "1"
   },
   {
-    "product_id": "5A40D3E3",
     "item": "PALETA-AGUA-MELON",
     "descripcion": "PALETA AGUA Melon",
-    "precio": 25.0,
-    "stock": 15
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "5A40D3E3",
+    "control_stock": "1"
   },
   {
-    "product_id": "BFE88BE3",
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "precio": 25.0,
-    "stock": 10
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "BFE88BE3",
+    "control_stock": "1"
   },
   {
-    "product_id": "746FF175",
     "item": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
     "descripcion": "PALETA AGUA PREMIUM Frutos Rojos",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 31
+    "product_id": "746FF175",
+    "control_stock": "1"
   },
   {
-    "product_id": "BBF0DD66",
     "item": "PALETA-AGUA-PREMIUM-LIMON-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Limon-Chamoy",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 11
+    "product_id": "BBF0DD66",
+    "control_stock": "1"
   },
   {
-    "product_id": "331268B8",
     "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Mango-Chamoy",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 18
+    "product_id": "331268B8",
+    "control_stock": "1"
   },
   {
-    "product_id": "331378B8",
     "item": "PALETA-AGUA-PREMIUM-PICAFRESA",
     "descripcion": "PALETA AGUA PREMIUM Picafresa",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 57
+    "product_id": "331378B8",
+    "control_stock": "1"
   },
   {
-    "product_id": "431378B8",
     "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
     "descripcion": "PALETA AGUA PREMIUM Picapanda",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 38
+    "product_id": "431378B8",
+    "control_stock": "1"
   },
   {
-    "product_id": "BFE99BE3",
     "item": "PALETA-AGUA-PREMIUM-PINA-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Pina-Chamoy",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 4
+    "product_id": "BFE99BE3",
+    "control_stock": "1"
   },
   {
-    "product_id": "430P78B8",
     "item": "PALETA-AGUA-PREMIUM-PULPARINDO",
     "descripcion": "PALETA AGUA PREMIUM Pulparindo",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 30
+    "product_id": "430P78B8",
+    "control_stock": "1"
   },
   {
-    "product_id": "BFE99PL3",
     "item": "PALETA-AGUA-PREMIUM-SANDIA-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Sandia-Chamoy",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 33
+    "product_id": "BFE99PL3",
+    "control_stock": "1"
   },
   {
-    "product_id": "21BFA58F",
     "item": "PALETA-AGUA-SANDIA",
     "descripcion": "PALETA AGUA Sandia",
-    "precio": 25.0,
-    "stock": 42
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "21BFA58F",
+    "control_stock": "1"
   },
   {
-    "product_id": "98C5FF9E",
     "item": "PALETA-AGUA-TAMARINDO",
     "descripcion": "PALETA AGUA Tamarindo",
-    "precio": 25.0,
-    "stock": 14
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "98C5FF9E",
+    "control_stock": "1"
   },
   {
-    "product_id": "27D27C45",
     "item": "PALETA-AGUA-UVA",
     "descripcion": "PALETA AGUA Uva",
-    "precio": 25.0,
-    "stock": 35
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "27D27C45",
+    "control_stock": "1"
   },
   {
-    "product_id": "B4564A9B",
     "item": "PALETA-AGUA-ZAPOTE",
     "descripcion": "PALETA AGUA Zapote",
-    "precio": 25.0,
-    "stock": 46
+    "stock": 0,
+    "precio": 30.0,
+    "product_id": "B4564A9B",
+    "control_stock": "1"
   },
   {
-    "product_id": "BJK64A9B",
     "item": "PALETA-ALCOHOL-PERLA-NEGRA",
     "descripcion": "PALETA ALCOHOL Perla Negra",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 0
+    "product_id": "BJK64A9B",
+    "control_stock": "1"
   },
   {
-    "product_id": "BJK6PPLB",
     "item": "PALETA-ALCOHOL-PINA-COLADA",
     "descripcion": "PALETA ALCOHOL Pina Colada",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 0
+    "product_id": "BJK6PPLB",
+    "control_stock": "1"
   },
   {
-    "product_id": "BJK345LB",
     "item": "PALETA-ALCOHOL-TEQUILA",
     "descripcion": "PALETA ALCOHOL Tequila",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 25
+    "product_id": "BJK345LB",
+    "control_stock": "1"
   },
   {
-    "product_id": "EBCA445D",
     "item": "PALETA-CREMA-ALGODON",
     "descripcion": "PALETA CREMA Algodon",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 23
+    "product_id": "EBCA445D",
+    "control_stock": "1"
   },
   {
-    "product_id": "D24145B9",
     "item": "PALETA-CREMA-ARROZ",
     "descripcion": "PALETA CREMA Arroz",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 19
+    "product_id": "D24145B9",
+    "control_stock": "1"
   },
   {
-    "product_id": "0F878660",
     "item": "PALETA-CREMA-BESO-DE-ANGEL",
     "descripcion": "PALETA CREMA Beso de Angel",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 9
+    "product_id": "0F878660",
+    "control_stock": "1"
   },
   {
-    "product_id": "13A74508",
     "item": "PALETA-CREMA-CAPUCHINO",
     "descripcion": "PALETA CREMA Capuchino",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 34
+    "product_id": "13A74508",
+    "control_stock": "1"
   },
   {
-    "product_id": "053D0623",
     "item": "PALETA-CREMA-CHICLE",
     "descripcion": "PALETA CREMA Chicle",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 33
+    "product_id": "053D0623",
+    "control_stock": "1"
   },
   {
-    "product_id": "3D836156",
     "item": "PALETA-CREMA-CHOCOLATE",
     "descripcion": "PALETA CREMA Chocolate",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 9
+    "product_id": "3D836156",
+    "control_stock": "1"
   },
   {
-    "product_id": "7B6778AE",
     "item": "PALETA-CREMA-COCO",
     "descripcion": "PALETA CREMA Coco",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 60
+    "product_id": "7B6778AE",
+    "control_stock": "1"
   },
   {
-    "product_id": "C8A28FAC",
     "item": "PALETA-CREMA-DURAZNOS-CON-CREMA",
     "descripcion": "PALETA CREMA Duraznos con Crema",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 27
+    "product_id": "C8A28FAC",
+    "control_stock": "1"
   },
   {
-    "product_id": "03C761CC",
     "item": "PALETA-CREMA-FRESA-CON-CREMA",
     "descripcion": "PALETA CREMA Fresa con Crema",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 20
+    "product_id": "03C761CC",
+    "control_stock": "1"
   },
   {
-    "product_id": "03C761EC",
     "item": "PALETA-CREMA-FRESA-CREMA",
     "descripcion": "PALETA CREMA Fresa Crema",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 16
+    "product_id": "03C761EC",
+    "control_stock": "1"
   },
   {
-    "product_id": "07A7670E",
     "item": "PALETA-CREMA-MAMEY",
     "descripcion": "PALETA CREMA Mamey",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 25
+    "product_id": "07A7670E",
+    "control_stock": "1"
   },
   {
-    "product_id": "07A7679E",
     "item": "PALETA-CREMA-MAZAPAN",
     "descripcion": "PALETA CREMA Mazapan",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 29
+    "product_id": "07A7679E",
+    "control_stock": "1"
   },
   {
-    "product_id": "97A7679E",
     "item": "PALETA-CREMA-MENTA-CHOCOLATE",
     "descripcion": "PALETA CREMA Menta con Chocolate",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 50
+    "product_id": "97A7679E",
+    "control_stock": "1"
   },
   {
-    "product_id": "02298874",
     "item": "PALETA-CREMA-OREO",
     "descripcion": "PALETA CREMA Oreo",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 25
+    "product_id": "02298874",
+    "control_stock": "1"
   },
   {
-    "product_id": "7B72DC7E",
     "item": "PALETA-CREMA-PAY-DE-LIMON",
     "descripcion": "PALETA CREMA Pay de Limon",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 15
+    "product_id": "7B72DC7E",
+    "control_stock": "1"
   },
   {
-    "product_id": "71F27465",
     "item": "PALETA-CREMA-PREMIUM-BAILEYS",
     "descripcion": "PALETA CREMA PREMIUM Baileys",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 15
+    "product_id": "71F27465",
+    "control_stock": "1"
   },
   {
-    "product_id": "6AD82AE1",
     "item": "PALETA-CREMA-PREMIUM-CAJETA",
     "descripcion": "PALETA CREMA PREMIUM Cajeta",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 34
+    "product_id": "6AD82AE1",
+    "control_stock": "1"
   },
   {
-    "product_id": "884118CA",
     "item": "PALETA-CREMA-PREMIUM-CHONGOS",
     "descripcion": "PALETA CREMA PREMIUM Chongos",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 11
+    "product_id": "884118CA",
+    "control_stock": "1"
   },
   {
-    "product_id": "516E1BCF",
     "item": "PALETA-CREMA-PREMIUM-FERRERO",
     "descripcion": "PALETA CREMA PREMIUM Ferrero",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 13
+    "product_id": "516E1BCF",
+    "control_stock": "1"
   },
   {
-    "product_id": "2CF84FBA",
     "item": "PALETA-CREMA-PREMIUM-KAHLUA",
     "descripcion": "PALETA CREMA PREMIUM Kahlua",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 11
+    "product_id": "2CF84FBA",
+    "control_stock": "1"
   },
   {
-    "product_id": "2CF72FBA",
     "item": "PALETA-CREMA-PREMIUM-MOCTEZUMA",
     "descripcion": "PALETA CREMA PREMIUM Moctezuma",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 12
+    "product_id": "2CF72FBA",
+    "control_stock": "1"
   },
   {
-    "product_id": "92CFB2A5",
     "item": "PALETA-CREMA-PREMIUM-NUEZ",
     "descripcion": "PALETA CREMA PREMIUM Nuez",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 32
+    "product_id": "92CFB2A5",
+    "control_stock": "1"
   },
   {
-    "product_id": "92CFB2A5",
     "item": "PALETA-CREMA-PREMIUM-NUTELLA",
     "descripcion": "PALETA CREMA PREMIUM Nutella",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 21
+    "product_id": "92CFB2A5",
+    "control_stock": "1"
   },
   {
-    "product_id": "F6F917A9",
     "item": "PALETA-CREMA-PREMIUM-PINON",
     "descripcion": "PALETA CREMA PREMIUM Pinon",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 13
+    "product_id": "F6F917A9",
+    "control_stock": "1"
   },
   {
-    "product_id": "E4F287A9",
     "item": "PALETA-CREMA-PREMIUM-PISTACHE",
     "descripcion": "PALETA CREMA PREMIUM Pistache",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 35
+    "product_id": "E4F287A9",
+    "control_stock": "1"
   },
   {
-    "product_id": "02298024",
     "item": "PALETA-CREMA-PREMIUM-QUESO",
     "descripcion": "PALETA CREMA PREMIUM Queso",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 23
+    "product_id": "02298024",
+    "control_stock": "1"
   },
   {
-    "product_id": "000CCCFD",
     "item": "PALETA-CREMA-PREMIUM-QUESO-CON-ZARZAMORA",
     "descripcion": "PALETA CREMA PREMIUM Queso con Zarzamora",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 18
+    "product_id": "000CCCFD",
+    "control_stock": "1"
   },
   {
-    "product_id": "216G1BCF",
     "item": "PALETA-CREMA-PREMIUM-RAFFAELLO",
     "descripcion": "PALETA CREMA PREMIUM Raffaello",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 13
+    "product_id": "216G1BCF",
+    "control_stock": "1"
   },
   {
-    "product_id": "92BA8FD0",
     "item": "PALETA-CREMA-PREMIUM-RON-CON-PASAS",
     "descripcion": "PALETA CREMA PREMIUM Ron con Pasas",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 18
+    "product_id": "92BA8FD0",
+    "control_stock": "1"
   },
   {
-    "product_id": "05833dE3",
     "item": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
     "descripcion": "PALETA CREMA PREMIUM Selva Blanca",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 50
+    "product_id": "05833dE3",
+    "control_stock": "1"
   },
   {
-    "product_id": "05833CE3",
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
     "descripcion": "PALETA CREMA PREMIUM Selva Negra",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 24
+    "product_id": "05833CE3",
+    "control_stock": "1"
   },
   {
-    "product_id": "3A0CCE07",
     "item": "PALETA-CREMA-PREMIUM-SNICKERS",
     "descripcion": "PALETA CREMA PREMIUM Snickers",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 18
+    "product_id": "3A0CCE07",
+    "control_stock": "1"
   },
   {
-    "product_id": "6DF1F449",
     "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
     "descripcion": "PALETA CREMA PREMIUM Vino Tinto",
+    "stock": 0,
     "precio": 40.0,
-    "stock": 7
+    "product_id": "6DF1F449",
+    "control_stock": "1"
   },
   {
-    "product_id": "ACF8DA00",
     "item": "PALETA-CREMA-ROMPOPE",
     "descripcion": "PALETA CREMA Rompope",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 29
+    "product_id": "ACF8DA00",
+    "control_stock": "1"
   },
   {
-    "product_id": "05908024",
     "item": "PALETA-CREMA-SALTED-CARAMEL",
     "descripcion": "PALETA CREMA Salted Caramel",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 29
+    "product_id": "05908024",
+    "control_stock": "1"
   },
   {
-    "product_id": "866B8AED",
     "item": "PALETA-CREMA-TARO",
     "descripcion": "PALETA CREMA Taro",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 34
+    "product_id": "866B8AED",
+    "control_stock": "1"
   },
   {
-    "product_id": "866K9AED",
     "item": "PALETA-CREMA-TRIX",
     "descripcion": "PALETA CREMA Trix",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 9
+    "product_id": "866K9AED",
+    "control_stock": "1"
   },
   {
-    "product_id": "F6AEC245",
     "item": "PALETA-CREMA-VAINILLA",
     "descripcion": "PALETA CREMA Vainilla",
+    "stock": 0,
     "precio": 35.0,
-    "stock": 31
+    "product_id": "F6AEC245",
+    "control_stock": "1"
   },
   {
-    "product_id": "MINIAGUA6",
     "item": "PALETA-MINI-MINI-AGUA",
     "descripcion": "PALETA MINI Mini Agua",
-    "precio": 6.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 7.0,
+    "product_id": "MINIAGUA6",
+    "control_stock": "1"
   },
   {
-    "product_id": "C371ED50",
     "item": "PALETA-MINI-MINI-ALCOHOL",
     "descripcion": "PALETA MINI Mini Alcohol",
+    "stock": 0,
     "precio": 10.0,
-    "stock": 9999999999999
+    "product_id": "C371ED50",
+    "control_stock": "1"
   },
   {
-    "product_id": "C371ED40",
     "item": "PALETA-MINI-MINI-CREMA",
     "descripcion": "PALETA MINI Mini Crema",
-    "precio": 8.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 10.0,
+    "product_id": "C371ED40",
+    "control_stock": "1"
   },
   {
-    "product_id": "D189174D",
     "item": "PALETA-MINI-MINI-SIN-AZUCAR",
     "descripcion": "PALETA MINI Sin Azucar",
-    "precio": 10.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 12.0,
+    "product_id": "D189174D",
+    "control_stock": "1"
   },
   {
-    "product_id": "68DJ885D",
     "item": "PALETA-SIN-AZUCAR-CAJETA",
     "descripcion": "PALETA SIN AZUCAR Cajeta",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 41
+    "product_id": "68DJ885D",
+    "control_stock": "1"
   },
   {
-    "product_id": "68DJ808D",
     "item": "PALETA-SIN-AZUCAR-CAPUCHINO",
     "descripcion": "PALETA SIN AZUCAR Capuchino",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 25
+    "product_id": "68DJ808D",
+    "control_stock": "1"
   },
   {
-    "product_id": "03390F0A",
     "item": "PALETA-SIN-AZUCAR-CHOCOLATE",
     "descripcion": "PALETA SIN AZUCAR Chocoketo",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 34
+    "product_id": "03390F0A",
+    "control_stock": "1"
   },
   {
-    "product_id": "03400F0A",
     "item": "PALETA-SIN-AZUCAR-CHOCOLATE-CON-FRESA",
     "descripcion": "PALETA Chocofresa",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 42
+    "product_id": "03400F0A",
+    "control_stock": "1"
   },
   {
-    "product_id": "68D4185D",
     "item": "PALETA-SIN-AZUCAR-COCO",
     "descripcion": "PALETA SIN AZUCAR Cocoketo",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 16
+    "product_id": "68D4185D",
+    "control_stock": "1"
   },
   {
-    "product_id": "0935F20F",
     "item": "PALETA-SIN-AZUCAR-FERRERO",
     "descripcion": "PALETA SIN AZUCAR Ferreroketo",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 23
+    "product_id": "0935F20F",
+    "control_stock": "1"
   },
   {
-    "product_id": "498B2E60",
     "item": "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
     "descripcion": "PALETA SIN AZUCAR Fresa-Chamoy",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 35
+    "product_id": "498B2E60",
+    "control_stock": "1"
   },
   {
-    "product_id": "EE158D68",
     "item": "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
     "descripcion": "PALETA SIN AZUCAR Ketofrutos",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 11
+    "product_id": "EE158D68",
+    "control_stock": "1"
   },
   {
-    "product_id": "68DDFR5D",
     "item": "PALETA-SIN-AZUCAR-GROSELLA",
     "descripcion": "PALETA SIN AZUCAR Grosella",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 28
+    "product_id": "68DDFR5D",
+    "control_stock": "1"
   },
   {
-    "product_id": "68DHRT5D",
     "item": "PALETA-SIN-AZUCAR-GUANABANA",
     "descripcion": "PALETA SIN AZUCAR Guanabana",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 42
+    "product_id": "68DHRT5D",
+    "control_stock": "1"
   },
   {
-    "product_id": "6B274D02",
     "item": "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
     "descripcion": "PALETA SIN AZUCAR Limon-Chamoy",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 16
+    "product_id": "6B274D02",
+    "control_stock": "1"
   },
   {
-    "product_id": "6B908D02",
     "item": "PALETA-SIN-AZUCAR-LIMON-MENTA",
     "descripcion": "PALETA SIN AZUCAR Limon-Menta",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 47
+    "product_id": "6B908D02",
+    "control_stock": "1"
   },
   {
-    "product_id": "43F5B285",
     "item": "PALETA-SIN-AZUCAR-MAMEY",
     "descripcion": "PALETA SIN AZUCAR Mamey",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 33
+    "product_id": "43F5B285",
+    "control_stock": "1"
   },
   {
-    "product_id": "DC109062",
     "item": "PALETA-SIN-AZUCAR-MANGO",
     "descripcion": "PALETA SIN AZUCAR Mango",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 28
+    "product_id": "DC109062",
+    "control_stock": "1"
   },
   {
-    "product_id": "CD42C696",
     "item": "PALETA-SIN-AZUCAR-MAZAPAN",
     "descripcion": "PALETA SIN AZUCAR Mazapan",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 17
+    "product_id": "CD42C696",
+    "control_stock": "1"
   },
   {
-    "product_id": "CD98C696",
     "item": "PALETA-SIN-AZUCAR-MENTA",
     "descripcion": "PALETA SIN AZUCAR Menta",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 51
+    "product_id": "CD98C696",
+    "control_stock": "1"
   },
   {
-    "product_id": "24E6A7FD",
     "item": "PALETA-SIN-AZUCAR-NUEZ",
     "descripcion": "PALETA SIN AZUCAR Nuez",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 49
+    "product_id": "24E6A7FD",
+    "control_stock": "1"
   },
   {
-    "product_id": "F797E587",
     "item": "PALETA-SIN-AZUCAR-PINON",
     "descripcion": "PALETA SIN AZUCAR Pinon",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 28
+    "product_id": "F797E587",
+    "control_stock": "1"
   },
   {
-    "product_id": "66B31F3E",
     "item": "PALETA-SIN-AZUCAR-PISTACHE",
     "descripcion": "PALETA Pistaketo",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 52
+    "product_id": "66B31F3E",
+    "control_stock": "1"
   },
   {
-    "product_id": "6A09314A",
     "item": "PALETA-SIN-AZUCAR-VAINILLA",
     "descripcion": "PALETA SIN AZUCAR Vainilla",
+    "stock": 0,
     "precio": 45.0,
-    "stock": 41
+    "product_id": "6A09314A",
+    "control_stock": "1"
   },
   {
-    "product_id": "6A3513FD",
     "item": "PALETAS-PERRO",
     "descripcion": "Paletas para Perro",
+    "stock": 0,
     "precio": 30.0,
-    "stock": 129
+    "product_id": "6A3513FD",
+    "control_stock": "1"
   },
   {
-    "product_id": "3B6B12C9",
     "item": "POSTRE-DANONINO-GRANDE",
     "descripcion": "POSTRE Danonino Grande",
-    "precio": 30.0,
-    "stock": 9999999999999
+    "stock": 0,
+    "precio": 25.0,
+    "product_id": "3B6B12C9",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-NIEVE-MEGA-CONO",
+    "descripcion": "Helado Nieve Mega Cono",
+    "stock": 0,
+    "precio": 45.0,
+    "product_id": "47A0575ACBBB",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-NIEVE-MEGA-DOBLE",
+    "descripcion": "Helado Nieve Mega Doble",
+    "stock": 0,
+    "precio": 75.0,
+    "product_id": "FEB919A6E2D0",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-CLASICO-MEGA-CONO",
+    "descripcion": "Helado Clasico Mega Cono",
+    "stock": 0,
+    "precio": 60.0,
+    "product_id": "01BFF574735B",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-CLASICO-MEGA-DOBLE",
+    "descripcion": "Helado Clasico Mega Doble",
+    "stock": 0,
+    "precio": 90.0,
+    "product_id": "E6321A32DF03",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-GOURMET-MEGA-CONO",
+    "descripcion": "Helado Gourmet Mega Cono",
+    "stock": 0,
+    "precio": 70.0,
+    "product_id": "CBE5D728917B",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-GOURMET-MEGA-DOBLE",
+    "descripcion": "Helado Gourmet Mega Doble",
+    "stock": 0,
+    "precio": 100.0,
+    "product_id": "BDE00DF9AB6B",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-SIN-AZUCAR-MEGA-CONO",
+    "descripcion": "Helado Sin Azucar Mega Cono",
+    "stock": 0,
+    "precio": 75.0,
+    "product_id": "A9F98CD59BEE",
+    "control_stock": "0"
+  },
+  {
+    "item": "HELADO-SIN-AZUCAR-MEGA-DOBLE",
+    "descripcion": "Helado Sin Azucar Mega Doble",
+    "stock": 0,
+    "precio": 110.0,
+    "product_id": "81652E6692F2",
+    "control_stock": "0"
+  },
+  {
+    "item": "PALETA-MINI-MINI-PERRO",
+    "descripcion": "Paleta mini para perro",
+    "stock": 0,
+    "precio": 10.0,
+    "product_id": "F43A13346EEB",
+    "control_stock": "1"
+  },
+  {
+    "item": "PALETA-CREMA-CIRUELA",
+    "descripcion": "Paleta de crema Ciruela",
+    "stock": 0,
+    "precio": 35.0,
+    "product_id": "8D1F092D6A9D",
+    "control_stock": "1"
+  },
+  {
+    "item": "PALETA-CREMA-FRESA",
+    "descripcion": "Paleta de crema Fresa",
+    "stock": 0,
+    "precio": 35.0,
+    "product_id": "395F0CAA414F",
+    "control_stock": "1"
+  },
+  {
+    "item": "POSTRE-DANONINO-COBERTURA",
+    "descripcion": "Danonino con cobertura",
+    "stock": 0,
+    "precio": 35.0,
+    "product_id": "620D92E6398D",
+    "control_stock": "0"
+  },
+  {
+    "item": "FLOTANTE-NIEVE",
+    "descripcion": "Helado flotante Nieve",
+    "stock": 0,
+    "precio": 50.0,
+    "product_id": "A84158599304",
+    "control_stock": "0"
+  },
+  {
+    "item": "FLOTANTE-CLASICO",
+    "descripcion": "Helado flotante Clásico",
+    "stock": 0,
+    "precio": 60.0,
+    "product_id": "5CE77B072FF9",
+    "control_stock": "0"
+  },
+  {
+    "item": "FLOTANTE-GOURMET",
+    "descripcion": "Helado flotante Gourmet",
+    "stock": 0,
+    "precio": 65.0,
+    "product_id": "1746F94593AB",
+    "control_stock": "0"
+  },
+  {
+    "item": "FLOTANTE-SIN-AZUCAR",
+    "descripcion": "Helado flotante Sin azúcar",
+    "stock": 0,
+    "precio": 70.0,
+    "product_id": "36286B067C30",
+    "control_stock": "0"
+  },
+  {
+    "item": "PALETA-SIN-AZUCAR-FRESA",
+    "descripcion": "Paleta de agua sin azúcar Fresa",
+    "stock": 0,
+    "precio": 45.0,
+    "product_id": "C6CBCB39C217",
+    "control_stock": "1"
+  },
+  {
+    "item": "PALETA-SIN-AZUCAR-LIMON",
+    "descripcion": "Paleta de agua sin azúcar Limón",
+    "stock": 0,
+    "precio": 45.0,
+    "product_id": "AB5EBA03BB22",
+    "control_stock": "1"
   }
 ]

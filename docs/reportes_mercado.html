@@ -23,6 +23,7 @@
     table{width:100%;border-collapse:collapse;margin-top:8px} th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     .right{text-align:right} .empty{padding:22px;text-align:center;color:var(--muted)}
   </style>
+<link rel="stylesheet" href="reports-mobile.css">
 </head>
 <body>
 <div class="wrap">
@@ -69,7 +70,7 @@ function parseCSV(text){ const rows=[]; let row=[]; let cur=''; let q=false;
 function normalizeSales(rows){ return rows.filter(r => (r.status || 'activa') === 'activa' || !r.status).map(r => ({
   txn_id:r.txn_id||'', fecha:r.fecha||'', item:r.item||'', cantidad:Number(r.cantidad||0), precio_unit:Number(r.precio_unit||0), importe:Number(r.importe||0), issue:r.issue||'', metodo_pago:r.metodo_pago||'efectivo', descripcion:r.descripcion||r.item||'', notas:r.notas||''
 }));}
-function groupByTxn(rows){ const map=new Map(); for(const r of rows){ const key=r.txn_id||`issue-${r.issue}`; if(!map.has(key)) map.set(key,{txn_id:key, fecha:r.fecha, issue:r.issue, metodo_pago:r.metodo_pago, notas:r.notas, items:[], total:0, unidades:0}); const g=map.get(key); g.items.push(r); g.total+=r.importe; g.unidades+=r.cantidad; if(!g.fecha&&r.fecha) g.fecha=r.fecha; if(!g.issue&&r.issue) g.issue=r.issue; } return Array.from(map.values()).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'') || (b.txn_id||'').localeCompare(a.txn_id||''));}
+function groupByTxn(rows){ const map=new Map(); for(const r of rows){ const key=r.issue?`issue-${String(r.issue).replace(/\/$/,'').split('/').pop()}`:r.txn_id; if(!map.has(key)) map.set(key,{txn_id:r.txn_id||key, fecha:r.fecha, issue:r.issue, metodo_pago:r.metodo_pago, notas:r.notas, items:[], total:0, unidades:0}); const g=map.get(key); g.items.push(r); g.total+=r.importe; g.unidades+=r.cantidad; if(!g.fecha&&r.fecha) g.fecha=r.fecha; if(!g.issue&&r.issue) g.issue=r.issue; } return Array.from(map.values()).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'') || (b.txn_id||'').localeCompare(a.txn_id||''));}
 function payload(group, scope){ return encodeURIComponent(JSON.stringify({ scope, fecha:group.fecha||'', txn_id:group.txn_id||'', issue:group.issue||'', metodo_pago:group.metodo_pago||'', items:group.items.map(i=>({item:i.item, descripcion:i.descripcion, cantidad:i.cantidad, precio:i.precio_unit})) })); }
 function downloadText(filename, text){ const blob=new Blob([text],{type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000); }
 function buildPaletasCSV(rows){ const sales=normalizeSales(rows); const totals=new Map(); for(const r of sales) totals.set(r.item,(totals.get(r.item)||0)+Number(r.cantidad||0)); const lines=['SKU,NOMBRE,CANTIDAD']; for(const [sku,name] of PALETAS_ORDEN) lines.push(`"${sku.replace(/"/g,'""')}","${name.replace(/"/g,'""')}",${totals.get(sku)||0}`); return lines.join('\n'); }
