@@ -57,6 +57,11 @@ def export_sales_views(df: pd.DataFrame, base_dir: Path) -> None:
     write_csv(out, base_dir / "ventas_detalle.csv")
 
     dates = [d for d in sorted(out["fecha"].dropna().unique().tolist()) if str(d) and str(d) != "nan"]
+    daily = base_dir / "diario"
+    if daily.exists():
+        for old in daily.glob("????-??-??-ventas.csv"):
+            if old.name[:-11] not in dates:
+                old.unlink()
     for d in dates:
         write_csv(out[out["fecha"] == d].copy(), base_dir / "diario" / f"{d}-ventas.csv")
 
@@ -98,3 +103,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

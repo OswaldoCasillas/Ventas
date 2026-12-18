@@ -1,0 +1,275 @@
+"""Process v2 movements as an optimistic, atomic Git transaction."""
+import csv
+import copy
+import hashlib
+import json
+import os
+import re
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+DOCS = ROOT / "docs"
+FILES = {
+    "normal": ("inventory.csv", "sales.csv"),
+    "mercado": ("inventory_mercado.csv", "sales_mercado.csv"),
+}
+SALE_FIELDS = "txn_id fecha item cantidad precio_unit importe issue metodo_pago source_id descripcion status correction_ref notas".split()
+INV_FIELDS = "item descripcion stock precio product_id control_stock".split()
+MOV_FIELDS = "fecha item cantidad issue source_id descripcion".split()
+TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion"}
+
+class Invalid(ValueError):
+    pass
+
+def read_csv(name):
+    p = DATA / name
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+def write_csv(path, rows, fields):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fields, extrasaction="ignore", lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+
+def integer(value, positive=False):
+    if isinstance(value, bool) or not re.fullmatch(r"-?\d+", str(value)):
+        raise Invalid("Cantidad entera requerida")
+    n = int(value)
+    if abs(n) > 10**12 or (positive and n <= 0):
+        raise Invalid("Cantidad fuera de rango")
+    return n
+
+def money(value):
+    try:
+        n = Decimal(str(value))
+        if not n.is_finite() or not 0 <= n <= 1000000 or n != n.quantize(Decimal(".01")):
+            raise Invalid("Precio inválido")
+        return n.quantize(Decimal(".01"))
+    except (InvalidOperation, ValueError):
+        raise Invalid("Precio inválido")
+
+def issue_number(value):
+    return str(value).strip().rstrip("/").split("/")[-1]
+
+def load_state():
+    return {name: read_csv(name) for name in [
+        "inventory.csv", "inventory_mercado.csv", "sales.csv", "sales_mercado.csv",
+        "production.csv", "transfer_mercado.csv"]}
+
+def process(state, p, number):
+    typ, scope = p.get("type"), p.get("scope")
+    if typ not in TYPES or scope not in FILES:
+        raise Invalid("Tipo o sucursal inválida")
+    try:
+        if date.fromisoformat(p["fecha"]).isoformat() != p["fecha"]:
+            raise ValueError()
+    except (KeyError, ValueError, TypeError):
+        raise Invalid("Fecha inválida")
+    txn = p["client_txn_id"]
+    inv_name, sale_name = FILES[scope]
+    inv, sales = state[inv_name], state[sale_name]
+    lookup = {r["item"]: r for r in inv}
+    if len(lookup) != len(inv):
+        raise Invalid("Inventario tiene SKU duplicados; requiere revisión")
+    def row(sku):
+        if sku not in lookup:
+            raise Invalid("SKU no existe: " + str(sku))
+        return lookup[sku]
+    def tracked(r):
+        return str(r.get("control_stock", "1")) != "0"
+    def change(r, delta):
+        if not tracked(r):
+            return
+        try:
+            before = int(r["stock"])
+        except (ValueError, TypeError):
+            raise Invalid("Stock no entero: " + r["item"])
+        after = before + delta
+        if after < 0:
+            raise Invalid("Stock insuficiente: " + r["item"])
+        r["stock"] = str(after)
+    notes = str(p.get("notas", ""))[:500]
+    payment = p.get("metodo_pago")
+    original = []
+    if typ in {"correccion", "cancelacion"}:
+        ref = issue_number(p.get("issue_ref", ""))
+        if not ref.isdigit() or not notes.strip():
+            raise Invalid("Folio original y motivo obligatorios")
+        original = [r for r in sales if issue_number(r.get("issue", "")) == ref and r.get("status", "") in ("", "activa")]
+        if not original:
+            raise Invalid("Venta original no encontrada o ya revertida")
+        if any(r.get("metodo_pago") == "merma" for r in original):
+            raise Invalid("No se puede corregir una merma como venta")
+        for r in original:
+            change(row(r["item"]), integer(r["cantidad"], True))
+            r["status"] = "cancelada" if typ == "cancelacion" else "corregida"
+            r["correction_ref"] = str(number)
+        p = dict(p, fecha=original[0]["fecha"])
+        if typ == "cancelacion":
+            return {"total": "0.00", "unidades": 0}
+    if typ == "ajuste":
+        if not notes.strip():
+            raise Invalid("Motivo obligatorio")
+        r = row(p.get("sku"))
+        if not tracked(r):
+            raise Invalid("Este SKU no tiene control de stock")
+        valor = integer(p.get("valor"))
+        if p.get("modo") == "set":
+            if valor < 0:
+                raise Invalid("Stock final negativo")
+            r["stock"] = str(valor)
+        elif p.get("modo") == "delta":
+            change(r, valor)
+        else:
+            raise Invalid("Modo inválido")
+        return {"stock": r["stock"], "sku": r["item"]}
+    items = p.get("items")
+    if not isinstance(items, list) or not 1 <= len(items) <= 200:
+        raise Invalid("Agrega productos")
+    if typ in {"venta", "correccion"} and payment not in {"efectivo", "tarjeta", "transferencia"}:
+        raise Invalid("Método de pago inválido")
+    if typ == "abasto" and scope != "normal":
+        raise Invalid("El abasto sale del inventario general")
+    total, units = Decimal("0"), 0
+    for i, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise Invalid("Producto inválido")
+        sku = item.get("item")
+        r = row(sku)
+        qty = integer(item.get("cantidad"), True)
+        units += qty
+        base = dict(fecha=p["fecha"], item=sku, cantidad=qty, issue=str(number), source_id=f"client:{txn}#{i}", descripcion=r.get("descripcion", sku))
+        if typ in {"venta", "merma", "correccion"}:
+            price = Decimal("0") if typ == "merma" else money(item.get("precio"))
+            change(r, -qty)
+            total += price * qty
+            sales.append(dict(base, txn_id=txn, precio_unit=str(price), importe=f"{price*qty:.2f}", metodo_pago="merma" if typ == "merma" else payment, status="activa", correction_ref=str(p.get("issue_ref", "")), notas=notes))
+        elif typ == "produccion":
+            if not tracked(r):
+                raise Invalid("Este SKU no tiene control de stock")
+            change(r, qty)
+            state["production.csv"].append(base)
+        elif typ == "abasto":
+            dst = next((x for x in state["inventory_mercado.csv"] if x["item"] == sku), None)
+            if dst is None:
+                raise Invalid("SKU no existe en Mercado: " + sku)
+            if not tracked(r) or not tracked(dst):
+                raise Invalid("El traslado requiere stock controlado en ambas sucursales")
+            change(r, -qty)
+            change(dst, qty)
+            state["transfer_mercado.csv"].append(base)
+    return {"total": f"{total:.2f}", "unidades": units}
+
+def api(path, method="GET", body=None):
+    req = Request("https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + path,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization":"Bearer "+os.environ["GITHUB_TOKEN"], "Accept":"application/vnd.github+json", "User-Agent":"nicecream-movements"}, method=method)
+    with urlopen(req, timeout=25) as res:
+        return json.load(res)
+
+def open_issues():
+    for page in range(1, 1001):
+        batch = api(f"/issues?state=open&sort=created&direction=asc&per_page=100&page={page}")
+        yield from (i for i in batch if not i.get("pull_request"))
+        if len(batch) < 100:
+            return
+    raise RuntimeError("Límite de paginación alcanzado")
+
+def receipts():
+    f = DOCS / "movimientos.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+def candidates():
+    for issue in open_issues():
+        if issue.get("user", {}).get("login") != os.environ.get("POS_ISSUE_AUTHOR", "OswaldoCasillas"):
+            continue
+        try:
+            p = json.loads(issue.get("body") or "")
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(p, dict) or p.get("version") != 2:
+            continue
+        txn = p.get("client_txn_id")
+        if not isinstance(txn, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{16,120}", txn):
+            continue
+        yield issue, p
+
+def digest(p):
+    return hashlib.sha256(json.dumps(p, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+def run():
+    state, ledger = load_state(), receipts()
+    changed = False
+    for issue, p in candidates():
+        n = issue["number"]
+        txn = p["client_txn_id"]
+        if txn in ledger:
+            continue
+        # Copy explicitly: rejected multi-item movements leave NO partial mutation.
+        proposed = copy.deepcopy(state)
+        receipt = {"issue": n, "type": p.get("type"), "scope": p.get("scope"), "fecha": p.get("fecha"), "hash": digest(p), "payload": p}
+        try:
+            details = process(proposed, p, n)
+        except Invalid as e:
+            receipt.update(status="rechazado", detail=str(e))
+        else:
+            state = proposed
+            receipt.update(status="confirmado", **details)
+        ledger[txn] = receipt
+        receipt_dir = DOCS / "recibos"
+        receipt_dir.mkdir(exist_ok=True)
+        (receipt_dir / (txn + ".json")).write_text(json.dumps(receipt, ensure_ascii=False)+"\n")
+        changed = True
+    if not changed:
+        return
+    for name, rows in state.items():
+        fields = INV_FIELDS if name.startswith("inventory") else SALE_FIELDS if name.startswith("sales") else MOV_FIELDS
+        write_csv(DATA / name, rows, fields)
+    # Update published stock / catalog in the same commit as the ledger.
+    for scope, (inv_name, _) in FILES.items():
+        rows = state[inv_name]
+        target = DOCS / ("mercado/inventario_actual.csv" if scope == "mercado" else "inventario_actual.csv")
+        write_csv(target, rows, INV_FIELDS)
+        menu_path = DOCS / ("menu_mercado.json" if scope == "mercado" else "menu.json")
+        # Inventory is authoritative; keep catalog metadata when available.
+        old = {x["item"]: x for x in json.loads(menu_path.read_text())}
+        menu = []
+        for r in rows:
+            menu.append(dict(old.get(r["item"], {}), **r))
+            menu[-1]["stock"] = int(r["stock"])
+            menu[-1]["precio"] = float(r["precio"] or 0)
+        menu_path.write_text(json.dumps(menu, ensure_ascii=False, indent=2)+"\n")
+    report = {"generated_at": date.today().isoformat()}
+    for tag,scope in (("general","normal"),("mercado","mercado")):
+        rows=state[FILES[scope][0]]
+        report[tag+"_items"]=len(rows)
+        report[tag+"_stock_total"]=sum(int(r["stock"]) for r in rows if str(r.get("control_stock","1"))!="0")
+    (DOCS/"report.json").write_text(json.dumps(report,indent=2)+"\n")
+    write_csv(ROOT/"inventory.csv",state["inventory.csv"],INV_FIELDS)
+    (DOCS / "movimientos.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2)+"\n")
+
+def close_confirmed():
+    ledger = receipts()
+    for issue, p in candidates():
+        r = ledger.get(p["client_txn_id"])
+        if not r:
+            continue
+        matching = r["hash"] == digest(p)
+        msg = ("Movimiento " + r["status"] + ". Folio original #" + str(r["issue"])) if matching else "ID reutilizado con contenido diferente: NO aplicado."
+        api(f"/issues/{issue['number']}/comments", "POST", {"body": msg})
+        api(f"/issues/{issue['number']}", "PATCH", {"state":"closed"})
+
+if __name__ == "__main__":
+    import sys
+    if "--close" in sys.argv:
+        close_confirmed()
+    else:
+        run()
