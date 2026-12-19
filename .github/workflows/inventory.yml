@@ -3,6 +3,12 @@ on:
   issues:
     types: [opened]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - docs/**
+      - scripts/**
+      - .github/workflows/inventory.yml
   schedule:
     - cron: '*/5 * * * *'
 permissions:
@@ -14,6 +20,8 @@ jobs:
   process:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    outputs:
+      publish: ${{ steps.movements.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,6 +31,7 @@ jobs:
           python-version: '3.11'
       - run: pip install pandas
       - name: Apply and publish atomically
+        id: movements
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           POS_ISSUE_AUTHOR: ${{ vars.POS_ISSUE_AUTHOR || 'OswaldoCasillas' }}
@@ -44,9 +53,34 @@ jobs:
             fi
             git commit -m "chore: publish verified inventory movements"
             if git push origin HEAD:main; then
+              echo "publish=true" >> "$GITHUB_OUTPUT"
               python scripts/movements.py --close
               exit 0
             fi
             sleep $((n * 2))
           done
           exit 1
+  pages:
+    needs: process
+    if: github.ref == 'refs/heads/main' && (needs.process.outputs.publish == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: nicecream-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deployment
