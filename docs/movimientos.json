@@ -233,5 +233,68 @@
     "status": "confirmado",
     "stock": "10000",
     "sku": "PALETA-MINI-MINI-PERRO"
+  },
+  "a7e3929d-c32b-4f7a-a562-a4810a105f97": {
+    "issue": 448,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "04cc0d1669dc7a1ef5e9afeb705f4edaf51ee55c6fb0329904d94ce9f1f3fa6b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "a7e3929d-c32b-4f7a-a562-a4810a105f97",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-AGUA",
+      "modo": "delta",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-AGUA"
+  },
+  "1ae0a97b-6893-49e5-9c0a-ab7994afd2f1": {
+    "issue": 449,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "f73d22a25532756986494e49931585ebd9db5da585fa587cc93ed75128f5cd70",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "1ae0a97b-6893-49e5-9c0a-ab7994afd2f1",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-ALCOHOL",
+      "modo": "delta",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-ALCOHOL"
+  },
+  "0b2c0a86-b149-4aec-83d8-a61c0e3ab8c1": {
+    "issue": 450,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "0da8ccf887587548355e5d3e7bb3a00bb83be7a23f59110b3dc52dca2e38b34c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "0b2c0a86-b149-4aec-83d8-a61c0e3ab8c1",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-CREMA",
+      "modo": "delta",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-CREMA"
   }
 }
