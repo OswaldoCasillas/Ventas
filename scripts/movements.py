@@ -66,7 +66,8 @@ def load_state():
 
 def process(state, p, number):
     typ, scope = p.get("type"), p.get("scope")
-    if typ not in TYPES or scope not in FILES:
+    initial = typ == "inventario_inicial"
+    if not initial and (typ not in TYPES or scope not in FILES):
         raise Invalid("Tipo o sucursal inválida")
     try:
         if date.fromisoformat(p["fecha"]).isoformat() != p["fecha"]:
@@ -74,6 +75,28 @@ def process(state, p, number):
     except (KeyError, ValueError, TypeError):
         raise Invalid("Fecha inválida")
     txn = p["client_txn_id"]
+    # One-time owner-authorized opening count. The ledger prevents replays,
+    # and the worker commits both branches as one atomic transaction.
+    if initial:
+        if (scope != "ambos" or txn != "inicio-stock-40-20261219-v1"
+                or p["fecha"] != "2026-12-19" or p.get("valor") != 40
+                or not str(p.get("notas", "")).strip()):
+            raise Invalid("Carga inicial no autorizada")
+        changes, summary = [], {}
+        for branch, (inv_file, _) in FILES.items():
+            rows = state[inv_file]
+            if len({r["item"] for r in rows}) != len(rows):
+                raise Invalid("SKU duplicado en " + branch)
+            tracked_rows = [r for r in rows if str(r.get("control_stock", "1")) != "0"]
+            expected = {"normal": 94, "mercado": 92}[branch]
+            if len(tracked_rows) != expected:
+                raise Invalid("Cambió el catálogo de " + branch + "; requiere revisión")
+            for r in tracked_rows:
+                before = integer(r["stock"])
+                changes.append({"scope": branch, "sku": r["item"], "antes": before, "despues": 40})
+                r["stock"] = "40"
+            summary[branch] = {"productos": len(tracked_rows), "unidades": len(tracked_rows)*40}
+        return {"stock_inicial": 40, "sucursales": summary, "ajustes": changes}
     inv_name, sale_name = FILES[scope]
     inv, sales = state[inv_name], state[sale_name]
     lookup = {r["item"]: r for r in inv}
@@ -273,3 +296,4 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
+
