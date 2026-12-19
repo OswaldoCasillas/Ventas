@@ -44,5 +44,68 @@
     "status": "confirmado",
     "stock": "10000000",
     "sku": "PALETA-MINI-MINI-AGUA"
+  },
+  "68f166d6-610a-4f26-a88f-f2818819b3d0": {
+    "issue": 438,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "531bf3f3b61548290486d8ed322129367d42eb4e86ab50f0f7694fc886dab726",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "68f166d6-610a-4f26-a88f-f2818819b3d0",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-ALCOHOL",
+      "modo": "delta",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-ALCOHOL"
+  },
+  "b07ba1ab-5b1c-4162-b3e9-f26b62f2215e": {
+    "issue": 439,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "5d969173c3d32dcc91e79a5360f19b685b55bec0d7873c15609d8d5790c4c5a7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "b07ba1ab-5b1c-4162-b3e9-f26b62f2215e",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-CREMA",
+      "modo": "delta",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-CREMA"
+  },
+  "79da3819-7cce-47dd-a4e0-b92bac6c5588": {
+    "issue": 440,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "3df9ed3886c4e765ebc2858e62824b6537d3fed52ccca06978a6222621b4a9c5",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "79da3819-7cce-47dd-a4e0-b92bac6c5588",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-MINI-MINI-SIN-AZUCAR",
+      "modo": "delta",
+      "valor": 100000
+    },
+    "status": "confirmado",
+    "stock": "100000",
+    "sku": "PALETA-MINI-MINI-SIN-AZUCAR"
   }
 }

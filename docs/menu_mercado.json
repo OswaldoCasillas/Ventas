@@ -586,7 +586,7 @@
   {
     "item": "PALETA-MINI-MINI-ALCOHOL",
     "descripcion": "PALETA MINI Mini Alcohol",
-    "stock": 0,
+    "stock": 10000,
     "precio": 10.0,
     "product_id": "C371ED50",
     "control_stock": "1"
@@ -594,7 +594,7 @@
   {
     "item": "PALETA-MINI-MINI-CREMA",
     "descripcion": "PALETA MINI Mini Crema",
-    "stock": 0,
+    "stock": 10000,
     "precio": 10.0,
     "product_id": "C371ED40",
     "control_stock": "1"
@@ -602,7 +602,7 @@
   {
     "item": "PALETA-MINI-MINI-SIN-AZUCAR",
     "descripcion": "PALETA MINI Sin Azucar",
-    "stock": 0,
+    "stock": 100000,
     "precio": 10.0,
     "product_id": "D189174D",
     "control_stock": "1"
