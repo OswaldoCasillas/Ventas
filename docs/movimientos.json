@@ -191,5 +191,47 @@
     "status": "confirmado",
     "stock": "10000",
     "sku": "PALETA-MINI-MINI-SIN-AZUCAR"
+  },
+  "d054d2d4-0d52-440b-98e3-a051594e9833": {
+    "issue": 446,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "49e00e53b59cfc1cb842dc329a782adfc91bcd54740156f04bbd8c682b54e0d0",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "d054d2d4-0d52-440b-98e3-a051594e9833",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-SIN-AZUCAR",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-SIN-AZUCAR"
+  },
+  "c078b399-c5d0-4f9c-b730-a0b44531accc": {
+    "issue": 447,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "3360050336c65d7c72f2ad353290ae9d965f766aa402dd974b5cb069d9e0ea4c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c078b399-c5d0-4f9c-b730-a0b44531accc",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-PERRO",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-PERRO"
   }
 }
