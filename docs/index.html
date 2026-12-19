@@ -6,14 +6,15 @@
 <meta name="theme-color" content="#173e58">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>NiceCream · Caja</title>
-<link rel="stylesheet" href="pos.css">
+<link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
 <script src="pos.js?v=20261219b" defer></script>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
 <main>
-<section class="intro"><div><p class="eyebrow">Punto de venta</p><h1>Operación diaria</h1></div><div style="display:grid;gap:6px;justify-items:end"><span id="connection" class="connection" style="max-width:none">Sin verificar</span><a href="resumen_dia.html" style="font-size:13px;font-weight:700;white-space:nowrap">Resumen del día →</a></div></section>
+<section class="intro"><div><p class="eyebrow">NiceCream · Punto de venta</p><h1>Operación diaria</h1></div><span id="connection" class="connection">Sin verificar</span></section>
+<nav class="quick-nav" aria-label="Accesos directos"><a href="resumen_dia.html"><span class="quick-icon" aria-hidden="true">▤</span><strong>Resumen</strong></a><a href="inventarios.html"><span class="quick-icon" aria-hidden="true">▦</span><strong>Inventarios</strong></a><a href="precios.html"><span class="quick-icon" aria-hidden="true">$</span><strong>Precios</strong></a></nav>
 <nav class="tabs" aria-label="Módulos"><button data-tab="sale" class="active">Caja</button><button data-tab="history">Movimientos <span id="pendingCount"></span></button><button data-tab="reports">Consultas</button></nav>
 <section id="sale">
 <div class="scope"><label>Sucursal<select id="scope"><option value="normal">General</option><option value="mercado">Mercado</option></select></label><label>Movimiento<select id="type"><option value="venta">Venta</option><option value="merma">Merma / regalo</option><option value="produccion">Producción</option><option value="abasto">Abasto a Mercado</option><option value="ajuste">Ajuste de inventario</option><option value="correccion">Corregir venta</option><option value="cancelacion">Cancelar venta</option></select></label></div>
@@ -31,9 +32,10 @@
 <button id="jumpCart" type="button" hidden>Ver ticket</button>
 </section>
 <section id="history" hidden><div class="panel"><div class="panel-head"><h2>Movimientos de este dispositivo</h2><button id="refresh" class="subtle">Actualizar</button></div><p class="hint">Los movimientos recibidos se comprueban automáticamente. Reintenta solo si el envío quedó sin confirmar.</p><div id="receipts"></div></div></section>
-<section id="reports" hidden><div class="panel"><h2>Consultar datos</h2><div class="links"><a href="resumen_dia.html">Resumen del día · ambas sucursales</a><a href="ventas.html">Ventas generales</a><a href="reportes_mercado.html">Ventas Mercado</a><a href="inventario.html">Inventario general</a><a href="inventario_mercado.html">Inventario Mercado</a><a href="inventario_total.html">Inventario total</a><a href="reporte.html">Reporte general</a></div><p class="hint">Los reportes publicados pueden tardar algunos minutos después de confirmar un movimiento.</p></div></section>
+<section id="reports" hidden><div class="panel"><h2>Consultas y administración</h2><div class="report-groups"><section><h3>Ventas</h3><div class="links"><a href="resumen_dia.html">Resumen del día <span>→</span></a><a href="ventas.html">Ventas General <span>→</span></a><a href="reportes_mercado.html">Ventas Mercado <span>→</span></a><a href="reporte.html">Reporte histórico <span>→</span></a></div></section><section><h3>Existencias y catálogo</h3><div class="links"><a href="inventario.html">Inventario General <span>→</span></a><a href="inventario_mercado.html">Inventario Mercado <span>→</span></a><a href="inventario_total.html">Inventario total <span>→</span></a><a href="precios.html">Modificar precios <span>→</span></a></div></section></div><p class="hint">Las consultas se actualizan después de confirmar cada movimiento.</p></div></section>
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
 
 
