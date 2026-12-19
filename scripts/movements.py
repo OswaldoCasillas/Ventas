@@ -20,7 +20,7 @@ FILES = {
 SALE_FIELDS = "txn_id fecha item cantidad precio_unit importe issue metodo_pago source_id descripcion status correction_ref notas".split()
 INV_FIELDS = "item descripcion stock precio product_id control_stock".split()
 MOV_FIELDS = "fecha item cantidad issue source_id descripcion".split()
-TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion"}
+TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos"}
 
 class Invalid(ValueError):
     pass
@@ -138,6 +138,37 @@ def process(state, p, number):
         p = dict(p, fecha=original[0]["fecha"])
         if typ == "cancelacion":
             return {"total": "0.00", "unidades": 0}
+    if typ == "alta_dorilocos":
+        # One-time owner-requested catalogue addition; never touches sales or stock.
+        if (scope != "mercado" or txn != "alta-dorilocos-mercado-20261219-v1"
+                or p.get("sku") != "BOTANA-DORILOCOS" or p.get("precio") != 60 or not notes.strip()):
+            raise Invalid("Alta de catálogo no autorizada")
+        sku = "BOTANA-DORILOCOS"
+        if sku in lookup:
+            r = row(sku)
+            if tracked(r):
+                raise Invalid("Dorilocos no debe controlar existencias")
+            before = r["precio"]
+            r["precio"] = "60.00"
+        else:
+            source = next((r for r in state["inventory.csv"] if r["item"] == sku), None)
+            if source is None or tracked(source):
+                raise Invalid("Dorilocos General no disponible o tiene control de existencias")
+            r = dict(source, stock="0", precio="60.00", control_stock="0")
+            inv.append(r)
+            before = None
+        return {"sku": sku, "precio_anterior": before, "precio": "60.00"}
+    if typ == "precio":
+        if not notes.strip():
+            raise Invalid("Motivo obligatorio")
+        r = row(p.get("sku"))
+        previous = money(r["precio"])
+        expected = money(p.get("precio_anterior"))
+        value = money(p.get("precio"))
+        if previous != expected and previous != value:
+            raise Invalid("El precio cambió mientras editabas. Recarga y vuelve a verificar.")
+        r["precio"] = f"{value:.2f}"
+        return {"sku": r["item"], "precio_anterior": f"{previous:.2f}", "precio": r["precio"]}
     if typ == "ajuste":
         if not notes.strip():
             raise Invalid("Motivo obligatorio")
@@ -296,4 +327,5 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
+
 
