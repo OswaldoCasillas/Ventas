@@ -15,6 +15,7 @@
     .chipbar{display:flex;gap:6px;overflow:auto;margin:8px 0} .chip{padding:8px 10px;border:1px solid #d1d5db;border-radius:999px;background:#fff;cursor:pointer;font-weight:700;white-space:nowrap} .chip.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
     table{width:100%;border-collapse:collapse;font-size:12px} th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top} .sku{font-size:10px;color:var(--muted)}
   </style>
+<link rel="stylesheet" href="reports-mobile.css">
 </head>
 <body>
   <div class="card">
@@ -49,7 +50,7 @@
     function normalizeText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-_/]/g," ").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();}
     function getCategoryOf(sku){const parts=String(sku||"").split("-"); if(parts.length>=3){const c=`${parts[0]}-${parts[1]}-${parts[2]}`; if(CAT_LABELS[c]) return c;} if(parts.length>=2){const c=`${parts[0]}-${parts[1]}`; if(CAT_LABELS[c]) return c;} return "EXTRA";}
     async function fetchJSON(url){const r=await fetch(url+"?_="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(`${r.status} ${url}`); return r.json();}
-    function normalizeProduct(raw){const item=String(raw?.item||"").trim(); const descripcion=String(raw?.descripcion||"").trim(); if(!item) return null; const bad=["<<<<<<<","=======",">>>>>>>","Updated upstream","Stashed changes"]; if(bad.some(x => `${item} ${descripcion}`.includes(x))) return null; return {item,descripcion,stock:Number(raw?.stock||0),precio:Number(raw?.precio||0),product_id:String(raw?.product_id||"").trim()};}
+    function normalizeProduct(raw){const item=String(raw?.item||"").trim(); const descripcion=String(raw?.descripcion||"").trim(); if(!item) return null; const bad=["<<<<<<<","=======",">>>>>>>","Updated upstream","Stashed changes"]; if(bad.some(x => `${item} ${descripcion}`.includes(x))) return null; return {item,descripcion,stock:Number(raw?.stock||0),precio:Number(raw?.precio||0),product_id:String(raw?.product_id||"").trim(),control_stock:String(raw?.control_stock??"1")};}
     async function loadMenu(){
       try {
         const one = (await fetchJSON(SRC1)).map(normalizeProduct).filter(Boolean);
@@ -84,7 +85,7 @@
     }
     function syncChips(){document.querySelectorAll(".chip").forEach(btn=>btn.classList.toggle("active", btn.dataset.cat===FILTER_CATEGORY));}
     function filteredRows(){const q=normalizeText(document.getElementById("search").value); const terms=q?q.split(" ").filter(Boolean):[]; return MENU.filter(r=>{ if(FILTER_CATEGORY!=="ALL"&&getCategoryOf(r.item)!==FILTER_CATEGORY)return false; if(!terms.length)return true; const hay=normalizeText(`${r.item} ${r.descripcion}`); return terms.every(t=>hay.includes(t)); }).sort((a,b)=>a.descripcion.localeCompare(b.descripcion));}
-    function render(){const rows=filteredRows(); document.getElementById("tbody").innerHTML=rows.map(r=>`<tr><td>${r.item}<div class="sku">${r.product_id||""}</div></td><td>${r.descripcion||""}</td><td>${Number(r.stock||0)}</td><td>$${Number(r.precio||0).toFixed(2)}</td><td>${CAT_LABELS[getCategoryOf(r.item)]||getCategoryOf(r.item)}</td></tr>`).join(""); document.getElementById("count").textContent=String(rows.length); document.getElementById("stockTotal").textContent=String(rows.reduce((s,r)=>s+Number(r.stock||0),0)); document.getElementById("status").textContent=rows.length?"Inventario cargado.":"No hay datos para ese filtro.";}
+    function render(){const rows=filteredRows(); document.getElementById("tbody").innerHTML=rows.map(r=>`<tr><td>${r.item}<div class="sku">${r.product_id||""}</div></td><td>${r.descripcion||""}</td><td>${String(r.control_stock)==="0"?"Sin control":Number(r.stock||0)}</td><td>$${Number(r.precio||0).toFixed(2)}</td><td>${CAT_LABELS[getCategoryOf(r.item)]||getCategoryOf(r.item)}</td></tr>`).join(""); document.getElementById("count").textContent=String(rows.length); document.getElementById("stockTotal").textContent=String(rows.reduce((s,r)=>s+Number(r.stock||0),0)); document.getElementById("status").textContent=rows.length?"Inventario cargado.":"No hay datos para ese filtro.";}
     function downloadCSV(){const rows=filteredRows(); const header=["item","descripcion","stock","precio","product_id"]; const csv=[header.join(",")].concat(rows.map(r=>[r.item,`"${String(r.descripcion||"").replaceAll('"','""')}"`,Number(r.stock||0),Number(r.precio||0),r.product_id||""].join(","))).join("\n"); const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="inventario_total.csv"; a.click(); URL.revokeObjectURL(a.href);}
     document.getElementById("search").addEventListener("input", render);
     document.getElementById("reload").onclick = loadMenu;
@@ -93,3 +94,4 @@
   </script>
 </body>
 </html>
+
