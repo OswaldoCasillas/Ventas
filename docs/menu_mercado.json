@@ -578,7 +578,7 @@
   {
     "item": "PALETA-MINI-MINI-AGUA",
     "descripcion": "PALETA MINI Mini Agua",
-    "stock": 10000000,
+    "stock": 10000,
     "precio": 10.0,
     "product_id": "MINIAGUA6",
     "control_stock": "1"
@@ -602,7 +602,7 @@
   {
     "item": "PALETA-MINI-MINI-SIN-AZUCAR",
     "descripcion": "PALETA MINI Sin Azucar",
-    "stock": 100000,
+    "stock": 10000,
     "precio": 10.0,
     "product_id": "D189174D",
     "control_stock": "1"

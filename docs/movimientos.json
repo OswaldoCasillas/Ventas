@@ -107,5 +107,89 @@
     "status": "confirmado",
     "stock": "100000",
     "sku": "PALETA-MINI-MINI-SIN-AZUCAR"
+  },
+  "760df646-bf5b-41d4-a068-3a9b82a75696": {
+    "issue": 443,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "0c0838de557ab3bdaafe48b0056574e0f9604864db4266694641f0f70f1e3952",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "760df646-bf5b-41d4-a068-3a9b82a75696",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-ALCOHOL",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-ALCOHOL"
+  },
+  "5ecfab56-5fbb-494f-8bae-921766ac6274": {
+    "issue": 442,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "0d8fe1077738b189bb152d61e9479b99e773645f491b8fceecb3de5db46d3911",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5ecfab56-5fbb-494f-8bae-921766ac6274",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-AGUA",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-AGUA"
+  },
+  "e7dc9b7f-64e6-4dd5-8910-e9d066954073": {
+    "issue": 444,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "b067360fa1bee6a2f1cbca5744a21295e6be3f8afcaf39888ae264fcac27935e",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "e7dc9b7f-64e6-4dd5-8910-e9d066954073",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-CREMA",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-CREMA"
+  },
+  "07b38eca-a098-4a8f-a06e-74e944cd88e5": {
+    "issue": 445,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "277c567d2f58dea482e1ea5b6a2454e42618bb95a4d789184b4cd2ea908e3b57",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "07b38eca-a098-4a8f-a06e-74e944cd88e5",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-MINI-MINI-SIN-AZUCAR",
+      "modo": "set",
+      "valor": 10000
+    },
+    "status": "confirmado",
+    "stock": "10000",
+    "sku": "PALETA-MINI-MINI-SIN-AZUCAR"
   }
 }
