@@ -578,7 +578,7 @@
   {
     "item": "PALETA-MINI-MINI-AGUA",
     "descripcion": "PALETA MINI Mini Agua",
-    "stock": 0,
+    "stock": 10000000,
     "precio": 10.0,
     "product_id": "MINIAGUA6",
     "control_stock": "1"

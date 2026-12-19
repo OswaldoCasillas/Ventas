@@ -23,5 +23,26 @@
     },
     "status": "rechazado",
     "detail": "Stock insuficiente: PALETA-MINI-MINI-AGUA"
+  },
+  "d6e2bd19-7eef-4b69-990d-f03a2df26d54": {
+    "issue": 437,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "71dccd136ae2779731aca872860f35c34a48aac4019dc6455b1aaed654c3fe87",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "d6e2bd19-7eef-4b69-990d-f03a2df26d54",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "Producción minis",
+      "sku": "PALETA-MINI-MINI-AGUA",
+      "modo": "set",
+      "valor": 10000000
+    },
+    "status": "confirmado",
+    "stock": "10000000",
+    "sku": "PALETA-MINI-MINI-AGUA"
   }
 }
