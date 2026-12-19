@@ -1,1 +1,27 @@
-{}
+{
+  "5e484bac-8991-4323-b1c2-0ce1c1fd38f9": {
+    "issue": 436,
+    "type": "venta",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "38883dc3e20505c47914ea8da4f1c0b04a7bf3b7681c71cbe8d74262e2530a01",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5e484bac-8991-4323-b1c2-0ce1c1fd38f9",
+      "type": "venta",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 5,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "rechazado",
+    "detail": "Stock insuficiente: PALETA-MINI-MINI-AGUA"
+  }
+}
