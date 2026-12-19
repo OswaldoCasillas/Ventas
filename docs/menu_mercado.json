@@ -806,5 +806,13 @@
     "precio": 45.0,
     "product_id": "AB5EBA03BB22",
     "control_stock": "1"
+  },
+  {
+    "item": "BOTANA-DORILOCOS",
+    "descripcion": "BOTANA Dorilocos",
+    "stock": 0,
+    "precio": 60.0,
+    "product_id": "CFCEA938",
+    "control_stock": "0"
   }
 ]
