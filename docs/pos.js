@@ -1,7 +1,10 @@
 "use strict";
 const $=id=>document.getElementById(id), keyName="nicecream.pos.outbox.v2", draftName="nicecream.pos.draft.v2";
 const labels={venta:"Venta",merma:"Merma / regalo",produccion:"Producción",abasto:"Abasto",ajuste:"Ajuste",correccion:"Corrección",cancelacion:"Cancelación"};
-let ticketVisible=false;
+let ticketVisible=false,lastSubmittedId="";
+const terminal=s=>["confirmado","rechazado"].includes(s);
+const retryable=r=>!terminal(r.status)&&!r.issue&&["sin confirmar","por enviar","enviando"].includes(r.status)&&!sending.has(r.payload.client_txn_id);
+const statusLabel=r=>terminal(r.status)?r.status==="confirmado"?"Confirmado":"Rechazado":retryable(r)?"Envío sin confirmar":"Procesando";
 let draftId=crypto.randomUUID(),outbox=[],cart=[],menu=[],category="",limit=60,loading=0,busy=false,storageOK=true;
 const args=new URLSearchParams(location.search);
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).filter(p=>["year","month","day"].includes(p.type)).reduce((a,p)=>(a[p.type]=p.value,a),{});
@@ -25,16 +28,16 @@ async function api(p){
  try{
  const r=await fetch(window.APP_CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+auth()},body:JSON.stringify(p),signal:controller.signal});
  let data;try{data=await r.json()}catch{throw Error("Respuesta no verificable")}
- if(!r.ok){if(r.status===401)requestKey();throw Error(data.error||"HTTP "+r.status)}
+ if(!r.ok){if(r.status===401&&p.action!=="status")requestKey();throw Error(data.error||"HTTP "+r.status)}
  $("connection").textContent="Conectado";return data;
  }finally{clearTimeout(timer)}
 }
 function switchTab(tab){for(const id of ["sale","history","reports"])$(id).hidden=id!==tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="history")refresh()}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 function cat(i){const p=i.split("-");return p.slice(0,Math.min(p.length,2)).join(" ")}
-async function catalog(){
- const request=++loading;$("products").textContent="Cargando catálogo…";menu=[];
- try{const r=await fetch(($("scope").value==="mercado"?"menu_mercado.json":"menu.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const m=await r.json();if(request!==loading)return;const seen=new Set();menu=m.filter(x=>x.item&&Number.isFinite(Number(x.precio))&&!seen.has(x.item)&&seen.add(x.item));category="";limit=60;renderCatalog()}catch{if(request===loading)$("products").textContent="No se pudo cargar el catálogo. Recarga la página."}
+async function catalog(preserve=false){
+ const request=++loading;if(!preserve){$("products").textContent="Cargando catálogo…";menu=[];}
+ try{const r=await fetch(($("scope").value==="mercado"?"menu_mercado.json":"menu.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const m=await r.json();if(request!==loading)return;const seen=new Set();const next=m.filter(x=>x.item&&Number.isFinite(Number(x.precio))&&!seen.has(x.item)&&seen.add(x.item));const changed=JSON.stringify(next)!==JSON.stringify(menu);menu=next;if(!preserve){category="";limit=60}if(changed||!preserve)renderCatalog()}catch{if(request===loading&&!preserve)$("products").textContent="No se pudo cargar el catálogo. Recarga la página."}
 }
 function renderCatalog(){
  const chips=$("categories");chips.replaceChildren();
@@ -87,24 +90,24 @@ function payload(){const d=draft(),t=d.type,p={version:2,client_txn_id:draftId,t
  if(t==="abasto"&&d.scope!=="normal")throw Error("El abasto parte de General");
  return p}
 function updateCount(){$("pendingCount").textContent=outbox.filter(x=>!["confirmado","rechazado"].includes(x.status)).length||""}
-function persist(){const current=read(keyName,[]);for(const r of current){if(!outbox.some(x=>x.payload.client_txn_id===r.payload.client_txn_id))outbox.push(r);}save(keyName,outbox);updateCount();renderReceipts()}
+function persist(){const current=read(keyName,[]);for(const r of current){const local=outbox.find(x=>x.payload.client_txn_id===r.payload.client_txn_id);if(!local)outbox.push(r);else if(terminal(r.status)&&!terminal(local.status))Object.assign(local,r);else if(r.issue&&!local.issue&&!terminal(local.status))Object.assign(local,r);}save(keyName,outbox);updateCount();renderReceipts()}
 let sending=new Set();
-async function send(rec){if(sending.has(rec.payload.client_txn_id)||["confirmado","rechazado"].includes(rec.status))return;sending.add(rec.payload.client_txn_id);rec.status="enviando";persist();
- try{const r=await api(rec.payload);if(!r.ok||!r.number)throw Error("No se recibió folio de GitHub");rec.issue=r.number;rec.status="pendiente";rec.detail="Solicitud recibida; aún no aplicada."}
- catch(e){rec.status="sin confirmar";rec.detail=e.message;$("connection").textContent="Sin confirmar"}finally{sending.delete(rec.payload.client_txn_id);persist()}}
+async function send(rec){if(sending.has(rec.payload.client_txn_id)||terminal(rec.status)||rec.issue)return;const old=read(keyName,[]).find(x=>x.payload.client_txn_id===rec.payload.client_txn_id);if(old&&(old.issue||terminal(old.status))){Object.assign(rec,old);persist();refresh();return}const retry=rec.status!=="por enviar";sending.add(rec.payload.client_txn_id);rec.status="enviando";persist();
+ try{if(retry){const status=await api({action:"status",client_txn_id:rec.payload.client_txn_id,expected:rec.payload}).catch(()=>null);if(status&&terminal(status.status)){Object.assign(rec,{status:status.status,issue:status.issue,detail:status.detail||"Aplicado y verificado",total:status.total});catalog(true);return}}const r=await api(rec.payload);if(!r.ok||!r.number)throw Error("No se recibió folio de GitHub");rec.issue=r.number;rec.status="pendiente";rec.detail="Recibido. Confirmación automática en proceso."}
+ catch(e){rec.status="sin confirmar";rec.detail=e.message;$("connection").textContent="Sin confirmar"}finally{sending.delete(rec.payload.client_txn_id);persist();refresh()}}
 $("submit").onclick=async()=>{if(busy)return;if(!auth()){requestKey();return}if(!storageOK){$("message").textContent="No se puede guardar el folio localmente.";return}
  try{const p=payload();const existing=read(keyName,[]).find(r=>r.payload.client_txn_id===p.client_txn_id);if(existing){throw Error("Este ticket ya tiene un folio guardado. Revisa Movimientos antes de continuar.");}const rec={payload:p,status:"por enviar",created:new Date().toISOString()};busy=true;$("submit").disabled=true;outbox.unshift(rec);
- if(!save(keyName,outbox)){outbox.shift();return}resetDraft();persist();$("message").textContent="Movimiento guardado en este dispositivo. Verifica su estado en Movimientos.";await send(rec);$("message").textContent=rec.status==="pendiente"?"Solicitud recibida. Pendiente de aplicar.":"Sin confirmar. Reintenta desde Movimientos con el mismo folio."}
+ if(!save(keyName,outbox)){outbox.shift();return}lastSubmittedId=p.client_txn_id;resetDraft();persist();$("message").textContent="Enviando movimiento…";await send(rec);$("message").textContent=rec.status==="confirmado"?"✓ Movimiento confirmado.":rec.status==="rechazado"?"Rechazado: "+rec.detail:rec.status==="pendiente"?"Recibido. Se confirma automáticamente; puedes continuar.":"Envío sin confirmar. Consulta Movimientos antes de reintentar."}
  catch(e){$("message").textContent=e.message}finally{busy=false;$("submit").disabled=false}};
 function renderReceipts(){const box=$("receipts");box.replaceChildren();if(!outbox.length)box.append(node("p","Sin movimientos en este dispositivo.","hint"));
- for(const rec of outbox){const p=rec.payload,r=node("article",null,"receipt");r.append(node("b",labels[p.type]+" · "+(p.scope==="normal"?"General":"Mercado")),node("span",rec.status,"status "+rec.status),node("small",(rec.issue?"Issue #"+rec.issue+" · ":"")+p.fecha+" · "+p.client_txn_id),node("small",rec.detail||""));
- if(!["confirmado","rechazado","enviando"].includes(rec.status))r.append(button("Reintentar mismo folio",()=>{if(!auth())requestKey();else send(rec)},"subtle"));
+ for(const rec of outbox){const p=rec.payload,r=node("article",null,"receipt");r.append(node("b",labels[p.type]+" · "+(p.scope==="normal"?"General":"Mercado")),node("span",statusLabel(rec),"status "+rec.status),node("small",(rec.issue?"Issue #"+rec.issue+" · ":"")+p.fecha+" · "+p.client_txn_id),node("small",rec.detail||""));
+ if(retryable(rec))r.append(button("Reintentar mismo folio",()=>{if(!auth())requestKey();else send(rec)},"subtle"));
  if(rec.status==="confirmado"&&rec.total!=null)r.append(node("strong",money(Number(rec.total))));
  box.append(r)}}
 let refreshing=false;
 async function refresh(){if(refreshing||!auth())return;refreshing=true;
- try{for(const rec of outbox.filter(r=>!["confirmado","rechazado","enviando"].includes(r.status))){try{const r=await api({action:"status",client_txn_id:rec.payload.client_txn_id,expected:rec.payload});if(["confirmado","rechazado"].includes(r.status)){Object.assign(rec,{status:r.status,issue:r.issue,detail:r.detail||"Aplicado y verificado",total:r.total});persist()}}catch(e){$("connection").textContent="Sin verificar";break}}}finally{refreshing=false}}
-$("refresh").onclick=refresh;setInterval(refresh,15000);window.addEventListener("online",refresh);
+ try{for(const rec of outbox.filter(r=>!["confirmado","rechazado","enviando"].includes(r.status))){try{const r=await api({action:"status",client_txn_id:rec.payload.client_txn_id,expected:rec.payload});if(["confirmado","rechazado"].includes(r.status)){Object.assign(rec,{status:r.status,issue:r.issue,detail:r.detail||"Aplicado y verificado",total:r.total});persist();if(rec.payload.client_txn_id===lastSubmittedId)$("message").textContent=rec.status==="confirmado"?"✓ Movimiento confirmado.":"Movimiento rechazado: "+rec.detail;catalog(true)}}catch(e){$("connection").textContent="Sin verificar";break}}}finally{refreshing=false}}
+$("refresh").onclick=()=>{refresh();catalog(true)};setInterval(refresh,5000);setInterval(()=>{if(!document.hidden)catalog(true)},15000);window.addEventListener("online",()=>{refresh();catalog(true)});document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();catalog(true)}});window.addEventListener("pageshow",refresh);
 function loadLegacy(){const raw=args.get("data");if(!raw)return false;try{const d=JSON.parse(raw);$("type").value="correccion";$("scope").value=d.scope==="mercado"?"mercado":"normal";$("fecha").value=d.fecha||dateToday();$("ref").value=String(d.issue||"").split("/").pop();$("payment").value=d.metodo_pago||"efectivo";cart=(d.items||[]).map(x=>({...x,precio:Number(x.precio),cantidad:Number(x.cantidad)}));return true}catch{return false}}
 $("loadOriginal").onclick=()=>{$("message").textContent="Abre la venta desde Consultas → Ventas y selecciona Corregir esta venta. El folio identifica una sola operación."};
 $("jumpCart").onclick=()=>$("ticket").scrollIntoView({behavior:"smooth",block:"start"});
@@ -113,3 +116,4 @@ outbox=read(keyName,[]);outbox.forEach(r=>{if(r.status==="enviando")r.status="si
 $("fecha").value=d.fecha||dateToday();$("scope").value=d.scope||"normal";$("type").value=d.type||"venta";$("payment").value=d.metodo_pago||"efectivo";$("notes").value=d.notas||"";$("ref").value=d.ref||"";$("sku").value=d.sku||"";$("mode").value=d.mode||"set";$("value").value=d.value||"";cart=d.cart||[];
 if((!cart.length||!args.has("data")||confirm("¿Reemplazar el carrito actual por la venta a corregir?"))&&!loadLegacy()&&args.has("type")&&!cart.length){if(labels[args.get("type")])$("type").value=args.get("type");if(["normal","mercado"].includes(args.get("scope")))$("scope").value=args.get("scope");if(args.has("sku"))$("sku").value=args.get("sku")}
 lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.client_txn_id===draftId))resetDraft();setup();catalog();saveDraft();updateCount();renderReceipts();refresh();
+

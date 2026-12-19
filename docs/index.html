@@ -8,7 +8,7 @@
 <title>NiceCream · Caja</title>
 <link rel="stylesheet" href="pos.css">
 <script src="config.js" defer></script>
-<script src="pos.js" defer></script>
+<script src="pos.js?v=20261219b" defer></script>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
@@ -30,8 +30,9 @@
 </div>
 <button id="jumpCart" type="button" hidden>Ver ticket</button>
 </section>
-<section id="history" hidden><div class="panel"><div class="panel-head"><h2>Movimientos de este dispositivo</h2><button id="refresh" class="subtle">Actualizar</button></div><p class="hint">Pendiente significa que todavía no se ha confirmado en inventario. Reintentar conserva el mismo folio.</p><div id="receipts"></div></div></section>
+<section id="history" hidden><div class="panel"><div class="panel-head"><h2>Movimientos de este dispositivo</h2><button id="refresh" class="subtle">Actualizar</button></div><p class="hint">Los movimientos recibidos se comprueban automáticamente. Reintenta solo si el envío quedó sin confirmar.</p><div id="receipts"></div></div></section>
 <section id="reports" hidden><div class="panel"><h2>Consultar datos</h2><div class="links"><a href="ventas.html">Ventas generales</a><a href="reportes_mercado.html">Ventas Mercado</a><a href="inventario.html">Inventario general</a><a href="inventario_mercado.html">Inventario Mercado</a><a href="inventario_total.html">Inventario total</a><a href="reporte.html">Reporte general</a></div><p class="hint">Los reportes publicados pueden tardar algunos minutos después de confirmar un movimiento.</p></div></section>
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
