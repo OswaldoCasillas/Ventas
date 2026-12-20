@@ -4716,5 +4716,46 @@
     "status": "confirmado",
     "total": "30.00",
     "unidades": 5
+  },
+  "57756cd9-aa2a-4f04-acd2-0a602d2f6be5": {
+    "issue": 512,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "e20d0fa40f61e888cde61d1c8e2a4742eee7c41b65bd40256e2d6f1b63794354",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "57756cd9-aa2a-4f04-acd2-0a602d2f6be5",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-SIN-AZUCAR-FRESA",
+          "cantidad": 2,
+          "precio": 37.5
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-LIMON",
+          "cantidad": 1,
+          "precio": 37.5
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-MANGO",
+          "cantidad": 1,
+          "precio": 37.5
+        },
+        {
+          "item": "HELADO-GOURMET-DOBLE",
+          "cantidad": 1,
+          "precio": 80
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "230.00",
+    "unidades": 5
   }
 }

@@ -1010,7 +1010,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-MANGO",
     "descripcion": "PALETA SIN AZUCAR Mango",
-    "stock": 27,
+    "stock": 26,
     "precio": 45.0,
     "product_id": "DC109062",
     "control_stock": "1",
@@ -1235,7 +1235,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-FRESA",
     "descripcion": "Paleta de agua sin azúcar Fresa",
-    "stock": 18,
+    "stock": 16,
     "precio": 45.0,
     "product_id": "C6CBCB39C217",
     "control_stock": "1",
@@ -1244,7 +1244,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-LIMON",
     "descripcion": "Paleta de agua sin azúcar Limón",
-    "stock": 28,
+    "stock": 27,
     "precio": 45.0,
     "product_id": "AB5EBA03BB22",
     "control_stock": "1",
