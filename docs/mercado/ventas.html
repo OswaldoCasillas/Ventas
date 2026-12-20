@@ -22,7 +22,7 @@
   @media print{ .no-print{display:none} body{margin:0.5cm} }
 </style>
 <link rel="stylesheet" href="../reports-mobile.css">
-</head>
+<script src="../back-button.js?v=2" defer></script></head>
 <body>
 <button class="no-print" id="backBtn">← Menú principal</button>
 <h1>Ventas por día (Mercado)</h1>
@@ -229,7 +229,8 @@ loadForDate(document.getElementById('fecha').value = (new Date()).toISOString().
 </script>
 
 <!-- Botón universal (por si usas el mismo helper en otras páginas) -->
-<script src="../back-button.js" defer></script>
+
 </body>
 </html>
+
 
