@@ -1489,5 +1489,31 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 4
+  },
+  "68724517-cf15-4278-a80f-c6955e9136cd": {
+    "issue": 454,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "4dacf506b01ee73cddd18649086ece90c3a51279265b32b70a9d64dee1d13e90",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "68724517-cf15-4278-a80f-c6955e9136cd",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 1
   }
 }
