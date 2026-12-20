@@ -33,14 +33,23 @@ document.addEventListener('DOMContentLoaded',()=>{
   {id:'promoMini',tag:'mini',label:'5 minis de agua · $30',pack:5,unit:6,match:s=>s==='PALETA-MINI-MINI-AGUA'}
  ];
  const enabled=()=>$('type').value==='venta'&&$('scope').value==='normal';
- const canApply=p=>{const rows=cart.filter(x=>p.match(x.item));return rows.reduce((n,x)=>n+x.cantidad,0)===p.pack&&rows.every(x=>!x.promoTag)&&rows.reduce((n,x)=>n+cents(x.precio)*x.cantidad,0)>cents(p.unit)*p.pack};
- const canCover=()=>menu.some(p=>p.item===creamMiniSku&&String(p.activo??'1')!=='0')&&availableExtras().some(p=>p.item===chocolateCoverageSku)&&cart.some(x=>x.item===creamMiniSku&&x.promoTag!=='miniCovered'&&(!x.extra||x.extra.item===chocolateCoverageSku));
- for(const p of promos){const b=$(p.id);b.onclick=()=>{if(!enabled())return;const rows=cart.filter(x=>x.promoTag===p.tag);if(rows.length){for(const x of rows){x.precio=x.promoOriginal;delete x.promoOriginal;delete x.promoTag}renderCart();saveDraft();return}if(canApply(p))applyPromo(p.match,p.pack,p.unit,p.tag)}}
- const originalRender=renderCart;
- function updatePromos(){let n=0,applied=0;const active=enabled();for(const p of promos){const found=active&&canApply(p),used=active&&cart.some(x=>x.promoTag===p.tag),b=$(p.id);b.hidden=!found&&!used;b.classList.toggle('applied',used);b.textContent=used?'✓ '+p.label+' · Quitar':'Aplicar '+p.label;if(found)n++;if(used)applied++}
- const cover=active&&canCover();$('promoMiniCovered').hidden=!cover;$('promoMiniCovered').textContent='Agregar cobertura · Mini crema $13';if(cover)n++;
- panel.hidden=!n&&!applied;prompt.hidden=!n;hint.hidden=!n;$('jumpCart').textContent=n?'Carrito · '+n+' promo'+(n===1?'':'s')+' →':'Cobrar →';}
- renderCart=()=>{originalRender();updatePromos()};
+ const qty=rows=>rows.reduce((n,x)=>n+x.cantidad,0);
+ const unpriced=p=>cart.filter(x=>p.match(x.item)&&!x.promoTag&&cents(x.precio)>cents(p.unit));
+ const available=p=>enabled()?Math.floor(qty(unpriced(p))/p.pack):0;
+ const applied=p=>Math.floor(qty(cart.filter(x=>x.promoTag===p.tag))/p.pack);
+ // Split a line only when necessary; retain its exact SKU, extras and original price.
+ function changePieces(rows,n,change){for(const row of rows){if(!n)break;const k=Math.min(n,row.cantidad);let part=row;if(k<row.cantidad){row.cantidad-=k;part={...row,cantidad:k};cart.splice(cart.indexOf(row)+1,0,part)}change(part);n-=k}}
+ function restore(row){row.precio=row.promoOriginal;delete row.promoOriginal;delete row.promoTag}
+ // Keep complete packs only even when quantity or price is edited; other packs stay intact.
+ restoreInvalidPromos=()=>{for(const p of promos){const rows=cart.filter(x=>x.promoTag===p.tag),remainder=qty(rows)%p.pack;if(remainder){changePieces(rows.slice().reverse(),remainder,restore);$('message').textContent='Se ajustó la promoción a los paquetes completos restantes.'}}};
+ const miniReady=()=>enabled()&&menu.some(p=>p.item===creamMiniSku&&String(p.activo??'1')!=='0')&&availableExtras().some(p=>p.item===chocolateCoverageSku)?qty(cart.filter(x=>x.item===creamMiniSku&&x.promoTag!=='miniCovered'&&(!x.extra||x.extra.item===chocolateCoverageSku))):0;
+ const miniApplied=()=>qty(cart.filter(x=>x.promoTag==='miniCovered'));
+ for(const p of promos){const b=$(p.id);p.remove=button('',()=>{if(!enabled()||!applied(p))return;changePieces(cart.filter(x=>x.promoTag===p.tag).reverse(),p.pack,restore);renderCart();saveDraft()},'applied');b.after(p.remove);b.onclick=()=>{if(!available(p))return;changePieces(unpriced(p),p.pack,x=>{x.promoOriginal=x.precio;x.promoTag=p.tag;x.precio=p.unit});renderCart();saveDraft();$('message').textContent='Promoción aplicada a '+p.pack+' piezas.'}}
+ const miniRemove=button('',()=>{if(!enabled()||!miniApplied())return;changePieces(cart.filter(x=>x.promoTag==='miniCovered').reverse(),1,clearMiniCovered);renderCart();saveDraft()},'applied');$('promoMiniCovered').after(miniRemove);
+ function updatePromos(){let n=0,used=0;const active=enabled();for(const p of promos){const a=available(p),u=active?applied(p):0,b=$(p.id);b.hidden=!a;b.textContent='Aplicar '+p.label+' ('+a+' disponible'+(a===1?'':'s')+')';p.remove.hidden=!u;p.remove.textContent='✓ '+u+' aplicada'+(u===1?'':'s')+' · '+p.label+' · Quitar 1';n+=a;used+=u}
+ const a=miniReady(),u=active?miniApplied():0;$('promoMiniCovered').hidden=!a;$('promoMiniCovered').textContent='Agregar cobertura · Mini crema $13 ('+a+' disponible'+(a===1?'':'s')+')';miniRemove.hidden=!u;miniRemove.textContent='✓ '+u+' mini crema cubierta · Quitar 1';n+=a;used+=u;
+ panel.hidden=!n&&!used;prompt.hidden=!n;hint.hidden=!n;$('jumpCart').textContent=n?'Carrito · '+n+' promo'+(n===1?'':'s')+' →':'Cobrar →';}
+ const originalRender=renderCart;renderCart=()=>{originalRender();updatePromos()};
  const originalCatalog=renderCatalog;renderCatalog=()=>{originalCatalog();updatePromos()};
  renderCart();
 });
