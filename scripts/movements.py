@@ -20,7 +20,7 @@ FILES = {
 SALE_FIELDS = "txn_id fecha item cantidad precio_unit importe issue metodo_pago source_id descripcion status correction_ref notas".split()
 INV_FIELDS = "item descripcion stock precio product_id control_stock activo".split()
 MOV_FIELDS = "fecha item cantidad issue source_id descripcion".split()
-TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos", "producto_alta", "producto_estado", "cierre_mercado"}
+TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos", "producto_alta", "producto_estado", "cierre_mercado", "cierre_mercado_historico"}
 
 class Invalid(ValueError):
     pass
@@ -121,6 +121,39 @@ def process(state, p, number):
         r["stock"] = str(after)
     notes = str(p.get("notas", ""))[:500]
     payment = p.get("metodo_pago")
+    if typ == "cierre_mercado_historico":
+        # One-time, exact owner-approved reconstruction; not exposed in public API.
+        if (scope != "mercado" or txn != "cierre-mercado-20261219-reconciliado-v1"
+                or digest(p) != "121dc3a115508f5112f35aff8507033dd3f82b10238c32548fb1694437efc0a5" or any(r.get("fecha") == p["fecha"] for r in sales)):
+            raise Invalid("Reconstrucción no autorizada o fecha ya registrada")
+        full = [r for r in inv if tracked(r) and (r["item"].startswith("PALETA-") or r["item"]=="PALETAS-PERRO") and "MINI" not in r["item"]]
+        if sum(integer(r["stock"]) for r in full) != 183:
+            raise Invalid("Apertura Mercado distinta de 183")
+        details = copy.deepcopy(p["items"])
+        for e in details:
+            if e["sin_desglose"]:
+                e["ventas"].append({"cantidad":e["sin_desglose"],"precio":0,"metodo_pago":"efectivo"})
+        start = len(sales)
+        result = process(state, dict(p,type="cierre_mercado",items=details), number)
+        for r in sales[start:]:
+            if r["metodo_pago"] != "merma" and money(r["importe"]) == 0:
+                r["metodo_pago"] = "sin_desglose"
+                r["txn_id"] = txn+"-conteo-promociones"
+                r["notas"] += " · Cantidad cierta; precio y pago por sabor desconocidos."
+        extra_start = len(sales)
+        process(state,dict(p,type="venta",items=p["extras"],metodo_pago="efectivo",client_txn_id=txn+"-extras"),number)
+        for r in sales[extra_start:]:
+            r["notas"] = "Cierre Mercado · "+notes
+        for i,e in enumerate(p["ingresos"]):
+            name = "Promociones sin desglose de precio" if e["item"].endswith("PROMO") else "Otros ingresos sin producto identificado"
+            amount=money(e["importe"])
+            sales.append(dict(txn_id=txn+"-"+e["metodo_pago"],fecha=p["fecha"],item=e["item"],cantidad=0,precio_unit="0.00",importe=f"{amount:.2f}",issue=str(number),metodo_pago=e["metodo_pago"],source_id=f"client:{txn}-ingreso#{i}",descripcion=name,status="activa",correction_ref="",notas="Cierre Mercado · "+notes+" · Registro de ingreso, no representa piezas adicionales."))
+        posted=sales[start:]
+        if (sum(integer(r["stock"]) for r in full)!=134 or result["unidades"]!=48 or result["mermas"]!=1
+                or sum(money(r["importe"]) for r in posted if r["metodo_pago"]=="efectivo")!=865
+                or sum(money(r["importe"]) for r in posted if r["metodo_pago"]=="tarjeta")!=360):
+            raise Invalid("Conciliación no cuadra con cierre confirmado")
+        return {"total":"1225.00","unidades":48,"mermas":1,"minis":7,"dorilocos":3,"gastos_efectivo":"175.00","efectivo_bruto":"865.00","efectivo_neto":"690.00","tarjeta":"360.00","sin_desglose":30}
     if typ == "cierre_mercado":
         if scope != "mercado" or not notes.strip():
             raise Invalid("Cierre de Mercado: motivo obligatorio")
