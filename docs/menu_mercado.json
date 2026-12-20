@@ -934,5 +934,14 @@
     "product_id": "9E107C993D62",
     "control_stock": "1",
     "activo": "1"
+  },
+  {
+    "item": "EXTRA-CHAMOY",
+    "descripcion": "EXTRA Chamoy extra",
+    "stock": 0,
+    "precio": 5.0,
+    "product_id": "DEE2D691A84B",
+    "control_stock": "0",
+    "activo": "1"
   }
 ]
