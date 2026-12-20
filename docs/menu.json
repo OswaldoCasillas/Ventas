@@ -560,7 +560,7 @@
   {
     "item": "PALETA-CREMA-CHOCOLATE",
     "descripcion": "PALETA CREMA Chocolate",
-    "stock": 45,
+    "stock": 44,
     "precio": 35.0,
     "product_id": "3D836156",
     "control_stock": "1",
@@ -848,7 +848,7 @@
   {
     "item": "PALETA-CREMA-VAINILLA",
     "descripcion": "PALETA CREMA Vainilla",
-    "stock": 34,
+    "stock": 33,
     "precio": 35.0,
     "product_id": "F6AEC245",
     "control_stock": "1",

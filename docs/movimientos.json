@@ -4819,5 +4819,41 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 2
+  },
+  "8a4132fe-fdb8-4187-b5d4-0dc299f887c1": {
+    "issue": 515,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "ddc916c43050ad6307a4942ec4910c467099d05297e13b05fefcaaeaa40d7476",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "8a4132fe-fdb8-4187-b5d4-0dc299f887c1",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-VAINILLA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "EXTRA-COBERTURA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 3
   }
 }
