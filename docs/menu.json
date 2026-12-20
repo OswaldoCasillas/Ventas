@@ -290,7 +290,7 @@
   {
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "81CEF3B7",
     "control_stock": "1",
@@ -515,7 +515,7 @@
   {
     "item": "PALETA-CREMA-ALGODON",
     "descripcion": "PALETA CREMA Algodon",
-    "stock": 40,
+    "stock": 39,
     "precio": 35.0,
     "product_id": "EBCA445D",
     "control_stock": "1",
@@ -677,7 +677,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-FERRERO",
     "descripcion": "PALETA CREMA PREMIUM Ferrero",
-    "stock": 40,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "516E1BCF",
     "control_stock": "1",
@@ -785,7 +785,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
     "descripcion": "PALETA CREMA PREMIUM Selva Negra",
-    "stock": 40,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "05833CE3",
     "control_stock": "1",

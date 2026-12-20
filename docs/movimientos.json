@@ -1645,5 +1645,124 @@
     "status": "confirmado",
     "total": "25.00",
     "unidades": 1
+  },
+  "conciliacion-20261219-general-1418": {
+    "issue": 459,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "a91a514435cdad0692bdfacf8b4a86268fd2302c68daeeac594d09194aa8c126",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1418",
+      "notas": "Conciliación WhatsApp, ticket 14:18; productos, precios y pago confirmados por propietario.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-FERRERO",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 2
+  },
+  "conciliacion-20261219-general-1439": {
+    "issue": 460,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "6a3a967ec96efff2ec011f55a9f2e59a6f527de887fbe54b201f0f82d8e0b8b7",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1439",
+      "notas": "Conciliación WhatsApp, ticket 14:39; productos, precios y pago confirmados por propietario.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-ALGODON",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 2
+  },
+  "conciliacion-20261219-general-1545-tarjeta": {
+    "issue": 461,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "c5d0b8eaac179cf64aa15f2acc345fd3d056a904ce7a773ef3e72b3725d7a5a6",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1545-tarjeta",
+      "notas": "Conciliación WhatsApp, ticket 15:45-tarjeta; productos, precios y pago confirmados por propietario.",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 2
+  },
+  "conciliacion-20261219-general-1545": {
+    "issue": 462,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "74d4a9e41d0e7238635e23fdd21e3f3b15b43d2e644344f9c43dc58c3896c449",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1545",
+      "notas": "Conciliación WhatsApp, ticket 15:45; productos, precios y pago confirmados por propietario.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 1
   }
 }
