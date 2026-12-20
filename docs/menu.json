@@ -569,7 +569,7 @@
   {
     "item": "PALETA-CREMA-COCO",
     "descripcion": "PALETA CREMA Coco",
-    "stock": 47,
+    "stock": 46,
     "precio": 35.0,
     "product_id": "7B6778AE",
     "control_stock": "1",
@@ -767,7 +767,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-RON-CON-PASAS",
     "descripcion": "PALETA CREMA PREMIUM Ron con Pasas",
-    "stock": 36,
+    "stock": 35,
     "precio": 40.0,
     "product_id": "92BA8FD0",
     "control_stock": "1",
