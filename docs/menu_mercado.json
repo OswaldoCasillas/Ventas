@@ -284,7 +284,7 @@
     "stock": 0,
     "precio": 45.0,
     "product_id": "BJK64A9B",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
@@ -293,7 +293,7 @@
     "stock": 0,
     "precio": 45.0,
     "product_id": "BJK6PPLB",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
@@ -482,7 +482,7 @@
     "stock": 0,
     "precio": 40.0,
     "product_id": "2CF84FBA",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
@@ -491,7 +491,7 @@
     "stock": 0,
     "precio": 40.0,
     "product_id": "2CF72FBA",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
@@ -650,37 +650,37 @@
   {
     "item": "PALETA-MINI-MINI-AGUA",
     "descripcion": "PALETA MINI Mini Agua",
-    "stock": 36,
+    "stock": 0,
     "precio": 10.0,
     "product_id": "MINIAGUA6",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-ALCOHOL",
     "descripcion": "PALETA MINI Mini Alcohol",
-    "stock": 40,
+    "stock": 0,
     "precio": 10.0,
     "product_id": "C371ED50",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-CREMA",
     "descripcion": "PALETA MINI Mini Crema",
-    "stock": 37,
+    "stock": 0,
     "precio": 10.0,
     "product_id": "C371ED40",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-SIN-AZUCAR",
     "descripcion": "PALETA MINI Sin Azucar",
-    "stock": 40,
+    "stock": 0,
     "precio": 10.0,
     "product_id": "D189174D",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {
@@ -887,7 +887,7 @@
     "stock": 0,
     "precio": 40.0,
     "product_id": "395F0CAA414F",
-    "control_stock": "1",
+    "control_stock": "0",
     "activo": ""
   },
   {

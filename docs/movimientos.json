@@ -2906,5 +2906,1168 @@
     "status": "confirmado",
     "sku": "HELADO-SIN-AZUCAR-LITRO",
     "activo": false
+  },
+  "inventario-real-20261220-85-sabores-v1": {
+    "issue": 491,
+    "type": "inventario_real",
+    "scope": "ambos",
+    "fecha": "2026-12-20",
+    "hash": "33d622a2edb8ace1c8f32a6a6f681a9eaeebaff832715c8e2bf2a95a34eeae73",
+    "payload": {
+      "version": 2,
+      "type": "inventario_real",
+      "scope": "ambos",
+      "fecha": "2026-12-20",
+      "client_txn_id": "inventario-real-20261220-85-sabores-v1",
+      "notas": "Reconstrucción autorizada desde Excel: cierre jueves, producción y movimientos confirmados; 85 sabores con conteo; demás productos sin control. Se respetan conteos físicos #484 y #485.",
+      "conteo": [
+        [
+          "PALETA-CREMA-ALGODON",
+          34,
+          2
+        ],
+        [
+          "PALETA-CREMA-ARROZ",
+          73,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-BAILEYS",
+          41,
+          0
+        ],
+        [
+          "PALETA-CREMA-BESO-DE-ANGEL",
+          19,
+          0
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-CAJETA",
+          13,
+          0
+        ],
+        [
+          "PALETA-CREMA-CAPUCHINO",
+          39,
+          2
+        ],
+        [
+          "PALETA-CREMA-CHICLE",
+          30,
+          1
+        ],
+        [
+          "PALETA-CREMA-CHOCOLATE",
+          45,
+          3
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-CHONGOS",
+          20,
+          2
+        ],
+        [
+          "PALETA-CREMA-CIRUELA",
+          19,
+          0
+        ],
+        [
+          "PALETA-CREMA-COCO",
+          49,
+          3
+        ],
+        [
+          "PALETA-CREMA-DURAZNOS-CON-CREMA",
+          28,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-FERRERO",
+          31,
+          3
+        ],
+        [
+          "PALETA-AGUA-FRESA",
+          48,
+          2
+        ],
+        [
+          "PALETA-CREMA-FRESA-CREMA",
+          36,
+          2
+        ],
+        [
+          "PALETA-CREMA-FRESA-CON-CREMA",
+          53,
+          0
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
+          48,
+          2
+        ],
+        [
+          "PALETA-AGUA-GROSSELLA",
+          33,
+          5
+        ],
+        [
+          "PALETA-AGUA-GUANABANA",
+          43,
+          3
+        ],
+        [
+          "PALETA-AGUA-GUAYABA",
+          41,
+          0
+        ],
+        [
+          "PALETA-AGUA-KIWI",
+          17,
+          0
+        ],
+        [
+          "PALETA-AGUA-LIMON",
+          27,
+          3
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-LIMON-CHAMOY",
+          24,
+          0
+        ],
+        [
+          "PALETA-CREMA-MAMEY",
+          49,
+          2
+        ],
+        [
+          "PALETA-AGUA-MANDARINA",
+          22,
+          5
+        ],
+        [
+          "PALETA-AGUA-MANGO",
+          22,
+          3
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+          34,
+          3
+        ],
+        [
+          "PALETA-AGUA-MARACUYA",
+          34,
+          3
+        ],
+        [
+          "PALETA-CREMA-MAZAPAN",
+          33,
+          2
+        ],
+        [
+          "PALETA-AGUA-MELON",
+          54,
+          2
+        ],
+        [
+          "PALETA-CREMA-MENTA-CHOCOLATE",
+          26,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-NUEZ",
+          57,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-NUTELLA",
+          43,
+          0
+        ],
+        [
+          "PALETA-CREMA-OREO",
+          35,
+          2
+        ],
+        [
+          "PALETA-CREMA-PAY-DE-LIMON",
+          32,
+          0
+        ],
+        [
+          "PALETAS-PERRO",
+          91,
+          4
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-PICAFRESA",
+          46,
+          3
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-PICAPANDA",
+          59,
+          2
+        ],
+        [
+          "PALETA-AGUA-PINA",
+          49,
+          0
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-PINA-CHAMOY",
+          27,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-PINON",
+          27,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-PISTACHE",
+          57,
+          3
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-PULPARINDO",
+          36,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-QUESO",
+          7,
+          0
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-QUESO-CON-ZARZAMORA",
+          39,
+          3
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-RAFFAELLO",
+          10,
+          2
+        ],
+        [
+          "PALETA-CREMA-ROMPOPE",
+          41,
+          0
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-RON-CON-PASAS",
+          36,
+          0
+        ],
+        [
+          "PALETA-CREMA-SALTED-CARAMEL",
+          11,
+          0
+        ],
+        [
+          "PALETA-AGUA-SANDIA",
+          54,
+          0
+        ],
+        [
+          "PALETA-AGUA-PREMIUM-SANDIA-CHAMOY",
+          55,
+          2
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
+          27,
+          3
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          42,
+          3
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-SNICKERS",
+          12,
+          0
+        ],
+        [
+          "PALETA-AGUA-TAMARINDO",
+          20,
+          2
+        ],
+        [
+          "PALETA-CREMA-TARO",
+          29,
+          0
+        ],
+        [
+          "PALETA-CREMA-TRIX",
+          5,
+          0
+        ],
+        [
+          "PALETA-AGUA-UVA",
+          42,
+          2
+        ],
+        [
+          "PALETA-CREMA-VAINILLA",
+          38,
+          1
+        ],
+        [
+          "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
+          38,
+          0
+        ],
+        [
+          "PALETA-AGUA-ZAPOTE",
+          24,
+          3
+        ],
+        [
+          "PALETA-ALCOHOL-TEQUILA",
+          17,
+          0
+        ],
+        [
+          "PALETA-SIN-AZUCAR-CAJETA",
+          47,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-CAPUCHINO",
+          18,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-CHOCOLATE-CON-FRESA",
+          8,
+          0
+        ],
+        [
+          "PALETA-SIN-AZUCAR-CHOCOLATE",
+          27,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-COCO",
+          47,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-FERRERO",
+          49,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-FRESA",
+          18,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
+          46,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
+          35,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-GLORIA",
+          30,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-GROSELLA",
+          31,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-GUANABANA",
+          46,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-LIMON",
+          28,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
+          45,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-LIMON-MENTA",
+          17,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-MAMEY",
+          24,
+          0
+        ],
+        [
+          "PALETA-SIN-AZUCAR-MANGO",
+          27,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-MAZAPAN",
+          19,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-MENTA",
+          20,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-NUEZ",
+          47,
+          0
+        ],
+        [
+          "PALETA-SIN-AZUCAR-PINON",
+          18,
+          1
+        ],
+        [
+          "PALETA-SIN-AZUCAR-PISTACHE",
+          20,
+          2
+        ],
+        [
+          "PALETA-SIN-AZUCAR-VAINILLA",
+          27,
+          0
+        ]
+      ],
+      "snapshot": "fec5ffd6972d8a564e3d29d713f5cc19da4d9581fe2ca52b6cabe8134bbf2803"
+    },
+    "status": "confirmado",
+    "sucursales": {
+      "normal": {
+        "productos": 85,
+        "unidades": 2885
+      },
+      "mercado": {
+        "productos": 85,
+        "unidades": 134
+      }
+    },
+    "ajustes": [
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-GROSSELLA",
+        "antes": 38,
+        "despues": 33,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-GUANABANA",
+        "antes": 39,
+        "despues": 43,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-GUAYABA",
+        "antes": 40,
+        "despues": 41,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-KIWI",
+        "antes": 40,
+        "despues": 17,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-LIMON",
+        "antes": 40,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-MANDARINA",
+        "antes": 40,
+        "despues": 22,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-MANGO",
+        "antes": 40,
+        "despues": 22,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-MARACUYA",
+        "antes": 40,
+        "despues": 34,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-MELON",
+        "antes": 39,
+        "despues": 54,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PINA",
+        "antes": 39,
+        "despues": 49,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
+        "antes": 40,
+        "despues": 48,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-LIMON-CHAMOY",
+        "antes": 40,
+        "despues": 24,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+        "antes": 38,
+        "despues": 34,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-PICAFRESA",
+        "antes": 40,
+        "despues": 46,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-PICAPANDA",
+        "antes": 40,
+        "despues": 59,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-PINA-CHAMOY",
+        "antes": 40,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-PULPARINDO",
+        "antes": 40,
+        "despues": 36,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-PREMIUM-SANDIA-CHAMOY",
+        "antes": 40,
+        "despues": 55,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-SANDIA",
+        "antes": 40,
+        "despues": 54,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-TAMARINDO",
+        "antes": 39,
+        "despues": 20,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-UVA",
+        "antes": 40,
+        "despues": 42,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-AGUA-ZAPOTE",
+        "antes": 40,
+        "despues": 24,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-ALCOHOL-PERLA-NEGRA",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-ALCOHOL-PINA-COLADA",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-ALCOHOL-TEQUILA",
+        "antes": 40,
+        "despues": 17,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-ALGODON",
+        "antes": 39,
+        "despues": 34,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-ARROZ",
+        "antes": 40,
+        "despues": 73,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-BESO-DE-ANGEL",
+        "antes": 40,
+        "despues": 19,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-CAPUCHINO",
+        "antes": 40,
+        "despues": 39,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-CHICLE",
+        "antes": 40,
+        "despues": 30,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-CHOCOLATE",
+        "antes": 40,
+        "despues": 45,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-COCO",
+        "antes": 40,
+        "despues": 49,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-DURAZNOS-CON-CREMA",
+        "antes": 40,
+        "despues": 28,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-FRESA-CREMA",
+        "antes": 40,
+        "despues": 36,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-MAMEY",
+        "antes": 40,
+        "despues": 49,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-MAZAPAN",
+        "antes": 40,
+        "despues": 33,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-MENTA-CHOCOLATE",
+        "antes": 40,
+        "despues": 26,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-OREO",
+        "antes": 39,
+        "despues": 35,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PAY-DE-LIMON",
+        "antes": 40,
+        "despues": 32,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-BAILEYS",
+        "antes": 39,
+        "despues": 41,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-CAJETA",
+        "antes": 39,
+        "despues": 13,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-CHONGOS",
+        "antes": 40,
+        "despues": 20,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-FERRERO",
+        "antes": 39,
+        "despues": 31,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-KAHLUA",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-MOCTEZUMA",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-NUEZ",
+        "antes": 40,
+        "despues": 57,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-NUTELLA",
+        "antes": 40,
+        "despues": 43,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-PINON",
+        "antes": 39,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-PISTACHE",
+        "antes": 40,
+        "despues": 57,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-QUESO",
+        "antes": 40,
+        "despues": 7,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-QUESO-CON-ZARZAMORA",
+        "antes": 40,
+        "despues": 39,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-RAFFAELLO",
+        "antes": 40,
+        "despues": 10,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-RON-CON-PASAS",
+        "antes": 40,
+        "despues": 36,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
+        "antes": 40,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+        "antes": 37,
+        "despues": 42,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-SNICKERS",
+        "antes": 40,
+        "despues": 12,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
+        "antes": 39,
+        "despues": 38,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-ROMPOPE",
+        "antes": 40,
+        "despues": 41,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-SALTED-CARAMEL",
+        "antes": 40,
+        "despues": 11,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-TARO",
+        "antes": 40,
+        "despues": 29,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-TRIX",
+        "antes": 40,
+        "despues": 5,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-VAINILLA",
+        "antes": 40,
+        "despues": 38,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-MINI-MINI-AGUA",
+        "antes": 39,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-MINI-MINI-ALCOHOL",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-MINI-MINI-CREMA",
+        "antes": 38,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-MINI-MINI-SIN-AZUCAR",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-CAJETA",
+        "antes": 40,
+        "despues": 47,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-CAPUCHINO",
+        "antes": 40,
+        "despues": 18,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-CHOCOLATE",
+        "antes": 39,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-CHOCOLATE-CON-FRESA",
+        "antes": 40,
+        "despues": 8,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-COCO",
+        "antes": 40,
+        "despues": 47,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-FERRERO",
+        "antes": 40,
+        "despues": 49,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
+        "antes": 40,
+        "despues": 46,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
+        "antes": 40,
+        "despues": 35,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-GROSELLA",
+        "antes": 40,
+        "despues": 31,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-GUANABANA",
+        "antes": 40,
+        "despues": 46,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
+        "antes": 40,
+        "despues": 45,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-LIMON-MENTA",
+        "antes": 40,
+        "despues": 17,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-MAMEY",
+        "antes": 40,
+        "despues": 24,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-MANGO",
+        "antes": 39,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-MAZAPAN",
+        "antes": 40,
+        "despues": 19,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-MENTA",
+        "antes": 40,
+        "despues": 20,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-NUEZ",
+        "antes": 40,
+        "despues": 47,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-PINON",
+        "antes": 40,
+        "despues": 18,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-PISTACHE",
+        "antes": 40,
+        "despues": 20,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-VAINILLA",
+        "antes": 40,
+        "despues": 27,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETAS-PERRO",
+        "antes": 38,
+        "despues": 91,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-MINI-MINI-PERRO",
+        "antes": 37,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-CIRUELA",
+        "antes": 40,
+        "despues": 19,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-CREMA-FRESA",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-FRESA",
+        "antes": 40,
+        "despues": 18,
+        "control_stock": "1"
+      },
+      {
+        "scope": "normal",
+        "sku": "PALETA-SIN-AZUCAR-LIMON",
+        "antes": 40,
+        "despues": 28,
+        "control_stock": "1"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-ALCOHOL-PERLA-NEGRA",
+        "antes": 0,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-ALCOHOL-PINA-COLADA",
+        "antes": 0,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-CREMA-PREMIUM-KAHLUA",
+        "antes": 0,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-CREMA-PREMIUM-MOCTEZUMA",
+        "antes": 0,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-MINI-MINI-AGUA",
+        "antes": 36,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-MINI-MINI-ALCOHOL",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-MINI-MINI-CREMA",
+        "antes": 37,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-MINI-MINI-SIN-AZUCAR",
+        "antes": 40,
+        "despues": 0,
+        "control_stock": "0"
+      },
+      {
+        "scope": "mercado",
+        "sku": "PALETA-CREMA-FRESA",
+        "antes": 0,
+        "despues": 0,
+        "control_stock": "0"
+      }
+    ]
   }
 }
