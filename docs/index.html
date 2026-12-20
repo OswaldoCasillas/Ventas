@@ -8,34 +8,40 @@
 <title>NiceCream · Caja</title>
 <link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
-<script src="pos.js?v=20261219b" defer></script>
+<link rel="stylesheet" href="pos-v3.css?v=1">
+<script src="pos-v3.js?v=1" defer></script>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
-<main>
-<section class="intro"><div><p class="eyebrow">NiceCream · Punto de venta</p><h1>Operación diaria</h1></div><span id="connection" class="connection">Sin verificar</span></section>
-<nav class="quick-nav" aria-label="Accesos directos"><a href="resumen_dia.html"><span class="quick-icon" aria-hidden="true">▤</span><strong>Resumen</strong></a><a href="inventarios.html"><span class="quick-icon" aria-hidden="true">▦</span><strong>Inventarios</strong></a><a href="precios.html"><span class="quick-icon" aria-hidden="true">$</span><strong>Precios</strong></a></nav>
-<nav class="tabs" aria-label="Módulos"><button data-tab="sale" class="active">Caja</button><button data-tab="history">Movimientos <span id="pendingCount"></span></button><button data-tab="reports">Consultas</button></nav>
-<section id="sale">
-<div class="scope"><label>Sucursal<select id="scope"><option value="normal">General</option><option value="mercado">Mercado</option></select></label><label>Movimiento<select id="type"><option value="venta">Venta</option><option value="merma">Merma / regalo</option><option value="produccion">Producción</option><option value="abasto">Abasto a Mercado</option><option value="ajuste">Ajuste de inventario</option><option value="correccion">Corregir venta</option><option value="cancelacion">Cancelar venta</option></select></label></div>
-<div class="workspace">
-<section class="panel catalog" id="catalog"><div class="panel-head"><h2>Productos</h2><span id="catalogCount"></span></div><input id="search" type="search" placeholder="Buscar sabor o producto" autocomplete="off"><div id="categories" class="chips"></div><div id="products" class="products" aria-live="polite"></div><button id="more" class="subtle" hidden>Ver más productos</button></section>
+<main class="pos-v3" data-screen="home">
+<section class="intro"><div><p class="eyebrow">NiceCream</p><h1 id="screenTitle">Punto de venta</h1></div><span id="connection" class="connection">Sin verificar</span></section>
+<section id="home">
+  <div class="home-action"><div><p class="eyebrow">Caja</p><h2>Iniciar una venta</h2><p>Selecciona la sucursal, agrega productos y cobra.</p></div><button id="startSale" type="button">Cobrar <span aria-hidden="true">→</span></button><label class="home-branch">Sucursal<select id="homeScope"><option value="normal">General</option><option value="mercado">Mercado</option></select></label><p id="resumeHint" class="hint" hidden></p></div>
+  <h2 class="home-heading">Administración</h2><nav class="home-grid" aria-label="Administración"><a href="resumen_dia.html"><span class="home-icon" aria-hidden="true">▤</span><div><strong>Resumen del día</strong><small>General, Mercado o ambos</small></div><span>›</span></a><a href="inventarios.html"><span class="home-icon" aria-hidden="true">▦</span><div><strong>Inventarios</strong><small>Existencias y ajustes</small></div><span>›</span></a><a href="precios.html"><span class="home-icon" aria-hidden="true">$</span><div><strong>Precios</strong><small>Editar por sucursal</small></div><span>›</span></a><button id="openHistory" class="home-link"><span class="home-icon" aria-hidden="true">↻</span><div><strong>Movimientos <span id="pendingCount"></span></strong><small>Confirmaciones y folios</small></div><span>›</span></button><button id="openReports" class="home-link"><span class="home-icon" aria-hidden="true">▥</span><div><strong>Consultas</strong><small>Ventas y reportes</small></div><span>›</span></button><button id="openOperations" class="home-link"><span class="home-icon" aria-hidden="true">±</span><div><strong>Otros movimientos</strong><small>Producción, merma y correcciones</small></div><span>›</span></button></nav>
+</section>
+<nav id="screenNav" class="screen-nav" hidden><button id="goHome" type="button" class="subtle">← Inicio</button><button id="goProducts" type="button" class="subtle" hidden>← Productos</button><span id="stepLabel" class="hint"></span></nav>
+<section id="sale" hidden>
+<div class="scope" id="saleContext"><label>Sucursal<select id="scope"><option value="normal">General</option><option value="mercado">Mercado</option></select></label><label id="typeLabel">Movimiento<select id="type"><option value="venta">Venta</option><option value="merma">Merma / regalo</option><option value="produccion">Producción</option><option value="abasto">Abasto a Mercado</option><option value="ajuste">Ajuste de inventario</option><option value="correccion">Corregir venta</option><option value="cancelacion">Cancelar venta</option></select></label></div>
+<p id="saleStatus" class="sale-status" role="status"></p><div class="workspace">
+<section class="panel catalog" id="catalog"><div class="panel-head"><h2>Productos</h2><span id="catalogCount"></span></div><input id="search" type="search" placeholder="Buscar sabor o producto" autocomplete="off"><div id="categories" class="category-grid" aria-label="Familias de productos"></div><label id="subcatLabel" hidden>Tipo de producto<select id="subcat"><option value="">Todos los tipos</option></select></label><div id="products" class="products" aria-live="polite"></div><button id="more" class="subtle" hidden>Ver más productos</button></section>
 <section class="panel ticket" id="ticket"><div class="panel-head"><h2 id="ticketTitle">Ticket</h2><button class="subtle" id="clear" type="button">Vaciar</button></div>
 <div class="fields"><label>Fecha<input id="fecha" type="date"></label><label id="paymentLabel">Pago<select id="payment"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></label></div>
+<div id="cashBox" class="cash-box" hidden><label>Efectivo recibido (opcional)<input id="receivedCash" type="number" min="0" step=".01" inputmode="decimal" placeholder="Ej. 200"></label><div><small>Cambio</small><strong id="changeDue">—</strong></div></div>
 <div id="refFields" hidden><label>Issue original (número)<input id="ref" inputmode="numeric" placeholder="Ej. 434"></label><button id="loadOriginal" type="button" class="subtle">Cargar venta original</button></div>
 <div id="cart"></div><div id="promos" class="chips" hidden><button type="button" id="promoWater">5 agua · $100</button><button type="button" id="promoSugar">4 sin azúcar de agua · $150</button><button type="button" id="promoMini">5 minis agua · $30</button></div>
 <div id="adjustFields" hidden><label>Producto seleccionado<input id="sku" readonly></label><label>Modo<select id="mode"><option value="set">Fijar stock real</option><option value="delta">Sumar o restar unidades</option></select></label><label>Unidades<input id="value" type="number" step="1" inputmode="numeric"></label></div>
 <label id="notesLabel">Notas<textarea id="notes" rows="2" placeholder="Opcional"></textarea></label>
-<div id="message" role="status"></div>
+<div id="message" role="status" aria-live="polite"></div>
 <div class="checkout"><div><small id="units">0 piezas</small><strong id="total">$0.00</strong></div><button id="submit" type="button">Enviar movimiento</button></div></section>
 </div>
-<button id="jumpCart" type="button" hidden>Ver ticket</button>
+<div id="saleBar" class="sale-bar" hidden><div><small id="barUnits">0 piezas</small><strong id="barTotal">$0.00</strong></div><button id="jumpCart" type="button">Cobrar →</button></div>
 </section>
 <section id="history" hidden><div class="panel"><div class="panel-head"><h2>Movimientos de este dispositivo</h2><button id="refresh" class="subtle">Actualizar</button></div><p class="hint">Los movimientos recibidos se comprueban automáticamente. Reintenta solo si el envío quedó sin confirmar.</p><div id="receipts"></div></div></section>
 <section id="reports" hidden><div class="panel"><h2>Consultas y administración</h2><div class="report-groups"><section><h3>Ventas</h3><div class="links"><a href="resumen_dia.html">Resumen del día <span>→</span></a><a href="ventas.html">Ventas General <span>→</span></a><a href="reportes_mercado.html">Ventas Mercado <span>→</span></a><a href="reporte.html">Reporte histórico <span>→</span></a></div></section><section><h3>Existencias y catálogo</h3><div class="links"><a href="inventario.html">Inventario General <span>→</span></a><a href="inventario_mercado.html">Inventario Mercado <span>→</span></a><a href="inventario_total.html">Inventario total <span>→</span></a><a href="precios.html">Modificar precios <span>→</span></a></div></section></div><p class="hint">Las consultas se actualizan después de confirmar cada movimiento.</p></div></section>
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
 
 
 
