@@ -1887,5 +1887,29 @@
     "status": "confirmado",
     "total": "203.00",
     "unidades": 4
+  },
+  "produccion-fresa-crema-20261218-40-general": {
+    "issue": 467,
+    "type": "produccion",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "7f9a8cef199e28c3971342ce0abb8ffe7fab8d787a9f98ed60b3516e2fb91a71",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "produccion-fresa-crema-20261218-40-general",
+      "type": "produccion",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 40
+        }
+      ],
+      "notas": "Producción del viernes: 40 piezas de fresas con crema"
+    },
+    "status": "confirmado",
+    "total": "0.00",
+    "unidades": 40
   }
 }
