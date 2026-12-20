@@ -4476,5 +4476,36 @@
     "status": "confirmado",
     "total": "180.00",
     "unidades": 2
+  },
+  "6064a609-0a31-41f9-aa72-9b951539cd27": {
+    "issue": 504,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "b2fe3a0e3c69e9c326b4118fafe4198861ee4af0634313ab44a81e3eee86ade1",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "6064a609-0a31-41f9-aa72-9b951539cd27",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 0
+        },
+        {
+          "item": "HELADO-GOURMET-MEDIO-LITRO",
+          "cantidad": 2,
+          "precio": 100
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "200.00",
+    "unidades": 3
   }
 }

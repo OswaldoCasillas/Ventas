@@ -9,6 +9,8 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,80.0,80.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#2,Helado Nieve Medio Litro,activa,,
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-FRESA-CON-CREMA,4,35.0,140.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#0,PALETA CREMA Fresa con Crema,activa,,
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-VAINILLA,4,35.0,140.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#1,PALETA CREMA Vainilla,activa,,
+6064a609-0a31-41f9-aa72-9b951539cd27,2026-12-20,HELADO-CLASICO-MEDIO-LITRO,1,0.0,0.0,504,tarjeta,client:6064a609-0a31-41f9-aa72-9b951539cd27#0,Helado Clasico Medio Litro,activa,,
+6064a609-0a31-41f9-aa72-9b951539cd27,2026-12-20,HELADO-GOURMET-MEDIO-LITRO,2,100.0,200.0,504,tarjeta,client:6064a609-0a31-41f9-aa72-9b951539cd27#1,Helado Gourmet Medio Litro,activa,,
 92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.0,70.0,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#2,Helado Gourmet Mega Cono,activa,,
 92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,2,80.0,160.0,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#0,Helado Nieve Medio Litro,activa,,
 92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,0.0,0.0,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#1,Helado Nieve Medio Litro,activa,,
