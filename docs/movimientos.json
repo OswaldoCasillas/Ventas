@@ -4295,5 +4295,31 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 2
+  },
+  "e52284a7-7807-4678-9258-23fdd8796e3f": {
+    "issue": 498,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "59798f04015e77b121636c2fa59426658cf971469b7d79b8fc437705a9c941fa",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "e52284a7-7807-4678-9258-23fdd8796e3f",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "35.00",
+    "unidades": 1
   }
 }
