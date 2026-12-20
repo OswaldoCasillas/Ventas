@@ -1,36 +1,8 @@
-// docs/back-button.js  ✅ SOLO JS, sin <script>...</script>
-(() => {
-  const link = document.createElement('a');
-  link.href = './index.html';            // para páginas en /docs
-  link.textContent = '⬅ Volver al menú';
-  link.setAttribute('aria-label', 'Volver al menú principal');
-
-  Object.assign(link.style, {
-    position: 'fixed',
-    top: '16px',
-    left: '16px',
-    padding: '10px 14px',
-    background: '#111',
-    color: '#fff',
-    textDecoration: 'none',
-    borderRadius: '10px',
-    border: '1px solid #111',
-    fontFamily: 'system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif',
-    fontSize: '14px',
-    lineHeight: '1',
-    zIndex: '9999',
-    boxShadow: '0 2px 10px rgba(0,0,0,.15)',
-    opacity: '0.92'
-  });
-
-  link.addEventListener('mouseenter', () => link.style.opacity = '1');
-  link.addEventListener('mouseleave', () => link.style.opacity = '0.92');
-
-  // Si hay un header/nav sticky alto, baja el botón un poco
-  const headerLike = document.querySelector('header, nav');
-  if (headerLike) link.style.top = '64px';
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.body.appendChild(link);
-  });
+(()=>{"use strict";
+const root=new URL("./",document.currentScript.src),home=new URL("index.html",root);
+function start(){if(document.getElementById("nc-navigation"))return;const current=new URL(location.href);const isInventory=/\/inventario(?:_mercado|_total)?\.html$/.test(current.pathname);const fallback=new URL(isInventory?"inventarios.html":"index.html",root);
+const nav=document.createElement("nav");nav.id="nc-navigation";nav.setAttribute("aria-label","Navegación de NiceCream");const style=document.createElement("style");style.textContent="#nc-navigation{max-width:1100px;margin:8px auto 12px;padding:0 12px;display:flex;gap:8px;box-sizing:border-box;align-items:center;justify-content:space-between}#nc-navigation a{display:inline-flex;flex:1 1 0;min-height:44px;align-items:center;justify-content:center;gap:6px;padding:9px 12px;box-sizing:border-box;border-radius:11px;font:700 15px system-ui,-apple-system,sans-serif;color:#173e58;background:#e6ebe8;border:1px solid #d2dcd8;text-decoration:none;text-align:center;white-space:normal;line-height:1.2}#nc-navigation a:last-child{color:#fff;background:#173e58;border-color:#173e58}#nc-navigation a:focus-visible{outline:3px solid #277b6c;outline-offset:2px}@media(min-width:700px){#nc-navigation{justify-content:flex-start}#nc-navigation a{flex:0 1 auto;min-width:150px}}";document.head.append(style);
+const back=document.createElement("a");back.textContent="← Atrás";back.href=fallback.href;back.addEventListener("click",e=>{let ref;try{ref=new URL(document.referrer)}catch{}if(ref&&ref.origin===root.origin&&ref.pathname.startsWith(root.pathname)&&ref.pathname!==current.pathname&&history.length>1){e.preventDefault();history.back()}});
+const menu=document.createElement("a");menu.textContent="⌂ Menú principal";menu.href=home.href;nav.append(back,menu);const header=document.body.querySelector("header");if(header&&header.parentNode===document.body)header.after(nav);else document.body.prepend(nav);
+}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
