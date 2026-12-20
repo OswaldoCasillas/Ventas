@@ -4069,5 +4069,46 @@
         "control_stock": "0"
       }
     ]
+  },
+  "13bb1e73-26dc-4989-8d4d-244bd2a4162d": {
+    "issue": 492,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "93633f42c625c10c6ed084ac55c884dfa0c8812d0c874d52076aeecb29eea8c7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "13bb1e73-26dc-4989-8d4d-244bd2a4162d",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "BOTANA-DORILOCOS",
+          "cantidad": 1,
+          "precio": 55
+        },
+        {
+          "item": "PALETA-CREMA-COCO",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 3,
+          "precio": 10
+        },
+        {
+          "item": "EXTRA-CONO",
+          "cantidad": 1,
+          "precio": 5
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "125.00",
+    "unidades": 6
   }
 }
