@@ -857,7 +857,7 @@
   {
     "item": "PALETA-MINI-MINI-AGUA",
     "descripcion": "PALETA MINI Mini Agua",
-    "stock": 40,
+    "stock": 39,
     "precio": 7.0,
     "product_id": "MINIAGUA6",
     "control_stock": "1",
@@ -875,7 +875,7 @@
   {
     "item": "PALETA-MINI-MINI-CREMA",
     "descripcion": "PALETA MINI Mini Crema",
-    "stock": 39,
+    "stock": 38,
     "precio": 10.0,
     "product_id": "C371ED40",
     "control_stock": "1",

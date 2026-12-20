@@ -2352,5 +2352,36 @@
     "status": "confirmado",
     "total": "90.00",
     "unidades": 2
+  },
+  "conciliacion-20261218-general-1521-minis": {
+    "issue": 482,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "42aac04b4f6488ea318135798c17d259564d1c7e0aaf5782e836e283f14e9a00",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliacion-20261218-general-1521-minis",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 1,
+          "precio": 7
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 1,
+          "precio": 10
+        }
+      ],
+      "notas": "Conciliación viernes 18, 15:21 · ticket $17. Propietario confirmó mini crema y mini agua; sin mini perro."
+    },
+    "status": "confirmado",
+    "total": "17.00",
+    "unidades": 2
   }
 }
