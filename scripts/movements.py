@@ -66,7 +66,7 @@ def load_state():
 
 def process(state, p, number):
     typ, scope = p.get("type"), p.get("scope")
-    initial = typ == "inventario_inicial"
+    initial = typ in {"inventario_inicial","inventario_real"}
     if not initial and (typ not in TYPES or scope not in FILES):
         raise Invalid("Tipo o sucursal inválida")
     try:
@@ -77,6 +77,33 @@ def process(state, p, number):
     txn = p["client_txn_id"]
     # One-time owner-authorized opening count. The ledger prevents replays,
     # and the worker commits both branches as one atomic transaction.
+    if typ == "inventario_real":
+        # Exact owner-authorized reconciliation; never rewrites sales, receipts,
+        # prices or activity flags. Reject if any authoritative source changed.
+        if scope != "ambos" or txn != "inventario-real-20261220-85-sabores-v1" or digest(p) != "33d622a2edb8ace1c8f32a6a6f681a9eaeebaff832715c8e2bf2a95a34eeae73":
+            raise Invalid("Conciliación de inventario no autorizada")
+        if digest(state) != p["snapshot"]:
+            raise Invalid("Cambió el inventario o hubo otros movimientos; recalcular antes de aplicar")
+        requested = {v[0]: (integer(v[1]), integer(v[2])) for v in p["conteo"]}
+        if len(requested) != 85 or any(min(v)<0 for v in requested.values()):
+            raise Invalid("Lista de 85 sabores inválida")
+        summary, changes = {}, []
+        for i, branch in enumerate(("normal","mercado")):
+            rows = state[FILES[branch][0]]
+            skus = {r["item"] for r in rows}
+            if len(skus)!=len(rows) or not requested.keys() <= skus:
+                raise Invalid("Catálogo cambiado: " + branch)
+            for r in rows:
+                sku=r["item"]; tracked=sku in requested
+                before=integer(r["stock"]); control=r.get("control_stock","1")
+                after=requested[sku][i] if tracked else 0
+                r["stock"]=str(after);r["control_stock"]="1" if tracked else "0"
+                if before!=after or control!=r["control_stock"]:
+                    changes.append({"scope":branch,"sku":sku,"antes":before,"despues":after,"control_stock":r["control_stock"]})
+            summary[branch]={"productos":85,"unidades":sum(v[i] for v in requested.values())}
+        if summary["normal"]["unidades"]!=2885 or summary["mercado"]["unidades"]!=134:
+            raise Invalid("Totales de conciliación discrepantes")
+        return {"sucursales":summary,"ajustes":changes}
     if initial:
         if (scope != "ambos" or txn != "inicio-stock-40-20261219-v1"
                 or p["fecha"] != "2026-12-19" or p.get("valor") != 40
@@ -280,6 +307,7 @@ def process(state, p, number):
         r = row(p.get("sku"))
         if not tracked(r):
             raise Invalid("Este SKU no tiene control de stock")
+        before = integer(r["stock"])
         valor = integer(p.get("valor"))
         if p.get("modo") == "set":
             if valor < 0:
@@ -289,7 +317,7 @@ def process(state, p, number):
             change(r, valor)
         else:
             raise Invalid("Modo inválido")
-        return {"stock": r["stock"], "sku": r["item"]}
+        return {"stock": r["stock"], "sku": r["item"], "antes": before, "despues": integer(r["stock"])}
     items = p.get("items")
     if not isinstance(items, list) or not 1 <= len(items) <= 200:
         raise Invalid("Agrega productos")
@@ -408,6 +436,18 @@ def run():
             menu[-1]["stock"] = int(r["stock"])
             menu[-1]["precio"] = float(r["precio"] or 0)
         menu_path.write_text(json.dumps(menu, ensure_ascii=False, indent=2)+"\n")
+    write_csv(DOCS/"traspasos_detalle.csv",state["transfer_mercado.csv"],MOV_FIELDS)
+    reconciliation=ledger.get("inventario-real-20261220-85-sabores-v1",{})
+    adjustments=[]
+    if reconciliation.get("status")=="confirmado":
+        first=int(reconciliation["issue"])
+        for entry in ledger.values():
+            if entry.get("status")!="confirmado" or entry.get("type")!="ajuste" or int(entry["issue"])<=first:
+                continue
+            payload=entry["payload"]
+            if "antes" in entry and "despues" in entry:
+                adjustments.append(dict(fecha=entry["fecha"],item=payload["sku"],cantidad=int(entry["despues"])-int(entry["antes"]),scope=entry["scope"],issue=entry["issue"]))
+    write_csv(DOCS/"ajustes_detalle.csv",adjustments,["fecha","item","cantidad","scope","issue"])
     report = {"generated_at": date.today().isoformat()}
     for tag,scope in (("general","normal"),("mercado","mercado")):
         rows=state[FILES[scope][0]]
@@ -434,6 +474,7 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
+
 
 
 
