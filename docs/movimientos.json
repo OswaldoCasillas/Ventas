@@ -1587,5 +1587,37 @@
     "status": "confirmado",
     "total": "85.00",
     "unidades": 2
+  },
+  "conciliacion-20261219-general-1829-corr456": {
+    "issue": 457,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "762e46567aa5dc13df42ded4aba0e9a90d50921feb0a5a1ad8325f801d15ddc5",
+    "payload": {
+      "version": 2,
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1829-corr456",
+      "notas": "Conciliación WhatsApp: ticket 18:19 de $85; propietario confirmó efectivo, no tarjeta.",
+      "issue_ref": "456",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "85.00",
+    "unidades": 2
   }
 }
