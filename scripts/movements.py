@@ -18,9 +18,9 @@ FILES = {
     "mercado": ("inventory_mercado.csv", "sales_mercado.csv"),
 }
 SALE_FIELDS = "txn_id fecha item cantidad precio_unit importe issue metodo_pago source_id descripcion status correction_ref notas".split()
-INV_FIELDS = "item descripcion stock precio product_id control_stock".split()
+INV_FIELDS = "item descripcion stock precio product_id control_stock activo".split()
 MOV_FIELDS = "fecha item cantidad issue source_id descripcion".split()
-TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos"}
+TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos", "producto_alta", "producto_estado"}
 
 class Invalid(ValueError):
     pass
@@ -158,6 +158,31 @@ def process(state, p, number):
             inv.append(r)
             before = None
         return {"sku": sku, "precio_anterior": before, "precio": "60.00"}
+    if typ == "producto_alta":
+        sku, name = p.get("sku"), p.get("descripcion")
+        control, stock = p.get("control_stock"), integer(p.get("stock"))
+        if (not isinstance(sku, str) or not re.fullmatch(r"[A-Z0-9_-]{1,120}", sku)
+                or not isinstance(name, str) or not name.strip() or len(name) > 100
+                or type(control) is not bool or stock < 0 or (not control and stock)
+                or not notes.strip()):
+            raise Invalid("Datos de producto inválidos")
+        if sku in lookup or any(r["descripcion"].strip().casefold() == name.strip().casefold() for r in inv):
+            raise Invalid("Ya existe un producto con este nombre o SKU; búscalo para editar o reactivar.")
+        price = money(p.get("precio"))
+        inv.append(dict(item=sku, descripcion=name.strip(), stock=str(stock), precio=f"{price:.2f}",
+                        product_id=hashlib.sha256(sku.encode()).hexdigest()[:12].upper(),
+                        control_stock="1" if control else "0", activo="1"))
+        return {"sku": sku, "precio": f"{price:.2f}", "stock": stock, "activo": True}
+    if typ == "producto_estado":
+        r = row(p.get("sku"))
+        before = r.get("activo", "1") != "0"
+        target, expected = p.get("activo"), p.get("activo_anterior")
+        if type(target) is not bool or type(expected) is not bool or not notes.strip():
+            raise Invalid("Estado inválido")
+        if before != expected and before != target:
+            raise Invalid("El estado del producto cambió. Recarga el catálogo.")
+        r["activo"] = "1" if target else "0"
+        return {"sku": r["item"], "activo": target}
     if typ == "precio":
         if not notes.strip():
             raise Invalid("Motivo obligatorio")
@@ -198,6 +223,8 @@ def process(state, p, number):
             raise Invalid("Producto inválido")
         sku = item.get("item")
         r = row(sku)
+        if typ == "venta" and r.get("activo", "1") == "0":
+            raise Invalid("Producto retirado del catálogo: " + sku)
         qty = integer(item.get("cantidad"), True)
         units += qty
         base = dict(fecha=p["fecha"], item=sku, cantidad=qty, issue=str(number), source_id=f"client:{txn}#{i}", descripcion=r.get("descripcion", sku))
@@ -327,5 +354,6 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
+
 
 
