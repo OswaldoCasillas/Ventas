@@ -10,6 +10,41 @@
 <script src="config.js" defer></script>
 <link rel="stylesheet" href="pos-v3.css?v=2">
 <script src="pos-v3.js?v=6" defer></script>
+<style>
+#promos.promo-panel{display:block;margin:14px 0;padding:14px;border:2px solid #16806b;border-radius:15px;background:#eef9f2;color:#145549}
+#promos.promo-panel[hidden],#promos [hidden]{display:none!important}
+#promos h3{font-size:17px;margin:0 0 6px}#promos p{margin:8px 0;font-size:14px}
+.pos-v3 .ticket #promos button{display:block;width:100%;min-height:48px;margin:8px 0;background:#176851;color:white;text-align:left;font-size:15px;padding:10px 14px}
+.pos-v3 .ticket #promos button.applied{background:#d2e8da;color:#155749}.pos-v3 #jumpCart{white-space:normal;line-height:1.2}
+</style>
+<script>
+// Checkout suggestions: use the existing promotion and ledger logic, never auto-discount.
+document.addEventListener('DOMContentLoaded',()=>{
+ const chamoy='EXTRA-CHAMOY';
+ paletaExtraSkus.push(chamoy);
+ const getExtras=availableExtras;
+ availableExtras=()=>getExtras().filter(p=>$('scope').value==='normal'||p.item===chamoy);
+ eligibleExtra=x=>paymentType()&&x.item.startsWith('PALETA-')&&!x.item.includes('PERRO')&&availableExtras().length>0;
+ const panel=$('promos');panel.className='promo-panel';$('cart').before(panel);
+ const heading=node('h3','Promociones del ticket'),prompt=node('p','¿Deseas aplicar alguna de estas promociones?'),hint=node('p','Si no deseas aplicarlas, continúa con el cobro normal.','hint');prompt.setAttribute('role','status');panel.prepend(heading,prompt);panel.append(hint);
+ const promos=[
+  {id:'promoWater',tag:'water',label:'5 paletas de agua · $100',pack:5,unit:20,match:s=>s.startsWith('PALETA-AGUA-')&&!s.includes('PREMIUM')&&!s.includes('CHAMOY')&&!s.includes('FRUTOS-ROJOS')},
+  {id:'promoSugar',tag:'sugar',label:'4 sin azúcar de agua · $150',pack:4,unit:37.5,match:s=>s.startsWith('PALETA-SIN-AZUCAR-')&&sugarWater.has(s.slice('PALETA-SIN-AZUCAR-'.length))},
+  {id:'promoMini',tag:'mini',label:'5 minis de agua · $30',pack:5,unit:6,match:s=>s==='PALETA-MINI-MINI-AGUA'}
+ ];
+ const enabled=()=>$('type').value==='venta'&&$('scope').value==='normal';
+ const canApply=p=>{const rows=cart.filter(x=>p.match(x.item));return rows.reduce((n,x)=>n+x.cantidad,0)===p.pack&&rows.every(x=>!x.promoTag)&&rows.reduce((n,x)=>n+cents(x.precio)*x.cantidad,0)>cents(p.unit)*p.pack};
+ const canCover=()=>menu.some(p=>p.item===creamMiniSku&&String(p.activo??'1')!=='0')&&availableExtras().some(p=>p.item===chocolateCoverageSku)&&cart.some(x=>x.item===creamMiniSku&&x.promoTag!=='miniCovered'&&(!x.extra||x.extra.item===chocolateCoverageSku));
+ for(const p of promos){const b=$(p.id);b.onclick=()=>{if(!enabled())return;const rows=cart.filter(x=>x.promoTag===p.tag);if(rows.length){for(const x of rows){x.precio=x.promoOriginal;delete x.promoOriginal;delete x.promoTag}renderCart();saveDraft();return}if(canApply(p))applyPromo(p.match,p.pack,p.unit,p.tag)}}
+ const originalRender=renderCart;
+ function updatePromos(){let n=0,applied=0;const active=enabled();for(const p of promos){const found=active&&canApply(p),used=active&&cart.some(x=>x.promoTag===p.tag),b=$(p.id);b.hidden=!found&&!used;b.classList.toggle('applied',used);b.textContent=used?'✓ '+p.label+' · Quitar':'Aplicar '+p.label;if(found)n++;if(used)applied++}
+ const cover=active&&canCover();$('promoMiniCovered').hidden=!cover;$('promoMiniCovered').textContent='Agregar cobertura · Mini crema $13';if(cover)n++;
+ panel.hidden=!n&&!applied;prompt.hidden=!n;hint.hidden=!n;$('jumpCart').textContent=n?'Carrito · '+n+' promo'+(n===1?'':'s')+' →':'Cobrar →';}
+ renderCart=()=>{originalRender();updatePromos()};
+ const originalCatalog=renderCatalog;renderCatalog=()=>{originalCatalog();updatePromos()};
+ renderCart();
+});
+</script>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
