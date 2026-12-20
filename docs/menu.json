@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 47,
+    "stock": 46,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -290,7 +290,7 @@
   {
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "stock": 33,
+    "stock": 32,
     "precio": 30.0,
     "product_id": "81CEF3B7",
     "control_stock": "1",
@@ -335,7 +335,7 @@
   {
     "item": "PALETA-AGUA-MANDARINA",
     "descripcion": "PALETA AGUA Mandarina",
-    "stock": 22,
+    "stock": 21,
     "precio": 30.0,
     "product_id": "3D2B18C9",
     "control_stock": "1",
@@ -353,7 +353,7 @@
   {
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "stock": 34,
+    "stock": 33,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
     "control_stock": "1",
@@ -371,7 +371,7 @@
   {
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "stock": 48,
+    "stock": 47,
     "precio": 30.0,
     "product_id": "BFE88BE3",
     "control_stock": "1",
@@ -578,7 +578,7 @@
   {
     "item": "PALETA-CREMA-DURAZNOS-CON-CREMA",
     "descripcion": "PALETA CREMA Duraznos con Crema",
-    "stock": 28,
+    "stock": 27,
     "precio": 35.0,
     "product_id": "C8A28FAC",
     "control_stock": "1",
@@ -785,7 +785,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
     "descripcion": "PALETA CREMA PREMIUM Selva Negra",
-    "stock": 41,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "05833CE3",
     "control_stock": "1",
@@ -1266,6 +1266,15 @@
     "precio": 45.0,
     "product_id": "9E107C993D62",
     "control_stock": "1",
+    "activo": "1"
+  },
+  {
+    "item": "EXTRA-CHAMOY",
+    "descripcion": "EXTRA Chamoy extra",
+    "stock": 0,
+    "precio": 5.0,
+    "product_id": "DEE2D691A84B",
+    "control_stock": "0",
     "activo": "1"
   }
 ]
