@@ -4507,5 +4507,31 @@
     "status": "confirmado",
     "total": "200.00",
     "unidades": 3
+  },
+  "83be22f2-3f8b-47fe-81f7-e3ff61d4279e": {
+    "issue": 506,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "cee9ea8c54b77b2fb4ff8a69e05c2a4ef17977554608fe3c5d33eb282d158976",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "83be22f2-3f8b-47fe-81f7-e3ff61d4279e",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "35.00",
+    "unidades": 1
   }
 }
