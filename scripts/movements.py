@@ -20,7 +20,7 @@ FILES = {
 SALE_FIELDS = "txn_id fecha item cantidad precio_unit importe issue metodo_pago source_id descripcion status correction_ref notas".split()
 INV_FIELDS = "item descripcion stock precio product_id control_stock activo".split()
 MOV_FIELDS = "fecha item cantidad issue source_id descripcion".split()
-TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos", "producto_alta", "producto_estado"}
+TYPES = {"venta", "merma", "produccion", "abasto", "ajuste", "correccion", "cancelacion", "precio", "alta_dorilocos", "producto_alta", "producto_estado", "cierre_mercado"}
 
 class Invalid(ValueError):
     pass
@@ -121,6 +121,51 @@ def process(state, p, number):
         r["stock"] = str(after)
     notes = str(p.get("notas", ""))[:500]
     payment = p.get("metodo_pago")
+    if typ == "cierre_mercado":
+        if scope != "mercado" or not notes.strip():
+            raise Invalid("Cierre de Mercado: motivo obligatorio")
+        items = p.get("items")
+        if not isinstance(items, list) or not 1 <= len(items) <= 200:
+            raise Invalid("No hay diferencias que registrar")
+        seen, prepared, total, units, waste = set(), [], Decimal("0"), 0, 0
+        for entry in items:
+            if not isinstance(entry, dict):
+                raise Invalid("Renglón inválido")
+            sku = entry.get("item")
+            if not isinstance(sku, str) or sku in seen:
+                raise Invalid("SKU repetido o inválido")
+            seen.add(sku)
+            r = row(sku)
+            if not tracked(r) or not (sku.startswith("PALETA-") or sku == "PALETAS-PERRO") or "MINI" in sku:
+                raise Invalid("Solo paletas grandes con control de stock")
+            before, after, lost = (integer(entry.get(k)) for k in ("stock_anterior", "stock_final", "merma"))
+            if before != integer(r["stock"]):
+                raise Invalid("Cambió inventario de " + sku + "; recarga y reconcilia")
+            if not 0 <= after <= before or not 0 <= lost <= before-after:
+                raise Invalid("Conteo o merma inválida en " + sku)
+            allocations = entry.get("ventas")
+            if not isinstance(allocations, list) or len(allocations)>40:
+                raise Invalid("Desglose inválido")
+            sold = 0
+            for v in allocations:
+                if not isinstance(v, dict) or v.get("metodo_pago") not in {"efectivo","tarjeta","transferencia"}:
+                    raise Invalid("Método inválido")
+                qty, price = integer(v.get("cantidad"), True), money(v.get("precio"))
+                sold += qty
+                total += price * qty
+                prepared.append((r, qty, price, v["metodo_pago"]))
+            if sold + lost != before-after:
+                raise Invalid("Las ventas y mermas no cuadran con el conteo de " + sku)
+            if lost:
+                prepared.append((r,lost,Decimal("0"),"merma"))
+            units += sold
+            waste += lost
+        if not prepared:
+            raise Invalid("No hay diferencias de inventario")
+        for i,(r,qty,price,method) in enumerate(prepared):
+            change(r,-qty)
+            sales.append(dict(txn_id=txn+"-"+method,fecha=p["fecha"],item=r["item"],cantidad=qty,precio_unit=f"{price:.2f}",importe=f"{price*qty:.2f}",issue=str(number),metodo_pago=method,source_id=f"client:{txn}#{i}",descripcion=r.get("descripcion",r["item"]),status="activa",correction_ref="",notas="Cierre Mercado · "+notes))
+        return {"total":f"{total:.2f}", "unidades":units, "mermas":waste}
     original = []
     if typ in {"correccion", "cancelacion"}:
         ref = issue_number(p.get("issue_ref", ""))
@@ -129,6 +174,8 @@ def process(state, p, number):
         original = [r for r in sales if issue_number(r.get("issue", "")) == ref and r.get("status", "") in ("", "activa")]
         if not original:
             raise Invalid("Venta original no encontrada o ya revertida")
+        if any(str(r.get("notas","")).startswith("Cierre Mercado · ") for r in original):
+            raise Invalid("El cierre agrupado requiere conciliación de inventario; no se corrige como ticket individual")
         if any(r.get("metodo_pago") == "merma" for r in original):
             raise Invalid("No se puede corregir una merma como venta")
         for r in original:
@@ -354,6 +401,7 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
+
 
 
 
