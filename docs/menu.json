@@ -632,7 +632,7 @@
   {
     "item": "PALETA-CREMA-OREO",
     "descripcion": "PALETA CREMA Oreo",
-    "stock": 40,
+    "stock": 39,
     "precio": 35.0,
     "product_id": "02298874",
     "control_stock": "1",
@@ -785,7 +785,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
     "descripcion": "PALETA CREMA PREMIUM Selva Negra",
-    "stock": 39,
+    "stock": 37,
     "precio": 40.0,
     "product_id": "05833CE3",
     "control_stock": "1",
@@ -1010,7 +1010,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-MANGO",
     "descripcion": "PALETA SIN AZUCAR Mango",
-    "stock": 40,
+    "stock": 39,
     "precio": 45.0,
     "product_id": "DC109062",
     "control_stock": "1",
