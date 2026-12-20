@@ -48,7 +48,7 @@ async function catalog(preserve=false){
  try{const r=await fetch(($("scope").value==="mercado"?"menu_mercado.json":"menu.json")+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error();const m=await r.json();if(request!==loading)return;const seen=new Set();const next=m.filter(x=>x.item&&Number.isFinite(Number(x.precio))&&!seen.has(x.item)&&seen.add(x.item));const changed=JSON.stringify(next)!==JSON.stringify(menu);menu=next;if(!preserve){category="";subcat="";limit=60}if(changed||!preserve){renderCatalog();if(screen==="checkout"||screen==="operations")renderCart()}}catch{if(request===loading&&!preserve)$("products").textContent="No se pudo cargar el catálogo. Recarga la página."}
 }
 function renderCatalog(){
- const base=menu.filter(x=>!["produccion","abasto","ajuste"].includes($("type").value)||String(x.control_stock)!=="0");
+ const base=menu.filter(x=>(!["venta","correccion"].includes($("type").value)||String(x.activo??"1")!=="0")&&(!["produccion","abasto","ajuste"].includes($("type").value)||String(x.control_stock)!=="0"));
  const chips=$("categories");chips.replaceChildren();
  for(const [c,label] of [["","Todos"],...families.filter(f=>base.some(x=>family(x.item)===f[0]))]){const b=button(label,()=>{category=c;subcat="";limit=60;renderCatalog()},c===category?"active":"");b.setAttribute("aria-pressed",String(c===category));chips.append(b)}
  const branch=base.filter(x=>!category||family(x.item)===category),types=[...new Set(branch.map(x=>cat(x.item)))].sort((a,b)=>typeName(a).localeCompare(typeName(b),"es"));
@@ -63,7 +63,7 @@ function renderCatalog(){
  $("more").hidden=list.length<=limit;
 }
 $("subcat").onchange=()=>{subcat=$("subcat").value;limit=60;renderCatalog()};
-function add(p){if($("type").value==="ajuste"){$("sku").value=p.item;saveDraft();$("value").focus();return}
+function add(p){if(["venta","correccion"].includes($("type").value)&&String(p.activo??"1")==="0")return;if($("type").value==="ajuste"){$("sku").value=p.item;saveDraft();$("value").focus();return}
  if($("type").value==="cancelacion")return;
  const price=paymentType()?Number(p.precio):0;
  $("saleStatus").textContent="";
@@ -75,7 +75,7 @@ function restoreInvalidPromos(){
 // Attached extras are persisted in the draft and posted as their own catalogue SKU.
 const paletaExtraSkus=["EXTRA-COBERTURA-CHOCOLATE","EXTRA-COBERTURA-CON-TOPPING"];
 function eligibleExtra(x){return $("scope").value==="normal"&&paymentType()&&(x.item.startsWith("PALETA-")||x.item==="PALETAS-PERRO")&&!/PERRO/.test(x.item)}
-function availableExtras(){return paletaExtraSkus.map(s=>menu.find(p=>p.item===s)).filter(Boolean)}
+function availableExtras(){return paletaExtraSkus.map(s=>menu.find(p=>p.item===s)).filter(p=>p&&String(p.activo??"1")!=="0")}
 // 3x2 en medios: el precio de catálogo del carrito no se modifica.
 const halfScopes=new Set(["normal"]);
 function halfOfferEnabled(){return $("type").value==="venta"&&halfScopes.has($("scope").value)}
@@ -162,8 +162,8 @@ let refreshing=false;
 async function refresh(){if(refreshing||!auth())return;refreshing=true;
  try{for(const rec of outbox.filter(r=>!["confirmado","rechazado","enviando"].includes(r.status))){try{const r=await api({action:"status",client_txn_id:rec.payload.client_txn_id,expected:rec.payload});if(["confirmado","rechazado"].includes(r.status)){Object.assign(rec,{status:r.status,issue:r.issue,detail:r.detail||"Aplicado y verificado",total:r.total});persist();if(rec.payload.client_txn_id===lastSubmittedId){$("message").textContent=rec.status==="confirmado"?"✓ Movimiento confirmado.":"Movimiento rechazado: "+rec.detail;$("saleStatus").textContent=$("message").textContent;}catalog(true)}}catch(e){$("connection").textContent="Sin verificar";break}}}finally{refreshing=false}}
 $("refresh").onclick=()=>{refresh();catalog(true)};setInterval(refresh,5000);setInterval(()=>{if(!document.hidden)catalog(true)},15000);window.addEventListener("online",()=>{refresh();catalog(true)});document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();catalog(true)}});window.addEventListener("pageshow",refresh);
-function loadLegacy(){const raw=args.get("data");if(!raw)return false;try{const d=JSON.parse(raw);$("type").value="correccion";$("scope").value=d.scope==="mercado"?"mercado":"normal";$("fecha").value=d.fecha||dateToday();$("ref").value=String(d.issue||"").split("/").pop();$("payment").value=d.metodo_pago||"efectivo";cart=(d.items||[]).map(x=>({...x,precio:Number(x.precio),cantidad:Number(x.cantidad)}));return true}catch{return false}}
-$("loadOriginal").onclick=()=>{$("message").textContent="Abre la venta desde Consultas → Ventas y selecciona Corregir esta venta. El folio identifica una sola operación."};
+function loadLegacy(){const raw=args.get("data");if(!raw)return false;try{const d=JSON.parse(raw);draftId=crypto.randomUUID();$("notes").value="";$("type").value="correccion";$("scope").value=d.scope==="mercado"?"mercado":"normal";$("fecha").value=d.fecha||dateToday();$("ref").value=String(d.issue||"").split("/").pop();$("payment").value=d.metodo_pago||"efectivo";cart=(d.items||[]).map(x=>({...x,precio:Number(x.precio),cantidad:Number(x.cantidad)}));return true}catch{return false}}
+$("loadOriginal").onclick=()=>{location.href="resumen_dia.html"};
 $("jumpCart").onclick=()=>{if(cart.length&&!busy){$("message").textContent="";showScreen("checkout")}};
 function updateChange(){const cash=$("payment").value==="efectivo"&&$("type").value==="venta";$("cashBox").hidden=!cash;const raw=$("receivedCash").value,total=ticketCents()/100;$("changeDue").textContent=raw===""?"—":Number(raw)<total?"Faltan "+money(total-Number(raw)):money(Number(raw)-total);}
 $("receivedCash").oninput=updateChange;$("payment").addEventListener("change",updateChange);
@@ -171,6 +171,7 @@ outbox=read(keyName,[]);outbox.forEach(r=>{if(r.status==="enviando")r.status="si
 $("fecha").value=(d.cart?.length||d.ref||d.sku)?d.fecha||dateToday():dateToday();$("scope").value=d.scope||"normal";$("type").value=d.type||"venta";$("payment").value=d.metodo_pago||"efectivo";$("notes").value=d.notas||"";$("ref").value=d.ref||"";$("sku").value=d.sku||"";$("mode").value=d.mode||"set";$("value").value=d.value||"";cart=d.cart||[];
 if((!cart.length||!args.has("data")||confirm("¿Reemplazar el carrito actual por la venta a corregir?"))&&!loadLegacy()&&args.has("type")&&!cart.length){if(labels[args.get("type")])$("type").value=args.get("type");if(["normal","mercado"].includes(args.get("scope")))$("scope").value=args.get("scope");if(args.has("sku"))$("sku").value=args.get("sku")}
 lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.client_txn_id===draftId))resetDraft();setup();catalog();saveDraft();updateCount();renderReceipts();if(args.has("type")||args.has("data")){operations=$("type").value!=="venta";showScreen(operations?"operations":"products")}else showScreen("home");refresh();
+
 
 
 
