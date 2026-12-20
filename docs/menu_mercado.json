@@ -925,5 +925,14 @@
     "product_id": "8D1F092D6A9D",
     "control_stock": "1",
     "activo": "1"
+  },
+  {
+    "item": "PALETA-SIN-AZUCAR-GLORIA",
+    "descripcion": "PALETA SIN AZUCAR Gloria Keto",
+    "stock": 2,
+    "precio": 45.0,
+    "product_id": "9E107C993D62",
+    "control_stock": "1",
+    "activo": "1"
   }
 ]
