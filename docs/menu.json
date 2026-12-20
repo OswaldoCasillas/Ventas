@@ -452,7 +452,7 @@
   {
     "item": "PALETA-AGUA-SANDIA",
     "descripcion": "PALETA AGUA Sandia",
-    "stock": 54,
+    "stock": 53,
     "precio": 30.0,
     "product_id": "21BFA58F",
     "control_stock": "1",
@@ -659,7 +659,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-CAJETA",
     "descripcion": "PALETA CREMA PREMIUM Cajeta",
-    "stock": 13,
+    "stock": 12,
     "precio": 40.0,
     "product_id": "6AD82AE1",
     "control_stock": "1",

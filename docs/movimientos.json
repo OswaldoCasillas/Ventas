@@ -4321,5 +4321,67 @@
     "status": "confirmado",
     "total": "35.00",
     "unidades": 1
+  },
+  "e2825902-a466-49d9-9482-7ad9925f3ed0": {
+    "issue": 499,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "25dd4fc7d0127b7247febcd074dce22f7d7af6ff34a5ea0851f407117d0c0303",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "e2825902-a466-49d9-9482-7ad9925f3ed0",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 3,
+          "precio": 45
+        },
+        {
+          "item": "HELADO-SIN-AZUCAR-SENCILLO",
+          "cantidad": 1,
+          "precio": 50
+        },
+        {
+          "item": "PALETA-AGUA-SANDIA",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "215.00",
+    "unidades": 5
+  },
+  "26ad43ef-7d49-4d7a-960d-31e0117cb514": {
+    "issue": 500,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "2766d84c17e0ceb48fd683a8a4f2d0362c45f6bbf36497a1723f0052de029137",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "26ad43ef-7d49-4d7a-960d-31e0117cb514",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-CAJETA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }
