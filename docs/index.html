@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
 <link rel="stylesheet" href="pos-v3.css?v=2">
-<script src="pos-v3.js?v=2" defer></script>
+<script src="pos-v3.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
@@ -23,12 +23,12 @@
 <section id="sale" hidden>
 <div class="scope" id="saleContext"><label>Sucursal<select id="scope"><option value="normal">General</option><option value="mercado">Mercado</option></select></label><label id="typeLabel">Movimiento<select id="type"><option value="venta">Venta</option><option value="merma">Merma / regalo</option><option value="produccion">Producción</option><option value="abasto">Abasto a Mercado</option><option value="ajuste">Ajuste de inventario</option><option value="correccion">Corregir venta</option><option value="cancelacion">Cancelar venta</option></select></label></div>
 <p id="saleStatus" class="sale-status" role="status"></p><div class="workspace">
-<section class="panel catalog" id="catalog"><div class="panel-head"><h2>Productos</h2><span id="catalogCount"></span></div><input id="search" type="search" placeholder="Buscar sabor o producto" autocomplete="off"><div id="categories" class="category-grid" aria-label="Familias de productos"></div><label id="subcatLabel" hidden>Tipo de producto<select id="subcat"><option value="">Todos los tipos</option></select></label><div id="products" class="products" aria-live="polite"></div><button id="more" class="subtle" hidden>Ver más productos</button></section>
+<section class="panel catalog" id="catalog"><div class="panel-head"><h2>Productos</h2><span id="catalogCount"></span></div><input id="search" type="search" placeholder="Buscar sabor o producto" autocomplete="off"><p id="halfOfferCatalog" class="extra-control hint" hidden></p><div id="categories" class="category-grid" aria-label="Familias de productos"></div><label id="subcatLabel" hidden>Tipo de producto<select id="subcat"><option value="">Todos los tipos</option></select></label><div id="products" class="products" aria-live="polite"></div><button id="more" class="subtle" hidden>Ver más productos</button></section>
 <section class="panel ticket" id="ticket"><div class="panel-head"><h2 id="ticketTitle">Ticket</h2><button class="subtle" id="clear" type="button">Vaciar</button></div>
 <div class="fields"><label>Fecha<input id="fecha" type="date"></label><label id="paymentLabel">Pago<select id="payment"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></label></div>
 <div id="cashBox" class="cash-box" hidden><label>Efectivo recibido (opcional)<input id="receivedCash" type="number" min="0" step=".01" inputmode="decimal" placeholder="Ej. 200"></label><div><small>Cambio</small><strong id="changeDue">—</strong></div></div>
 <div id="refFields" hidden><label>Issue original (número)<input id="ref" inputmode="numeric" placeholder="Ej. 434"></label><button id="loadOriginal" type="button" class="subtle">Cargar venta original</button></div>
-<div id="cart"></div><div id="promos" class="chips" hidden><button type="button" id="promoWater">5 agua · $100</button><button type="button" id="promoSugar">4 sin azúcar de agua · $150</button><button type="button" id="promoMini">5 minis agua · $30</button></div>
+<div id="cart"></div><p id="halfOfferInfo" class="extra-control extra-selected" role="status" hidden></p><div id="promos" class="chips" hidden><button type="button" id="promoWater">5 agua · $100</button><button type="button" id="promoSugar">4 sin azúcar de agua · $150</button><button type="button" id="promoMini">5 minis agua · $30</button></div>
 <div id="adjustFields" hidden><label>Producto seleccionado<input id="sku" readonly></label><label>Modo<select id="mode"><option value="set">Fijar stock real</option><option value="delta">Sumar o restar unidades</option></select></label><label>Unidades<input id="value" type="number" step="1" inputmode="numeric"></label></div>
 <label id="notesLabel">Notas<textarea id="notes" rows="2" placeholder="Opcional"></textarea></label>
 <div id="message" role="status" aria-live="polite"></div>
@@ -41,6 +41,7 @@
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
 
 
 
