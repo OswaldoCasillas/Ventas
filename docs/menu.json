@@ -290,7 +290,7 @@
   {
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "stock": 39,
+    "stock": 38,
     "precio": 30.0,
     "product_id": "81CEF3B7",
     "control_stock": "1",
@@ -803,7 +803,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
     "descripcion": "PALETA CREMA PREMIUM Vino Tinto",
-    "stock": 40,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "6DF1F449",
     "control_stock": "1",
@@ -911,7 +911,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-CHOCOLATE",
     "descripcion": "PALETA SIN AZUCAR Chocoketo",
-    "stock": 40,
+    "stock": 39,
     "precio": 45.0,
     "product_id": "03390F0A",
     "control_stock": "1",

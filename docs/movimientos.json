@@ -2043,5 +2043,103 @@
     "status": "confirmado",
     "total": "35.00",
     "unidades": 1
+  },
+  "conciliacion-20261218-general-1444": {
+    "issue": 473,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "769424718a68703f226b1e416261a59aaf20a3e7234d83b7690145fc41d492c9",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliacion-20261218-general-1444",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ],
+      "notas": "Conciliación del viernes 18, 14:44 · ticket $70"
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 2
+  },
+  "conciliacion-20261218-general-1457": {
+    "issue": 474,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "21e23f5e5f38fc337b1d27dc37879c43a73a050985bee439df79fc22124d911c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliacion-20261218-general-1457",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-SIN-AZUCAR-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "HELADO-GOURMET-DOBLE",
+          "cantidad": 2,
+          "precio": 80
+        },
+        {
+          "item": "HELADO-NIEVE-DOBLE",
+          "cantidad": 1,
+          "precio": 55
+        },
+        {
+          "item": "HELADO-NIEVE-MEGA-DOBLE",
+          "cantidad": 1,
+          "precio": 75
+        }
+      ],
+      "notas": "Conciliación del viernes 18, 14:57 · ticket $335"
+    },
+    "status": "confirmado",
+    "total": "335.00",
+    "unidades": 5
+  },
+  "conciliacion-20261218-general-1521-vino": {
+    "issue": 475,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "668c932d4e55f304b9ee9bc580c61714cbbcf03d4ad55995b1f0757bee10f2d1",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliacion-20261218-general-1521-vino",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ],
+      "notas": "Conciliación del viernes 18, 15:21 · ticket $40"
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }
