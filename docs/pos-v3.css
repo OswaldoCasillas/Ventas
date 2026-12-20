@@ -10,3 +10,8 @@
 @media(max-width:800px){.pos-v3 .products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.pos-v3{padding:16px 12px 35px}.pos-v3 .intro{margin-bottom:15px}.home-action{grid-template-columns:1fr;padding:20px;gap:12px}.home-action #startSale{grid-row:3}.home-branch{max-width:none}.home-grid{grid-template-columns:1fr;gap:8px}.home-grid a,.home-link{min-height:67px;padding:11px}.home-heading{margin:20px 0 10px}.pos-v3 .catalog{padding:12px}.pos-v3 .products{grid-template-columns:repeat(2,minmax(0,1fr))}.pos-v3 .category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.category-grid button{font-size:12px;min-height:42px}.pos-v3[data-screen=products] .scope{grid-template-columns:1fr}.pos-v3 .product{min-height:92px;padding:10px}.product-name strong{font-size:14px}.pos-v3 #jumpCart{min-width:140px}.pos-v3 .sale-bar{padding-left:15px;padding-right:15px}.pos-v3 .screen-nav{margin-bottom:10px}}
 
+
+/* Per-piece toppings in checkout */
+.pos-v3 .ticket .line{align-items:start}.pos-v3 .ticket .line .quantity{align-self:center}
+.extra-control{margin-top:8px;padding:9px;background:#edf5f1;border-radius:10px;display:grid;gap:5px}.pos-v3 .ticket .extra-control label{font-size:12px;color:var(--green);font-weight:700}.extra-control select{font-size:16px;min-height:44px;padding:8px;max-width:100%;text-overflow:ellipsis}.pos-v3 .ticket .extra-control small{display:block;color:var(--muted);font-size:12px}.extra-selected{font-size:12px;color:var(--green);font-weight:650}.line-subtotal{font-size:14px;font-weight:800;color:var(--ink);margin-top:7px}
+
