@@ -1,3 +1,7 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,HELADO-NIEVE-MEDIO-LITRO,2,80.0,160.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#1,Helado Nieve Medio Litro,activa,,
+47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,HELADO-NIEVE-MEDIO-LITRO,1,0.0,0.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#2,Helado Nieve Medio Litro,activa,,
+47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,PALETA-MINI-MINI-PERRO,3,10.0,30.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#3,Paleta mini para perro,activa,,
+47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,PALETAS-PERRO,2,30.0,60.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#0,Paletas para Perro,activa,,
 5c396343-5b4f-4a75-afba-7cedf42976ea,2026-12-19,POSTRE-DANONINO-GRANDE,4,25.0,100.0,453,efectivo,client:5c396343-5b4f-4a75-afba-7cedf42976ea#0,POSTRE Danonino Grande,activa,,
 68724517-cf15-4278-a80f-c6955e9136cd,2026-12-19,HELADO-NIEVE-SENCILLO,1,30.0,30.0,454,efectivo,client:68724517-cf15-4278-a80f-c6955e9136cd#0,Helado Nieve Sencillo,activa,,

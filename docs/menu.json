@@ -954,7 +954,7 @@
   {
     "item": "PALETAS-PERRO",
     "descripcion": "Paletas para Perro",
-    "stock": 40,
+    "stock": 38,
     "precio": 30.0,
     "product_id": "6A3513FD",
     "control_stock": "1"
@@ -1034,7 +1034,7 @@
   {
     "item": "PALETA-MINI-MINI-PERRO",
     "descripcion": "Paleta mini para perro",
-    "stock": 40,
+    "stock": 37,
     "precio": 10.0,
     "product_id": "F43A13346EEB",
     "control_stock": "1"
