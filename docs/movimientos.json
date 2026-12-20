@@ -2801,5 +2801,68 @@
     "status": "confirmado",
     "stock": "48",
     "sku": "PALETA-AGUA-FRESA"
+  },
+  "24defc27-cec5-4d89-949c-ce5b1df4ba38": {
+    "issue": 486,
+    "type": "producto_estado",
+    "scope": "mercado",
+    "fecha": "2026-12-20",
+    "hash": "cd141cd030c1760f6dcdf822050d7a59684d7c504bf10815fe602942e2d5ba01",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "24defc27-cec5-4d89-949c-ce5b1df4ba38",
+      "type": "producto_estado",
+      "scope": "mercado",
+      "fecha": "2026-12-20",
+      "notas": "Administración de catálogo",
+      "sku": "HELADO-CLASICO-LITRO",
+      "activo": false,
+      "activo_anterior": true
+    },
+    "status": "confirmado",
+    "sku": "HELADO-CLASICO-LITRO",
+    "activo": false
+  },
+  "aae04f7b-73b4-4d81-a52a-86319beee1e9": {
+    "issue": 487,
+    "type": "producto_estado",
+    "scope": "mercado",
+    "fecha": "2026-12-20",
+    "hash": "4c49bb363124ab0f6472a3fda9569ca7243f9482d9f58e811ee5620562b7adf9",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "aae04f7b-73b4-4d81-a52a-86319beee1e9",
+      "type": "producto_estado",
+      "scope": "mercado",
+      "fecha": "2026-12-20",
+      "notas": "Administración de catálogo",
+      "sku": "HELADO-GOURMET-LITRO",
+      "activo": false,
+      "activo_anterior": true
+    },
+    "status": "confirmado",
+    "sku": "HELADO-GOURMET-LITRO",
+    "activo": false
+  },
+  "5799f46f-f18e-446b-a371-3d3566155b28": {
+    "issue": 488,
+    "type": "producto_estado",
+    "scope": "mercado",
+    "fecha": "2026-12-20",
+    "hash": "46d48d8c7aa7bccbe0bae10d8dfbda0a445aa1330d71621ffe54bdd3d91cf55b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5799f46f-f18e-446b-a371-3d3566155b28",
+      "type": "producto_estado",
+      "scope": "mercado",
+      "fecha": "2026-12-20",
+      "notas": "Administración de catálogo",
+      "sku": "HELADO-GOURMET-MEDIO-LITRO",
+      "activo": false,
+      "activo_anterior": true
+    },
+    "status": "confirmado",
+    "sku": "HELADO-GOURMET-MEDIO-LITRO",
+    "activo": false
   }
 }

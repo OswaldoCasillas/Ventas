@@ -6,7 +6,7 @@
     "precio": 170.0,
     "product_id": "7968996E",
     "control_stock": "0",
-    "activo": ""
+    "activo": "0"
   },
   {
     "item": "HELADO-CLASICO-MEDIO-LITRO",
@@ -24,7 +24,7 @@
     "precio": 190.0,
     "product_id": "28C3B90F",
     "control_stock": "0",
-    "activo": ""
+    "activo": "0"
   },
   {
     "item": "HELADO-GOURMET-MEDIO-LITRO",
@@ -33,7 +33,7 @@
     "precio": 100.0,
     "product_id": "2682D29D",
     "control_stock": "0",
-    "activo": ""
+    "activo": "0"
   },
   {
     "item": "HELADO-NIEVE-LITRO",
