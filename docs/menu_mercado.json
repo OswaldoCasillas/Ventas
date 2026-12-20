@@ -916,5 +916,14 @@
     "product_id": "CFCEA938",
     "control_stock": "0",
     "activo": ""
+  },
+  {
+    "item": "PALETA-CREMA-CIRUELA",
+    "descripcion": "Paleta de crema Ciruela Pasa",
+    "stock": 0,
+    "precio": 40.0,
+    "product_id": "8D1F092D6A9D",
+    "control_stock": "1",
+    "activo": "1"
   }
 ]

@@ -1936,5 +1936,30 @@
     "precio": "45.00",
     "stock": 30,
     "activo": true
+  },
+  "alta-dic19-mercado-PALETA-CREMA-CIRUELA": {
+    "issue": 469,
+    "type": "producto_alta",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "0e2cede57a9c510b48457abdd24489ec5680669abd8519d7b1ed2d5d492b7684",
+    "payload": {
+      "version": 2,
+      "type": "producto_alta",
+      "fecha": "2026-12-19",
+      "client_txn_id": "alta-dic19-mercado-PALETA-CREMA-CIRUELA",
+      "scope": "mercado",
+      "sku": "PALETA-CREMA-CIRUELA",
+      "descripcion": "Paleta de crema Ciruela Pasa",
+      "stock": 0,
+      "precio": 40,
+      "control_stock": true,
+      "notas": "Alta según inventario al cierre del jueves 17 y precio confirmado por propietario"
+    },
+    "status": "confirmado",
+    "sku": "PALETA-CREMA-CIRUELA",
+    "precio": "40.00",
+    "stock": 0,
+    "activo": true
   }
 }
