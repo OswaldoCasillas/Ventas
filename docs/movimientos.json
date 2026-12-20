@@ -4136,5 +4136,46 @@
     "status": "confirmado",
     "total": "30.00",
     "unidades": 3
+  },
+  "f1ba281f-7dbf-4c77-a3f7-26e66dde4777": {
+    "issue": 494,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "780dd346d159d4039cfa8bb3e67625b684c2a8829a2f302896f65a5f260f27e3",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "f1ba281f-7dbf-4c77-a3f7-26e66dde4777",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-MEGA-CONO",
+          "cantidad": 1,
+          "precio": 70
+        },
+        {
+          "item": "MALTEADA-CLASICA",
+          "cantidad": 1,
+          "precio": 75
+        },
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "EXTRA-CONO",
+          "cantidad": 1,
+          "precio": 5
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "180.00",
+    "unidades": 4
   }
 }

@@ -4,3 +4,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 13bb1e73-26dc-4989-8d4d-244bd2a4162d,2026-12-20,PALETA-CREMA-COCO,1,35.0,35.0,492,tarjeta,client:13bb1e73-26dc-4989-8d4d-244bd2a4162d#1,PALETA CREMA Coco,activa,,
 13bb1e73-26dc-4989-8d4d-244bd2a4162d,2026-12-20,PALETA-MINI-MINI-PERRO,3,10.0,30.0,492,tarjeta,client:13bb1e73-26dc-4989-8d4d-244bd2a4162d#2,Paleta mini para perro,activa,,
 4ae3353d-6ee6-4290-8142-b87a0e7b4b3f,2026-12-20,PALETA-MINI-MINI-PERRO,3,10.0,30.0,493,efectivo,client:4ae3353d-6ee6-4290-8142-b87a0e7b4b3f#0,Paleta mini para perro,activa,,
+f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,EXTRA-CONO,1,5.0,5.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#3,EXTRA Cono,activa,,
+f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.0,70.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#0,Helado Gourmet Mega Cono,activa,,
+f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-NIEVE-SENCILLO,1,30.0,30.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#2,Helado Nieve Sencillo,activa,,
+f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,MALTEADA-CLASICA,1,75.0,75.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#1,MALTEADA Clasica,activa,,
