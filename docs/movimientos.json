@@ -4445,5 +4445,36 @@
     "status": "confirmado",
     "total": "165.00",
     "unidades": 4
+  },
+  "c1f0bbc3-3cf2-4132-8447-2afa391dadc9": {
+    "issue": 503,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "87a5b4ba25587bc271b5cf27a17a719e82a9ddb145ed9f590c27ed94e8d94a5e",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c1f0bbc3-3cf2-4132-8447-2afa391dadc9",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 100
+        },
+        {
+          "item": "MALTEADA-GOURMET",
+          "cantidad": 1,
+          "precio": 80
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "180.00",
+    "unidades": 2
   }
 }
