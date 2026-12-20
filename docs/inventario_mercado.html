@@ -6,11 +6,12 @@ main{max-width:1000px}.inventory-head{display:flex;align-items:center;justify-co
 <body><header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" type="button">Acceso</button></div></header>
 <main><div class="inventory-head"><div><p class="eyebrow">Existencias</p><h1 id="title">Inventario</h1></div></div>
 <nav class="scope-links" aria-label="Sucursal"><a id="general" href="inventario.html">General</a><a id="mercado" href="inventario_mercado.html">Mercado</a></nav>
-<section class="panel"><div class="inventory-tools"><input id="search" type="search" aria-label="Buscar producto" placeholder="Buscar sabor o producto" autocomplete="off"><button class="subtle" id="reload">Recargar</button></div>
+<a href="cierre_mercado.html" class="subtle" style="display:block;padding:14px;border-radius:12px;background:#e6ebe7;color:#173e58;text-decoration:none;font-weight:700;margin:8px 0">Cierre por inventario →</a><section class="panel"><div class="inventory-tools"><input id="search" type="search" aria-label="Buscar producto" placeholder="Buscar sabor o producto" autocomplete="off"><button class="subtle" id="reload">Recargar</button></div>
 <div class="mode-line"><label for="mode">Movimiento</label><select id="mode"><option value="delta">Sumar piezas</option><option value="set">Fijar conteo real</option><option value="subtract">Restar piezas</option></select></div>
 <p class="hint" id="modeHint">Escribe las piezas que llegan y toca Agregar. No se reemplaza el stock existente.</p><p id="loadState" role="status">Cargando inventario…</p><p id="message" role="status"></p>
 <div id="products" class="inventory-list"></div></section>
 <section class="panel" id="activity"><h2>Ajustes de este dispositivo</h2><p class="hint">Los ajustes se confirman automáticamente. Las existencias se recargan solas; solo reintenta si falló el envío.</p><div id="receipts"></div></section></main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a inventario</h2><p class="hint">Usa la misma clave privada de la caja.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog></body></html>
+
 
 
