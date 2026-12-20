@@ -2759,5 +2759,47 @@
     "efectivo_neto": "690.00",
     "tarjeta": "360.00",
     "sin_desglose": 30
+  },
+  "252fa257-da3f-4e9a-a9ee-7b82b3df36ec": {
+    "issue": 484,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "4023c823ead728bda4ea3681c1104ad7aae1be5051bb63261cbc1eed863e20ee",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "252fa257-da3f-4e9a-a9ee-7b82b3df36ec",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-CREMA-FRESA-CON-CREMA",
+      "modo": "set",
+      "valor": 53
+    },
+    "status": "confirmado",
+    "stock": "53",
+    "sku": "PALETA-CREMA-FRESA-CON-CREMA"
+  },
+  "943cac95-2841-4db9-8c2c-c5ae812f7f34": {
+    "issue": 485,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "fe3f380eb0c9be6d813d2d9ab559fc0edab23f46650babfc095a3e8ca603b313",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "943cac95-2841-4db9-8c2c-c5ae812f7f34",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "Conteo físico desde inventario",
+      "sku": "PALETA-AGUA-FRESA",
+      "modo": "set",
+      "valor": 48
+    },
+    "status": "confirmado",
+    "stock": "48",
+    "sku": "PALETA-AGUA-FRESA"
   }
 }
