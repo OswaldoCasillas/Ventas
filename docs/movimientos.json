@@ -4110,5 +4110,31 @@
     "status": "confirmado",
     "total": "125.00",
     "unidades": 6
+  },
+  "4ae3353d-6ee6-4290-8142-b87a0e7b4b3f": {
+    "issue": 493,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "96be3dbbeba4e360d0978ccebc29183837cda8f5faca9477e03e3b1286b87a1b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "4ae3353d-6ee6-4290-8142-b87a0e7b4b3f",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 3,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 3
   }
 }
