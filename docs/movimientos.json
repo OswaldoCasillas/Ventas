@@ -1846,5 +1846,46 @@
     "precio": "20.00",
     "stock": 0,
     "activo": true
+  },
+  "conciliacion-20261219-general-1644": {
+    "issue": 466,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "b614291cc20e7adc0dd015e00f1df2a721642f373484f6b824ecd3d7071c9406",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1644",
+      "notas": "Conciliación WhatsApp 16:44: efectivo $203, mini crema cubierta a $13 precio total; doble clásico y megadoble gourmet, combinación autorizada por propietario.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "BOTANA-BOLSA-SONRICS",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 1,
+          "precio": 13
+        },
+        {
+          "item": "HELADO-CLASICO-DOBLE",
+          "cantidad": 1,
+          "precio": 70
+        },
+        {
+          "item": "HELADO-GOURMET-MEGA-DOBLE",
+          "cantidad": 1,
+          "precio": 100
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "203.00",
+    "unidades": 4
   }
 }
