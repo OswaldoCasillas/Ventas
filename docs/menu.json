@@ -569,7 +569,7 @@
   {
     "item": "PALETA-CREMA-COCO",
     "descripcion": "PALETA CREMA Coco",
-    "stock": 48,
+    "stock": 47,
     "precio": 35.0,
     "product_id": "7B6778AE",
     "control_stock": "1",
@@ -812,7 +812,7 @@
   {
     "item": "PALETA-CREMA-ROMPOPE",
     "descripcion": "PALETA CREMA Rompope",
-    "stock": 41,
+    "stock": 40,
     "precio": 35.0,
     "product_id": "ACF8DA00",
     "control_stock": "1",
