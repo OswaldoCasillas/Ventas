@@ -5,5 +5,6 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,PALETAS-PERRO,2,30.0,60.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#0,Paletas para Perro,activa,,
 5c396343-5b4f-4a75-afba-7cedf42976ea,2026-12-19,POSTRE-DANONINO-GRANDE,4,25.0,100.0,453,efectivo,client:5c396343-5b4f-4a75-afba-7cedf42976ea#0,POSTRE Danonino Grande,activa,,
 68724517-cf15-4278-a80f-c6955e9136cd,2026-12-19,HELADO-NIEVE-SENCILLO,1,30.0,30.0,454,efectivo,client:68724517-cf15-4278-a80f-c6955e9136cd#0,Helado Nieve Sencillo,activa,,
+conciliacion-20261219-general-1422,2026-12-19,AGUA-FRESCA-CHICA,1,25.0,25.0,458,efectivo,client:conciliacion-20261219-general-1422#0,AGUA FRESCA Chica,activa,,"Conciliación WhatsApp, ticket 14:22; pago efectivo confirmado."
 conciliacion-20261219-general-1829-corr456,2026-12-19,HELADO-CLASICO-SENCILLO,1,40.0,40.0,457,efectivo,client:conciliacion-20261219-general-1829-corr456#1,Helado Clasico Sencillo,activa,456,"Conciliación WhatsApp: ticket 18:19 de $85; propietario confirmó efectivo, no tarjeta."
 conciliacion-20261219-general-1829-corr456,2026-12-19,HELADO-GOURMET-SENCILLO,1,45.0,45.0,457,efectivo,client:conciliacion-20261219-general-1829-corr456#0,Helado Gourmet Sencillo,activa,456,"Conciliación WhatsApp: ticket 18:19 de $85; propietario confirmó efectivo, no tarjeta."

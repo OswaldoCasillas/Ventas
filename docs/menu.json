@@ -5,7 +5,8 @@
     "stock": 0,
     "precio": 25.0,
     "product_id": "74CEF70C",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "AGUA-FRESCA-GRANDE",
@@ -13,7 +14,8 @@
     "stock": 0,
     "precio": 35.0,
     "product_id": "9C1B04E4",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BEBIDA-CHAMOYADA",
@@ -21,7 +23,8 @@
     "stock": 0,
     "precio": 60.0,
     "product_id": "1C271C39",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BEBIDA-CHOCOLATE-CALIENTE",
@@ -29,7 +32,8 @@
     "stock": 0,
     "precio": 35.0,
     "product_id": "F76E2099",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BEBIDA-CHOCOLATE-CALIENTE-VEGANO",
@@ -37,7 +41,8 @@
     "stock": 0,
     "precio": 45.0,
     "product_id": "1DD9CEE1",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BEBIDA-FRAPUCHINO",
@@ -45,7 +50,8 @@
     "stock": 0,
     "precio": 60.0,
     "product_id": "2188FC39",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BOTANA-DORILOCOS",
@@ -53,7 +59,8 @@
     "stock": 0,
     "precio": 55.0,
     "product_id": "CFCEA938",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BOTANA-PLATANITOS",
@@ -61,7 +68,8 @@
     "stock": 0,
     "precio": 15.0,
     "product_id": "7E9B8EC2",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "EXTRA-COBERTURA-CHOCOLATE",
@@ -69,7 +77,8 @@
     "stock": 0,
     "precio": 10.0,
     "product_id": "062CFB68",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "EXTRA-COBERTURA-CON-TOPPING",
@@ -77,7 +86,8 @@
     "stock": 0,
     "precio": 15.0,
     "product_id": "A9581B56",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "EXTRA-CONO",
@@ -85,7 +95,8 @@
     "stock": 0,
     "precio": 5.0,
     "product_id": "7E9B8EC1",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-DOBLE",
@@ -93,7 +104,8 @@
     "stock": 0,
     "precio": 70.0,
     "product_id": "BD4D8B7F",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-LITRO",
@@ -101,7 +113,8 @@
     "stock": 0,
     "precio": 170.0,
     "product_id": "7968996E",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-MEDIO-LITRO",
@@ -109,7 +122,8 @@
     "stock": 0,
     "precio": 90.0,
     "product_id": "AA40C33B",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-SENCILLO",
@@ -117,7 +131,8 @@
     "stock": 0,
     "precio": 40.0,
     "product_id": "9D68612D",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-DOBLE",
@@ -125,7 +140,8 @@
     "stock": 0,
     "precio": 80.0,
     "product_id": "7888486E",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-LITRO",
@@ -133,7 +149,8 @@
     "stock": 0,
     "precio": 190.0,
     "product_id": "28C3B90F",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-MEDIO-LITRO",
@@ -141,7 +158,8 @@
     "stock": 0,
     "precio": 100.0,
     "product_id": "2682D29D",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-SENCILLO",
@@ -149,7 +167,8 @@
     "stock": 0,
     "precio": 45.0,
     "product_id": "97EEAB91",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-DOBLE",
@@ -157,7 +176,8 @@
     "stock": 0,
     "precio": 55.0,
     "product_id": "3021BE59",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-LITRO",
@@ -165,7 +185,8 @@
     "stock": 0,
     "precio": 150.0,
     "product_id": "D6B795F8",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-MEDIO-LITRO",
@@ -173,7 +194,8 @@
     "stock": 0,
     "precio": 80.0,
     "product_id": "7081D5FB",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-SENCILLO",
@@ -181,7 +203,8 @@
     "stock": 0,
     "precio": 30.0,
     "product_id": "641AA19F",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-DOBLE",
@@ -189,7 +212,8 @@
     "stock": 0,
     "precio": 90.0,
     "product_id": "93BBD957",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-LITRO",
@@ -197,7 +221,8 @@
     "stock": 0,
     "precio": 200.0,
     "product_id": "9DC9D6D6",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-MEDIO-LITRO",
@@ -205,7 +230,8 @@
     "stock": 0,
     "precio": 110.0,
     "product_id": "DA2364A6",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-SENCILLO",
@@ -213,7 +239,8 @@
     "stock": 0,
     "precio": 50.0,
     "product_id": "9E69701A",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "MALTEADA-CLASICA",
@@ -221,7 +248,8 @@
     "stock": 0,
     "precio": 75.0,
     "product_id": "D7361A46",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "BEBIDA-CHAMOYADA-PEQUENA",
@@ -229,7 +257,8 @@
     "stock": 0,
     "precio": 40.0,
     "product_id": "CHAM40P",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "MALTEADA-GOURMET",
@@ -237,7 +266,8 @@
     "stock": 0,
     "precio": 80.0,
     "product_id": "F63212B1",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "MALTEADA-SIN-AZUCAR",
@@ -245,7 +275,8 @@
     "stock": 0,
     "precio": 85.0,
     "product_id": "8E1F2139",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-FRESA",
@@ -253,7 +284,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "6D8A2D50",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-GROSSELLA",
@@ -261,7 +293,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "81CEF3B7",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-GUANABANA",
@@ -269,7 +302,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "K2F6E9F9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-GUAYABA",
@@ -277,7 +311,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "F2E6E9F9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-KIWI",
@@ -285,7 +320,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "FRTO8948",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-LIMON",
@@ -293,7 +329,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "FFFB8948",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-MANDARINA",
@@ -301,7 +338,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "3D2B18C9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-MANGO",
@@ -309,7 +347,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "6263D0A1",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-MARACUYA",
@@ -317,7 +356,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-MELON",
@@ -325,7 +365,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "5A40D3E3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PINA",
@@ -333,7 +374,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "BFE88BE3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
@@ -341,7 +383,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "746FF175",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-LIMON-CHAMOY",
@@ -349,7 +392,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "BBF0DD66",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
@@ -357,7 +401,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "331268B8",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-PICAFRESA",
@@ -365,7 +410,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "331378B8",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
@@ -373,7 +419,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "431378B8",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-PINA-CHAMOY",
@@ -381,7 +428,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "BFE99BE3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-PULPARINDO",
@@ -389,7 +437,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "430P78B8",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-PREMIUM-SANDIA-CHAMOY",
@@ -397,7 +446,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "BFE99PL3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-SANDIA",
@@ -405,7 +455,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "21BFA58F",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-TAMARINDO",
@@ -413,7 +464,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "98C5FF9E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-UVA",
@@ -421,7 +473,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "27D27C45",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-AGUA-ZAPOTE",
@@ -429,7 +482,8 @@
     "stock": 40,
     "precio": 30.0,
     "product_id": "B4564A9B",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-ALCOHOL-PERLA-NEGRA",
@@ -437,7 +491,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "BJK64A9B",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-ALCOHOL-PINA-COLADA",
@@ -445,7 +500,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "BJK6PPLB",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-ALCOHOL-TEQUILA",
@@ -453,7 +509,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "BJK345LB",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-ALGODON",
@@ -461,7 +518,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "EBCA445D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-ARROZ",
@@ -469,7 +527,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "D24145B9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-BESO-DE-ANGEL",
@@ -477,7 +536,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "0F878660",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-CAPUCHINO",
@@ -485,7 +545,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "13A74508",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-CHICLE",
@@ -493,7 +554,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "053D0623",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-CHOCOLATE",
@@ -501,7 +563,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "3D836156",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-COCO",
@@ -509,7 +572,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "7B6778AE",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-DURAZNOS-CON-CREMA",
@@ -517,7 +581,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "C8A28FAC",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-FRESA-CON-CREMA",
@@ -525,7 +590,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "03C761CC",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-FRESA-CREMA",
@@ -533,7 +599,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "03C761EC",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-MAMEY",
@@ -541,7 +608,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "07A7670E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-MAZAPAN",
@@ -549,7 +617,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "07A7679E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-MENTA-CHOCOLATE",
@@ -557,7 +626,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "97A7679E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-OREO",
@@ -565,7 +635,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "02298874",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PAY-DE-LIMON",
@@ -573,7 +644,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "7B72DC7E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-BAILEYS",
@@ -581,7 +653,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "71F27465",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-CAJETA",
@@ -589,7 +662,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "6AD82AE1",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-CHONGOS",
@@ -597,7 +671,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "884118CA",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-FERRERO",
@@ -605,7 +680,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "516E1BCF",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-KAHLUA",
@@ -613,7 +689,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "2CF84FBA",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-MOCTEZUMA",
@@ -621,7 +698,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "2CF72FBA",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-NUEZ",
@@ -629,7 +707,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "92CFB2A5",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-NUTELLA",
@@ -637,7 +716,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "92CFB2A5",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-PINON",
@@ -645,7 +725,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "F6F917A9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-PISTACHE",
@@ -653,7 +734,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "E4F287A9",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-QUESO",
@@ -661,7 +743,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "02298024",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-QUESO-CON-ZARZAMORA",
@@ -669,7 +752,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "000CCCFD",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-RAFFAELLO",
@@ -677,7 +761,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "216G1BCF",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-RON-CON-PASAS",
@@ -685,7 +770,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "92BA8FD0",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
@@ -693,7 +779,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "05833dE3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
@@ -701,7 +788,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "05833CE3",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-SNICKERS",
@@ -709,7 +797,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "3A0CCE07",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
@@ -717,7 +806,8 @@
     "stock": 40,
     "precio": 40.0,
     "product_id": "6DF1F449",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-ROMPOPE",
@@ -725,7 +815,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "ACF8DA00",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-SALTED-CARAMEL",
@@ -733,7 +824,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "05908024",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-TARO",
@@ -741,7 +833,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "866B8AED",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-TRIX",
@@ -749,7 +842,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "866K9AED",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-VAINILLA",
@@ -757,7 +851,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "F6AEC245",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-AGUA",
@@ -765,7 +860,8 @@
     "stock": 40,
     "precio": 7.0,
     "product_id": "MINIAGUA6",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-ALCOHOL",
@@ -773,7 +869,8 @@
     "stock": 40,
     "precio": 10.0,
     "product_id": "C371ED50",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-CREMA",
@@ -781,7 +878,8 @@
     "stock": 40,
     "precio": 10.0,
     "product_id": "C371ED40",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-SIN-AZUCAR",
@@ -789,7 +887,8 @@
     "stock": 40,
     "precio": 12.0,
     "product_id": "D189174D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-CAJETA",
@@ -797,7 +896,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "68DJ885D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-CAPUCHINO",
@@ -805,7 +905,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "68DJ808D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-CHOCOLATE",
@@ -813,7 +914,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "03390F0A",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-CHOCOLATE-CON-FRESA",
@@ -821,7 +923,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "03400F0A",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-COCO",
@@ -829,7 +932,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "68D4185D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-FERRERO",
@@ -837,7 +941,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "0935F20F",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
@@ -845,7 +950,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "498B2E60",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
@@ -853,7 +959,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "EE158D68",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-GROSELLA",
@@ -861,7 +968,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "68DDFR5D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-GUANABANA",
@@ -869,7 +977,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "68DHRT5D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
@@ -877,7 +986,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "6B274D02",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-LIMON-MENTA",
@@ -885,7 +995,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "6B908D02",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-MAMEY",
@@ -893,7 +1004,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "43F5B285",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-MANGO",
@@ -901,7 +1013,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "DC109062",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-MAZAPAN",
@@ -909,7 +1022,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "CD42C696",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-MENTA",
@@ -917,7 +1031,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "CD98C696",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-NUEZ",
@@ -925,7 +1040,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "24E6A7FD",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-PINON",
@@ -933,7 +1049,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "F797E587",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-PISTACHE",
@@ -941,7 +1058,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "66B31F3E",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-VAINILLA",
@@ -949,7 +1067,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "6A09314A",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETAS-PERRO",
@@ -957,7 +1076,8 @@
     "stock": 38,
     "precio": 30.0,
     "product_id": "6A3513FD",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "POSTRE-DANONINO-GRANDE",
@@ -965,7 +1085,8 @@
     "stock": 0,
     "precio": 25.0,
     "product_id": "3B6B12C9",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-MEGA-CONO",
@@ -973,7 +1094,8 @@
     "stock": 0,
     "precio": 45.0,
     "product_id": "47A0575ACBBB",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-NIEVE-MEGA-DOBLE",
@@ -981,7 +1103,8 @@
     "stock": 0,
     "precio": 75.0,
     "product_id": "FEB919A6E2D0",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-MEGA-CONO",
@@ -989,7 +1112,8 @@
     "stock": 0,
     "precio": 60.0,
     "product_id": "01BFF574735B",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-CLASICO-MEGA-DOBLE",
@@ -997,7 +1121,8 @@
     "stock": 0,
     "precio": 90.0,
     "product_id": "E6321A32DF03",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-MEGA-CONO",
@@ -1005,7 +1130,8 @@
     "stock": 0,
     "precio": 70.0,
     "product_id": "CBE5D728917B",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-GOURMET-MEGA-DOBLE",
@@ -1013,7 +1139,8 @@
     "stock": 0,
     "precio": 100.0,
     "product_id": "BDE00DF9AB6B",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-MEGA-CONO",
@@ -1021,7 +1148,8 @@
     "stock": 0,
     "precio": 75.0,
     "product_id": "A9F98CD59BEE",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "HELADO-SIN-AZUCAR-MEGA-DOBLE",
@@ -1029,7 +1157,8 @@
     "stock": 0,
     "precio": 110.0,
     "product_id": "81652E6692F2",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "PALETA-MINI-MINI-PERRO",
@@ -1037,7 +1166,8 @@
     "stock": 37,
     "precio": 10.0,
     "product_id": "F43A13346EEB",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-CIRUELA",
@@ -1045,7 +1175,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "8D1F092D6A9D",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-CREMA-FRESA",
@@ -1053,7 +1184,8 @@
     "stock": 40,
     "precio": 35.0,
     "product_id": "395F0CAA414F",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "POSTRE-DANONINO-COBERTURA",
@@ -1061,7 +1193,8 @@
     "stock": 0,
     "precio": 35.0,
     "product_id": "620D92E6398D",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "FLOTANTE-NIEVE",
@@ -1069,7 +1202,8 @@
     "stock": 0,
     "precio": 50.0,
     "product_id": "A84158599304",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "FLOTANTE-CLASICO",
@@ -1077,7 +1211,8 @@
     "stock": 0,
     "precio": 60.0,
     "product_id": "5CE77B072FF9",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "FLOTANTE-GOURMET",
@@ -1085,7 +1220,8 @@
     "stock": 0,
     "precio": 65.0,
     "product_id": "1746F94593AB",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "FLOTANTE-SIN-AZUCAR",
@@ -1093,7 +1229,8 @@
     "stock": 0,
     "precio": 70.0,
     "product_id": "36286B067C30",
-    "control_stock": "0"
+    "control_stock": "0",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-FRESA",
@@ -1101,7 +1238,8 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "C6CBCB39C217",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   },
   {
     "item": "PALETA-SIN-AZUCAR-LIMON",
@@ -1109,6 +1247,7 @@
     "stock": 40,
     "precio": 45.0,
     "product_id": "AB5EBA03BB22",
-    "control_stock": "1"
+    "control_stock": "1",
+    "activo": ""
   }
 ]
