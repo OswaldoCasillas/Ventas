@@ -1249,5 +1249,14 @@
     "product_id": "AB5EBA03BB22",
     "control_stock": "1",
     "activo": ""
+  },
+  {
+    "item": "BOTANA-BOLSA-SONRICS",
+    "descripcion": "Bolsa Sonrics",
+    "stock": 0,
+    "precio": 20.0,
+    "product_id": "961C8F5BA08F",
+    "control_stock": "0",
+    "activo": "1"
   }
 ]

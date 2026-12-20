@@ -1790,5 +1790,61 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "conciliacion-20261219-general-1611": {
+    "issue": 464,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "378454341291a1b3137bfae8e952f27029cfa97db9691018de8137775c96c9f2",
+    "payload": {
+      "version": 2,
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "conciliacion-20261219-general-1611",
+      "notas": "Conciliación WhatsApp, ticket 16:11; productos, precios y pago confirmados por propietario.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 2
+  },
+  "alta-sonrics-general-20261219-v1": {
+    "issue": 465,
+    "type": "producto_alta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "4e179f3877e581835e1b7905844c1f1d0eb8d0bd91e81ca348b338b55c0f62a8",
+    "payload": {
+      "version": 2,
+      "type": "producto_alta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "client_txn_id": "alta-sonrics-general-20261219-v1",
+      "notas": "Alta de Bolsa Sonrics a $20 sin control de existencias, autorizada por propietario.",
+      "sku": "BOTANA-BOLSA-SONRICS",
+      "descripcion": "Bolsa Sonrics",
+      "precio": 20,
+      "control_stock": false,
+      "stock": 0
+    },
+    "status": "confirmado",
+    "sku": "BOTANA-BOLSA-SONRICS",
+    "precio": "20.00",
+    "stock": 0,
+    "activo": true
   }
 }
