@@ -2270,5 +2270,56 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "conciliacion-20261218-general-1733": {
+    "issue": 480,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-18",
+    "hash": "a90e031c76310db2b05e9a85142fc3576c4df2a78b3a6fa348bc13cb7ada5b1e",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliacion-20261218-general-1733",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-18",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GUANABANA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-FRESA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-TAMARINDO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-PINON",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ],
+      "notas": "Conciliación del viernes 18, 17:33 · ticket $140"
+    },
+    "status": "confirmado",
+    "total": "140.00",
+    "unidades": 6
   }
 }

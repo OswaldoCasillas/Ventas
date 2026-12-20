@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -299,7 +299,7 @@
   {
     "item": "PALETA-AGUA-GUANABANA",
     "descripcion": "PALETA AGUA Guanabana",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "K2F6E9F9",
     "control_stock": "1",
@@ -362,7 +362,7 @@
   {
     "item": "PALETA-AGUA-MELON",
     "descripcion": "PALETA AGUA Melon",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "5A40D3E3",
     "control_stock": "1",
@@ -371,7 +371,7 @@
   {
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "BFE88BE3",
     "control_stock": "1",
@@ -461,7 +461,7 @@
   {
     "item": "PALETA-AGUA-TAMARINDO",
     "descripcion": "PALETA AGUA Tamarindo",
-    "stock": 40,
+    "stock": 39,
     "precio": 30.0,
     "product_id": "98C5FF9E",
     "control_stock": "1",
@@ -722,7 +722,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-PINON",
     "descripcion": "PALETA CREMA PREMIUM Pinon",
-    "stock": 40,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "F6F917A9",
     "control_stock": "1",
