@@ -2383,5 +2383,381 @@
     "status": "confirmado",
     "total": "17.00",
     "unidades": 2
+  },
+  "cierre-mercado-20261219-reconciliado-v1": {
+    "issue": 483,
+    "type": "cierre_mercado_historico",
+    "scope": "mercado",
+    "fecha": "2026-12-19",
+    "hash": "121dc3a115508f5112f35aff8507033dd3f82b10238c32548fb1694437efc0a5",
+    "payload": {
+      "version": 2,
+      "type": "cierre_mercado_historico",
+      "scope": "mercado",
+      "fecha": "2026-12-19",
+      "client_txn_id": "cierre-mercado-20261219-reconciliado-v1",
+      "notas": "Conciliación autorizada de WhatsApp y conteo físico. Apertura 183, cierre 134. Minis agua/crema estimadas 4/3. Promociones y otros ingresos sin desglose. Gastos de efectivo 175.",
+      "items": [
+        {
+          "item": "PALETA-CREMA-ARROZ",
+          "stock_anterior": 4,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 2,
+              "precio": 40,
+              "metodo_pago": "tarjeta"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-CREMA-CHICLE",
+          "stock_anterior": 2,
+          "stock_final": 1,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 40,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-CREMA-CHOCOLATE",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-FRESA",
+          "stock_anterior": 6,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 3
+        },
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "stock_anterior": 4,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 30,
+              "metodo_pago": "efectivo"
+            },
+            {
+              "cantidad": 1,
+              "precio": 40,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 2
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "stock_anterior": 6,
+          "stock_final": 5,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-AGUA-GUANABANA",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-GUAYABA",
+          "stock_anterior": 4,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 3
+        },
+        {
+          "item": "PALETA-AGUA-KIWI",
+          "stock_anterior": 2,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 2
+        },
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "stock_anterior": 6,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 2
+        },
+        {
+          "item": "PALETA-CREMA-MAMEY",
+          "stock_anterior": 4,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 2,
+              "precio": 40,
+              "metodo_pago": "tarjeta"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-MARACUYA",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "stock_anterior": 5,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 3
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-NUEZ",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-CREMA-OREO",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 40,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-CREMA-PAY-DE-LIMON",
+          "stock_anterior": 3,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 2,
+              "precio": 40,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "stock_anterior": 3,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 3
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-PINON",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 40,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-AGUA-SANDIA",
+          "stock_anterior": 2,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 30,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          "stock_anterior": 4,
+          "stock_final": 3,
+          "merma": 1,
+          "ventas": [],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-AGUA-TAMARINDO",
+          "stock_anterior": 3,
+          "stock_final": 2,
+          "merma": 0,
+          "ventas": [
+            {
+              "cantidad": 1,
+              "precio": 20,
+              "metodo_pago": "efectivo"
+            }
+          ],
+          "sin_desglose": 0
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
+          "stock_anterior": 2,
+          "stock_final": 1,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-MAMEY",
+          "stock_anterior": 1,
+          "stock_final": 0,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-PINON",
+          "stock_anterior": 2,
+          "stock_final": 1,
+          "merma": 0,
+          "ventas": [],
+          "sin_desglose": 1
+        }
+      ],
+      "extras": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 4,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 3,
+          "precio": 10
+        },
+        {
+          "item": "BOTANA-DORILOCOS",
+          "cantidad": 3,
+          "precio": 60
+        }
+      ],
+      "ingresos": [
+        {
+          "item": "INGRESO-AGRUPADO-PROMO",
+          "metodo_pago": "tarjeta",
+          "importe": 200
+        },
+        {
+          "item": "INGRESO-AGRUPADO-PROMO",
+          "metodo_pago": "efectivo",
+          "importe": 55
+        },
+        {
+          "item": "INGRESO-AGRUPADO-SIN-DETALLE",
+          "metodo_pago": "efectivo",
+          "importe": 140
+        }
+      ],
+      "gastos": 175
+    },
+    "status": "confirmado",
+    "total": "1225.00",
+    "unidades": 48,
+    "mermas": 1,
+    "minis": 7,
+    "dorilocos": 3,
+    "gastos_efectivo": "175.00",
+    "efectivo_bruto": "865.00",
+    "efectivo_neto": "690.00",
+    "tarjeta": "360.00",
+    "sin_desglose": 30
   }
 }
