@@ -1,4 +1,7 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+conciliacion-20261218-general-1330,2026-12-18,HELADO-GOURMET-SENCILLO,1,45.0,45.0,471,efectivo,client:conciliacion-20261218-general-1330#1,Helado Gourmet Sencillo,activa,,"Conciliación del viernes 18, 13:30 · ticket $105"
+conciliacion-20261218-general-1330,2026-12-18,PALETA-AGUA-PREMIUM-MANGO-CHAMOY,2,30.0,60.0,471,efectivo,client:conciliacion-20261218-general-1330#0,PALETA AGUA PREMIUM Mango-Chamoy,activa,,"Conciliación del viernes 18, 13:30 · ticket $105"
+conciliacion-20261218-general-1345,2026-12-18,AGUA-FRESCA-GRANDE,1,35.0,35.0,472,efectivo,client:conciliacion-20261218-general-1345#0,AGUA FRESCA Grande,activa,,"Conciliación del viernes 18, 13:45 · ticket $35"
 47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,HELADO-NIEVE-MEDIO-LITRO,2,80.0,160.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#1,Helado Nieve Medio Litro,activa,,
 47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,HELADO-NIEVE-MEDIO-LITRO,1,0.0,0.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#2,Helado Nieve Medio Litro,activa,,
 47d736de-a903-4417-a25c-727eacd5c9c8,2026-12-19,PALETA-MINI-MINI-PERRO,3,10.0,30.0,455,tarjeta,client:47d736de-a903-4417-a25c-727eacd5c9c8#3,Paleta mini para perro,activa,,
