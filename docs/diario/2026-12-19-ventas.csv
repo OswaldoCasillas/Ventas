@@ -1,0 +1,2 @@
+txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+5c396343-5b4f-4a75-afba-7cedf42976ea,2026-12-19,POSTRE-DANONINO-GRANDE,4,25.0,100.0,453,efectivo,client:5c396343-5b4f-4a75-afba-7cedf42976ea#0,POSTRE Danonino Grande,activa,,

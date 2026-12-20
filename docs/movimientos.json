@@ -1463,5 +1463,31 @@
     "sku": "BOTANA-DORILOCOS",
     "precio_anterior": null,
     "precio": "60.00"
+  },
+  "5c396343-5b4f-4a75-afba-7cedf42976ea": {
+    "issue": 453,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-19",
+    "hash": "46168d674007a11302bbd2d0ca898efad0e8721bc216ab7e5e16be7b580962ac",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5c396343-5b4f-4a75-afba-7cedf42976ea",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-19",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "POSTRE-DANONINO-GRANDE",
+          "cantidad": 4,
+          "precio": 25
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 4
   }
 }
