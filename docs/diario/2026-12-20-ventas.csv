@@ -1,4 +1,5 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+00241c07-8643-4bc2-9ce3-8cf53e83e9db,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.0,80.0,521,tarjeta,client:00241c07-8643-4bc2-9ce3-8cf53e83e9db#0,Helado Clasico Sencillo,activa,,
 033fa241-91cc-4849-bca1-fe3fa1045b6b,2026-12-20,PALETA-MINI-MINI-AGUA,5,6.0,30.0,511,tarjeta,client:033fa241-91cc-4849-bca1-fe3fa1045b6b#0,PALETA MINI Mini Agua,activa,,
 13bb1e73-26dc-4989-8d4d-244bd2a4162d,2026-12-20,BOTANA-DORILOCOS,1,55.0,55.0,492,tarjeta,client:13bb1e73-26dc-4989-8d4d-244bd2a4162d#0,BOTANA Dorilocos,activa,,
 13bb1e73-26dc-4989-8d4d-244bd2a4162d,2026-12-20,EXTRA-CONO,1,5.0,5.0,492,tarjeta,client:13bb1e73-26dc-4989-8d4d-244bd2a4162d#3,EXTRA Cono,activa,,
@@ -55,6 +56,7 @@ e2825902-a466-49d9-9482-7ad9925f3ed0,2026-12-20,HELADO-GOURMET-SENCILLO,3,45.0,1
 e2825902-a466-49d9-9482-7ad9925f3ed0,2026-12-20,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,499,efectivo,client:e2825902-a466-49d9-9482-7ad9925f3ed0#1,Helado Sin Azucar Sencillo,activa,,
 e2825902-a466-49d9-9482-7ad9925f3ed0,2026-12-20,PALETA-AGUA-SANDIA,1,30.0,30.0,499,efectivo,client:e2825902-a466-49d9-9482-7ad9925f3ed0#2,PALETA AGUA Sandia,activa,,
 e52284a7-7807-4678-9258-23fdd8796e3f,2026-12-20,AGUA-FRESCA-GRANDE,1,35.0,35.0,498,efectivo,client:e52284a7-7807-4678-9258-23fdd8796e3f#0,AGUA FRESCA Grande,activa,,
+eebae5cd-89a1-4868-bccd-0067fcb26557,2026-12-20,PALETA-MINI-MINI-SIN-AZUCAR,1,12.0,12.0,522,efectivo,client:eebae5cd-89a1-4868-bccd-0067fcb26557#0,PALETA MINI Sin Azucar,activa,,
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,EXTRA-CONO,1,5.0,5.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#3,EXTRA Cono,activa,,
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.0,70.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#0,Helado Gourmet Mega Cono,activa,,
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-NIEVE-SENCILLO,1,30.0,30.0,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#2,Helado Nieve Sencillo,activa,,

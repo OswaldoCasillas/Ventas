@@ -4990,5 +4990,57 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "00241c07-8643-4bc2-9ce3-8cf53e83e9db": {
+    "issue": 521,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "9395944e0a8fecd1239a178cd5839bf6eaabd76043a5b19b9644a31fc48450aa",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "00241c07-8643-4bc2-9ce3-8cf53e83e9db",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 2,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 2
+  },
+  "eebae5cd-89a1-4868-bccd-0067fcb26557": {
+    "issue": 522,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "056609a2121aecf425bf6d07cac86d6c6cabdb44f08ba1e613896327c798e7bd",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "eebae5cd-89a1-4868-bccd-0067fcb26557",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-SIN-AZUCAR",
+          "cantidad": 1,
+          "precio": 12
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "12.00",
+    "unidades": 1
   }
 }
