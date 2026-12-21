@@ -587,7 +587,7 @@
   {
     "item": "PALETA-CREMA-FRESA-CON-CREMA",
     "descripcion": "PALETA CREMA Fresa con Crema",
-    "stock": 48,
+    "stock": 52,
     "precio": 35.0,
     "product_id": "03C761CC",
     "control_stock": "1",
@@ -596,7 +596,7 @@
   {
     "item": "PALETA-CREMA-FRESA-CREMA",
     "descripcion": "PALETA CREMA Fresa Crema",
-    "stock": 36,
+    "stock": 31,
     "precio": 35.0,
     "product_id": "03C761EC",
     "control_stock": "1",
@@ -983,7 +983,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
     "descripcion": "PALETA SIN AZUCAR Limon-Chamoy",
-    "stock": 45,
+    "stock": 44,
     "precio": 45.0,
     "product_id": "6B274D02",
     "control_stock": "1",
@@ -1244,7 +1244,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-LIMON",
     "descripcion": "Paleta de agua sin azúcar Limón",
-    "stock": 27,
+    "stock": 28,
     "precio": 45.0,
     "product_id": "AB5EBA03BB22",
     "control_stock": "1",

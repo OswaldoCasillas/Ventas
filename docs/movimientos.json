@@ -5247,5 +5247,222 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 5
+  },
+  "conc-general-20261220-512-v1": {
+    "issue": 531,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "83bb6ea0447e4167d6f69c0d675b7659ab8f4bea622a75ca0273f050118895b2",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-512-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 512,
+      "notas": "Conciliación WhatsApp 20-dic: Limón chamoy SA, no limón natural",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-SIN-AZUCAR-FRESA",
+          "cantidad": 2,
+          "precio": 37.5
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-LIMON-CHAMOY",
+          "cantidad": 1,
+          "precio": 37.5
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-MANGO",
+          "cantidad": 1,
+          "precio": 37.5
+        },
+        {
+          "item": "HELADO-GOURMET-DOBLE",
+          "cantidad": 1,
+          "precio": 80
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "230.00",
+    "unidades": 5
+  },
+  "conc-general-20261220-521-v1": {
+    "issue": 530,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "d91709b41552c05ae30709001af7bcdb0438f366274fb8417c73fcd898f177dc",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-521-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 521,
+      "notas": "Conciliación WhatsApp 20-dic: Efectivo según mensaje; único $80 tarjeta es #519",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 2,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 2
+  },
+  "conc-general-20261220-496-v1": {
+    "issue": 529,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "fa10af5dcad670565d34975ac247676fa70f1caffede8c09a488419a52191388",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-496-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 496,
+      "notas": "Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño.",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-NIEVE-MEDIO-LITRO",
+          "cantidad": 2,
+          "precio": 80
+        },
+        {
+          "item": "HELADO-NIEVE-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 0
+        },
+        {
+          "item": "HELADO-GOURMET-MEGA-CONO",
+          "cantidad": 1,
+          "precio": 70
+        },
+        {
+          "item": "PALETA-CREMA-FRESA-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "305.00",
+    "unidades": 6
+  },
+  "conc-general-20261220-513-v1": {
+    "issue": 528,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "0a13b394d8893f46d616ef34d50b75d1db7e6e830c891ebea3baa1d48b1efab0",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-513-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 513,
+      "notas": "Conciliación WhatsApp 20-dic: Efectivo según mensaje",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 1,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 2
+  },
+  "conc-general-20261220-495-v1": {
+    "issue": 533,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "403cff8e19cca1db6ea2118b9226ab037d165fb90cb5bb40c30f4b0dee4e528f",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-495-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 495,
+      "notas": "Conciliación WhatsApp 20-dic: efectivo y 4 Fresa crema, no Fresas con crema; confirmado por dueño.",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA-CREMA",
+          "cantidad": 4,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-VAINILLA",
+          "cantidad": 4,
+          "precio": 35
+        },
+        {
+          "item": "HELADO-NIEVE-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 80
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "400.00",
+    "unidades": 10
+  },
+  "conc-general-20261220-520-v1": {
+    "issue": 532,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "20092e9c73f95487151dfec0ea145d7a82e82796fd40c824bb86420ad9461a2c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-520-v1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 520,
+      "notas": "Conciliación WhatsApp 20-dic: Efectivo según mensaje",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }

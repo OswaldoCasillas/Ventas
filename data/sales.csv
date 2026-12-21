@@ -62,15 +62,15 @@ f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.00
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,MALTEADA-CLASICA,1,75.00,75.00,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#1,MALTEADA Clasica,corregida,525,
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,HELADO-NIEVE-SENCILLO,1,30.00,30.00,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#2,Helado Nieve Sencillo,corregida,525,
 f1ba281f-7dbf-4c77-a3f7-26e66dde4777,2026-12-20,EXTRA-CONO,1,5.00,5.00,494,tarjeta,client:f1ba281f-7dbf-4c77-a3f7-26e66dde4777#3,EXTRA Cono,corregida,525,
-555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-FRESA-CON-CREMA,4,35.00,140.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#0,PALETA CREMA Fresa con Crema,activa,,
-555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-VAINILLA,4,35.00,140.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#1,PALETA CREMA Vainilla,activa,,
-555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,80.00,80.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#2,Helado Nieve Medio Litro,activa,,
-555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-CLASICO-SENCILLO,1,40.00,40.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#3,Helado Clasico Sencillo,activa,,
-92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,2,80.00,160.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#0,Helado Nieve Medio Litro,activa,,
-92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,0.00,0.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#1,Helado Nieve Medio Litro,activa,,
-92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.00,70.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#2,Helado Gourmet Mega Cono,activa,,
-92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,PALETA-CREMA-FRESA,1,35.00,35.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#3,Paleta de crema Fresa,activa,,
-92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,PALETA-CREMA-PREMIUM-SELVA-NEGRA,1,40.00,40.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#4,PALETA CREMA PREMIUM Selva Negra,activa,,
+555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-FRESA-CON-CREMA,4,35.00,140.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#0,PALETA CREMA Fresa con Crema,corregida,533,
+555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-VAINILLA,4,35.00,140.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#1,PALETA CREMA Vainilla,corregida,533,
+555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,80.00,80.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#2,Helado Nieve Medio Litro,corregida,533,
+555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-CLASICO-SENCILLO,1,40.00,40.00,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#3,Helado Clasico Sencillo,corregida,533,
+92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,2,80.00,160.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#0,Helado Nieve Medio Litro,corregida,529,
+92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,0.00,0.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#1,Helado Nieve Medio Litro,corregida,529,
+92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.00,70.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#2,Helado Gourmet Mega Cono,corregida,529,
+92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,PALETA-CREMA-FRESA,1,35.00,35.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#3,Paleta de crema Fresa,corregida,529,
+92d995b1-2284-4b8b-bad9-b952bdc89feb,2026-12-20,PALETA-CREMA-PREMIUM-SELVA-NEGRA,1,40.00,40.00,496,tarjeta,client:92d995b1-2284-4b8b-bad9-b952bdc89feb#4,PALETA CREMA PREMIUM Selva Negra,corregida,529,
 c35e9f4a-2583-4003-8926-9e8f79b2a4e7,2026-12-20,PALETA-CREMA-COCO,1,35.00,35.00,497,efectivo,client:c35e9f4a-2583-4003-8926-9e8f79b2a4e7#0,PALETA CREMA Coco,activa,,
 c35e9f4a-2583-4003-8926-9e8f79b2a4e7,2026-12-20,PALETA-CREMA-ROMPOPE,1,35.00,35.00,497,efectivo,client:c35e9f4a-2583-4003-8926-9e8f79b2a4e7#1,PALETA CREMA Rompope,activa,,
 e52284a7-7807-4678-9258-23fdd8796e3f,2026-12-20,AGUA-FRESCA-GRANDE,1,35.00,35.00,498,efectivo,client:e52284a7-7807-4678-9258-23fdd8796e3f#0,AGUA FRESCA Grande,activa,,
@@ -101,12 +101,12 @@ f7e155ea-1385-4d80-b28b-ba979a9c2a4b,2026-12-20,PALETA-AGUA-TAMARINDO,1,20.00,20
 3057a920-1cac-48ee-8a6e-a5e80bba320f,2026-12-20,PALETA-CREMA-PREMIUM-SELVA-NEGRA,2,40.00,80.00,509,tarjeta,client:3057a920-1cac-48ee-8a6e-a5e80bba320f#6,PALETA CREMA PREMIUM Selva Negra,corregida,524,
 3057a920-1cac-48ee-8a6e-a5e80bba320f,2026-12-20,PALETA-MINI-MINI-AGUA,5,7.00,35.00,509,tarjeta,client:3057a920-1cac-48ee-8a6e-a5e80bba320f#7,PALETA MINI Mini Agua,corregida,524,
 033fa241-91cc-4849-bca1-fe3fa1045b6b,2026-12-20,PALETA-MINI-MINI-AGUA,5,6.00,30.00,511,tarjeta,client:033fa241-91cc-4849-bca1-fe3fa1045b6b#0,PALETA MINI Mini Agua,activa,,
-57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-FRESA,2,37.50,75.00,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#0,Paleta de agua sin azúcar Fresa,activa,,
-57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-LIMON,1,37.50,37.50,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#1,Paleta de agua sin azúcar Limón,activa,,
-57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-MANGO,1,37.50,37.50,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#2,PALETA SIN AZUCAR Mango,activa,,
-57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,HELADO-GOURMET-DOBLE,1,80.00,80.00,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#3,Helado Gourmet Doble,activa,,
-22e1d397-8cc8-4fdd-b782-56893f8718ae,2026-12-20,PALETA-AGUA-GROSSELLA,1,30.00,30.00,513,tarjeta,client:22e1d397-8cc8-4fdd-b782-56893f8718ae#0,PALETA AGUA Grosella,activa,,
-22e1d397-8cc8-4fdd-b782-56893f8718ae,2026-12-20,HELADO-GOURMET-SENCILLO,1,45.00,45.00,513,tarjeta,client:22e1d397-8cc8-4fdd-b782-56893f8718ae#1,Helado Gourmet Sencillo,activa,,
+57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-FRESA,2,37.50,75.00,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#0,Paleta de agua sin azúcar Fresa,corregida,531,
+57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-LIMON,1,37.50,37.50,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#1,Paleta de agua sin azúcar Limón,corregida,531,
+57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,PALETA-SIN-AZUCAR-MANGO,1,37.50,37.50,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#2,PALETA SIN AZUCAR Mango,corregida,531,
+57756cd9-aa2a-4f04-acd2-0a602d2f6be5,2026-12-20,HELADO-GOURMET-DOBLE,1,80.00,80.00,512,tarjeta,client:57756cd9-aa2a-4f04-acd2-0a602d2f6be5#3,Helado Gourmet Doble,corregida,531,
+22e1d397-8cc8-4fdd-b782-56893f8718ae,2026-12-20,PALETA-AGUA-GROSSELLA,1,30.00,30.00,513,tarjeta,client:22e1d397-8cc8-4fdd-b782-56893f8718ae#0,PALETA AGUA Grosella,corregida,528,
+22e1d397-8cc8-4fdd-b782-56893f8718ae,2026-12-20,HELADO-GOURMET-SENCILLO,1,45.00,45.00,513,tarjeta,client:22e1d397-8cc8-4fdd-b782-56893f8718ae#1,Helado Gourmet Sencillo,corregida,528,
 d3f5016b-e84b-4c18-be47-17f07d0b7aaf,2026-12-20,BOTANA-DORILOCOS,1,55.00,55.00,514,efectivo,client:d3f5016b-e84b-4c18-be47-17f07d0b7aaf#0,BOTANA Dorilocos,activa,,
 d3f5016b-e84b-4c18-be47-17f07d0b7aaf,2026-12-20,BOTANA-PLATANITOS,1,15.00,15.00,514,efectivo,client:d3f5016b-e84b-4c18-be47-17f07d0b7aaf#1,BOTANA Platanitos,activa,,
 8a4132fe-fdb8-4187-b5d4-0dc299f887c1,2026-12-20,PALETA-CREMA-CHOCOLATE,1,35.00,35.00,515,tarjeta,client:8a4132fe-fdb8-4187-b5d4-0dc299f887c1#0,PALETA CREMA Chocolate,activa,,
@@ -117,8 +117,8 @@ d18ac31a-9339-48e2-bde0-9c81bd255801,2026-12-20,HELADO-CLASICO-SENCILLO,1,40.00,
 d18ac31a-9339-48e2-bde0-9c81bd255801,2026-12-20,HELADO-GOURMET-SENCILLO,1,45.00,45.00,517,efectivo,client:d18ac31a-9339-48e2-bde0-9c81bd255801#1,Helado Gourmet Sencillo,activa,,
 699bdab0-48cb-4d2f-b2a0-91b51822cdfb,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.00,80.00,518,efectivo,client:699bdab0-48cb-4d2f-b2a0-91b51822cdfb#0,Helado Clasico Sencillo,activa,,
 b70aee20-7948-4613-9bbf-8544dd764b86,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.00,80.00,519,tarjeta,client:b70aee20-7948-4613-9bbf-8544dd764b86#0,Helado Clasico Sencillo,activa,,
-14ff953e-f01a-4a97-8c9c-10350886db4b,2026-12-20,PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO,1,40.00,40.00,520,tarjeta,client:14ff953e-f01a-4a97-8c9c-10350886db4b#0,PALETA CREMA PREMIUM Vino Tinto,activa,,
-00241c07-8643-4bc2-9ce3-8cf53e83e9db,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.00,80.00,521,tarjeta,client:00241c07-8643-4bc2-9ce3-8cf53e83e9db#0,Helado Clasico Sencillo,activa,,
+14ff953e-f01a-4a97-8c9c-10350886db4b,2026-12-20,PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO,1,40.00,40.00,520,tarjeta,client:14ff953e-f01a-4a97-8c9c-10350886db4b#0,PALETA CREMA PREMIUM Vino Tinto,corregida,532,
+00241c07-8643-4bc2-9ce3-8cf53e83e9db,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.00,80.00,521,tarjeta,client:00241c07-8643-4bc2-9ce3-8cf53e83e9db#0,Helado Clasico Sencillo,corregida,530,
 eebae5cd-89a1-4868-bccd-0067fcb26557,2026-12-20,PALETA-MINI-MINI-SIN-AZUCAR,1,12.00,12.00,522,efectivo,client:eebae5cd-89a1-4868-bccd-0067fcb26557#0,PALETA MINI Sin Azucar,activa,,
 conc-general-20261220-493-v1,2026-12-20,PALETA-MINI-MINI-AGUA,5,6.00,30.00,523,efectivo,client:conc-general-20261220-493-v1#0,PALETA MINI Mini Agua,activa,493,Conciliación WhatsApp 20-dic: Promo 5 minis agua por $30; antes mini perro
 conc-general-20261220-506-v1,2026-12-20,PALETA-CREMA-FRESA-CON-CREMA,1,35.00,35.00,526,efectivo,client:conc-general-20261220-506-v1#0,PALETA CREMA Fresa con Crema,activa,506,Conciliación WhatsApp 20-dic: Efectivo según mensaje
@@ -139,3 +139,20 @@ conc-general-20261220-507-v1,2026-12-20,PALETA-AGUA-LIMON,1,20.00,20.00,527,efec
 conc-general-20261220-507-v1,2026-12-20,PALETA-AGUA-FRESA,1,20.00,20.00,527,efectivo,client:conc-general-20261220-507-v1#2,PALETA AGUA Fresa,activa,507,Conciliación WhatsApp 20-dic: Efectivo; promo 5 agua $100
 conc-general-20261220-507-v1,2026-12-20,PALETA-AGUA-PINA,1,20.00,20.00,527,efectivo,client:conc-general-20261220-507-v1#3,PALETA AGUA Pina,activa,507,Conciliación WhatsApp 20-dic: Efectivo; promo 5 agua $100
 conc-general-20261220-507-v1,2026-12-20,PALETA-AGUA-TAMARINDO,1,20.00,20.00,527,efectivo,client:conc-general-20261220-507-v1#4,PALETA AGUA Tamarindo,activa,507,Conciliación WhatsApp 20-dic: Efectivo; promo 5 agua $100
+conc-general-20261220-512-v1,2026-12-20,PALETA-SIN-AZUCAR-FRESA,2,37.50,75.00,531,tarjeta,client:conc-general-20261220-512-v1#0,Paleta de agua sin azúcar Fresa,activa,512,"Conciliación WhatsApp 20-dic: Limón chamoy SA, no limón natural"
+conc-general-20261220-512-v1,2026-12-20,PALETA-SIN-AZUCAR-LIMON-CHAMOY,1,37.50,37.50,531,tarjeta,client:conc-general-20261220-512-v1#1,PALETA SIN AZUCAR Limon-Chamoy,activa,512,"Conciliación WhatsApp 20-dic: Limón chamoy SA, no limón natural"
+conc-general-20261220-512-v1,2026-12-20,PALETA-SIN-AZUCAR-MANGO,1,37.50,37.50,531,tarjeta,client:conc-general-20261220-512-v1#2,PALETA SIN AZUCAR Mango,activa,512,"Conciliación WhatsApp 20-dic: Limón chamoy SA, no limón natural"
+conc-general-20261220-512-v1,2026-12-20,HELADO-GOURMET-DOBLE,1,80.00,80.00,531,tarjeta,client:conc-general-20261220-512-v1#3,Helado Gourmet Doble,activa,512,"Conciliación WhatsApp 20-dic: Limón chamoy SA, no limón natural"
+conc-general-20261220-521-v1,2026-12-20,HELADO-CLASICO-SENCILLO,2,40.00,80.00,530,efectivo,client:conc-general-20261220-521-v1#0,Helado Clasico Sencillo,activa,521,Conciliación WhatsApp 20-dic: Efectivo según mensaje; único $80 tarjeta es #519
+conc-general-20261220-496-v1,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,2,80.00,160.00,529,tarjeta,client:conc-general-20261220-496-v1#0,Helado Nieve Medio Litro,activa,496,"Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño."
+conc-general-20261220-496-v1,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,0.00,0.00,529,tarjeta,client:conc-general-20261220-496-v1#1,Helado Nieve Medio Litro,activa,496,"Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño."
+conc-general-20261220-496-v1,2026-12-20,HELADO-GOURMET-MEGA-CONO,1,70.00,70.00,529,tarjeta,client:conc-general-20261220-496-v1#2,Helado Gourmet Mega Cono,activa,496,"Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño."
+conc-general-20261220-496-v1,2026-12-20,PALETA-CREMA-FRESA-CREMA,1,35.00,35.00,529,tarjeta,client:conc-general-20261220-496-v1#3,PALETA CREMA Fresa Crema,activa,496,"Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño."
+conc-general-20261220-496-v1,2026-12-20,PALETA-CREMA-PREMIUM-SELVA-NEGRA,1,40.00,40.00,529,tarjeta,client:conc-general-20261220-496-v1#4,PALETA CREMA PREMIUM Selva Negra,activa,496,"Conciliación WhatsApp 20-dic: Fresa crema (SKU con control de stock), confirmado por dueño."
+conc-general-20261220-513-v1,2026-12-20,PALETA-AGUA-GROSSELLA,1,30.00,30.00,528,efectivo,client:conc-general-20261220-513-v1#0,PALETA AGUA Grosella,activa,513,Conciliación WhatsApp 20-dic: Efectivo según mensaje
+conc-general-20261220-513-v1,2026-12-20,HELADO-GOURMET-SENCILLO,1,45.00,45.00,528,efectivo,client:conc-general-20261220-513-v1#1,Helado Gourmet Sencillo,activa,513,Conciliación WhatsApp 20-dic: Efectivo según mensaje
+conc-general-20261220-495-v1,2026-12-20,PALETA-CREMA-FRESA-CREMA,4,35.00,140.00,533,efectivo,client:conc-general-20261220-495-v1#0,PALETA CREMA Fresa Crema,activa,495,"Conciliación WhatsApp 20-dic: efectivo y 4 Fresa crema, no Fresas con crema; confirmado por dueño."
+conc-general-20261220-495-v1,2026-12-20,PALETA-CREMA-VAINILLA,4,35.00,140.00,533,efectivo,client:conc-general-20261220-495-v1#1,PALETA CREMA Vainilla,activa,495,"Conciliación WhatsApp 20-dic: efectivo y 4 Fresa crema, no Fresas con crema; confirmado por dueño."
+conc-general-20261220-495-v1,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,80.00,80.00,533,efectivo,client:conc-general-20261220-495-v1#2,Helado Nieve Medio Litro,activa,495,"Conciliación WhatsApp 20-dic: efectivo y 4 Fresa crema, no Fresas con crema; confirmado por dueño."
+conc-general-20261220-495-v1,2026-12-20,HELADO-CLASICO-SENCILLO,1,40.00,40.00,533,efectivo,client:conc-general-20261220-495-v1#3,Helado Clasico Sencillo,activa,495,"Conciliación WhatsApp 20-dic: efectivo y 4 Fresa crema, no Fresas con crema; confirmado por dueño."
+conc-general-20261220-520-v1,2026-12-20,PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO,1,40.00,40.00,532,efectivo,client:conc-general-20261220-520-v1#0,PALETA CREMA PREMIUM Vino Tinto,activa,520,Conciliación WhatsApp 20-dic: Efectivo según mensaje
