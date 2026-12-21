@@ -5782,5 +5782,36 @@
     "status": "confirmado",
     "total": "24.00",
     "unidades": 2
+  },
+  "332e3e39-fc8f-4479-a06e-b240130fbb22": {
+    "issue": 544,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-21",
+    "hash": "c0b1c30ea868d84f9104a912882431ac7e5029b56e31b0cb2b096b57e447ed7a",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "332e3e39-fc8f-4479-a06e-b240130fbb22",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-21",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PAY-DE-LIMON",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-LIMON-MENTA",
+          "cantidad": 1,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 2
   }
 }

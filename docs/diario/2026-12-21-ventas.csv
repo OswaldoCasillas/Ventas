@@ -2,6 +2,8 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 221f9d63-3d38-4efe-8fb6-6c5ab0e3b757,2026-12-21,PALETA-CREMA-CHICLE,1,35.0,35.0,541,efectivo,client:221f9d63-3d38-4efe-8fb6-6c5ab0e3b757#0,PALETA CREMA Chicle,activa,,
 221f9d63-3d38-4efe-8fb6-6c5ab0e3b757,2026-12-21,PALETA-CREMA-CHOCOLATE,1,35.0,35.0,541,efectivo,client:221f9d63-3d38-4efe-8fb6-6c5ab0e3b757#1,PALETA CREMA Chocolate,activa,,
 221f9d63-3d38-4efe-8fb6-6c5ab0e3b757,2026-12-21,PALETA-CREMA-PREMIUM-SELVA-BLANCA,1,40.0,40.0,541,efectivo,client:221f9d63-3d38-4efe-8fb6-6c5ab0e3b757#2,PALETA CREMA PREMIUM Selva Blanca,activa,,
+332e3e39-fc8f-4479-a06e-b240130fbb22,2026-12-21,PALETA-CREMA-PAY-DE-LIMON,1,35.0,35.0,544,tarjeta,client:332e3e39-fc8f-4479-a06e-b240130fbb22#0,PALETA CREMA Pay de Limon,activa,,
+332e3e39-fc8f-4479-a06e-b240130fbb22,2026-12-21,PALETA-SIN-AZUCAR-LIMON-MENTA,1,45.0,45.0,544,tarjeta,client:332e3e39-fc8f-4479-a06e-b240130fbb22#1,PALETA SIN AZUCAR Limon-Menta,activa,,
 68d9af80-9e28-402a-adcb-49f8866a01c9,2026-12-21,PALETA-CREMA-SALTED-CARAMEL,1,35.0,35.0,540,efectivo,client:68d9af80-9e28-402a-adcb-49f8866a01c9#1,PALETA CREMA Salted Caramel,activa,,
 68d9af80-9e28-402a-adcb-49f8866a01c9,2026-12-21,PALETA-SIN-AZUCAR-PISTACHE,1,45.0,45.0,540,efectivo,client:68d9af80-9e28-402a-adcb-49f8866a01c9#0,PALETA Pistaketo,activa,,
 82c6ee4e-27e3-40d2-a494-769a15410d36,2026-12-21,HELADO-CLASICO-SENCILLO,1,40.0,40.0,537,efectivo,client:82c6ee4e-27e3-40d2-a494-769a15410d36#0,Helado Clasico Sencillo,activa,,

@@ -641,7 +641,7 @@
   {
     "item": "PALETA-CREMA-PAY-DE-LIMON",
     "descripcion": "PALETA CREMA Pay de Limon",
-    "stock": 32,
+    "stock": 31,
     "precio": 35.0,
     "product_id": "7B72DC7E",
     "control_stock": "1",
@@ -992,7 +992,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-LIMON-MENTA",
     "descripcion": "PALETA SIN AZUCAR Limon-Menta",
-    "stock": 17,
+    "stock": 16,
     "precio": 45.0,
     "product_id": "6B908D02",
     "control_stock": "1",
