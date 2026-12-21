@@ -4964,5 +4964,31 @@
     "status": "confirmado",
     "total": "80.00",
     "unidades": 2
+  },
+  "14ff953e-f01a-4a97-8c9c-10350886db4b": {
+    "issue": 520,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "1d94b98ce30d6961fa407ff351a688b9f8404c1d0cb76dcceed2119f8d04cbe2",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "14ff953e-f01a-4a97-8c9c-10350886db4b",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }
