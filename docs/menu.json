@@ -551,7 +551,7 @@
   {
     "item": "PALETA-CREMA-CHICLE",
     "descripcion": "PALETA CREMA Chicle",
-    "stock": 30,
+    "stock": 29,
     "precio": 35.0,
     "product_id": "053D0623",
     "control_stock": "1",
@@ -560,7 +560,7 @@
   {
     "item": "PALETA-CREMA-CHOCOLATE",
     "descripcion": "PALETA CREMA Chocolate",
-    "stock": 44,
+    "stock": 43,
     "precio": 35.0,
     "product_id": "3D836156",
     "control_stock": "1",
@@ -776,7 +776,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
     "descripcion": "PALETA CREMA PREMIUM Selva Blanca",
-    "stock": 27,
+    "stock": 26,
     "precio": 40.0,
     "product_id": "05833dE3",
     "control_stock": "1",
