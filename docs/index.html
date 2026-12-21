@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  renderCart();
 });
 </script>
-</head>
+<script>document.addEventListener("DOMContentLoaded",()=>{const quick=node("div",null,"chips");quick.id="quickExtras";$("cart").after(quick);const prior=renderCart;renderCart=()=>{prior();quick.replaceChildren();if(!paymentType()||!cart.length){quick.hidden=true;return}for(const sku of ["EXTRA-CONO","EXTRA-CHAMOY"]){const p=menu.find(x=>x.item===sku&&String(x.activo??"1")!=="0");if(p)quick.append(button("+ "+displayName(p)+" · "+money(Number(p.precio)),()=>add(p),"subtle"))}quick.hidden=!quick.childElementCount};renderCart()});</script></head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
 <main class="pos-v3" data-screen="home">
