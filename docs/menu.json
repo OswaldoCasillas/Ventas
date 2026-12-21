@@ -587,7 +587,7 @@
   {
     "item": "PALETA-CREMA-FRESA-CON-CREMA",
     "descripcion": "PALETA CREMA Fresa con Crema",
-    "stock": 52,
+    "stock": 51,
     "precio": 35.0,
     "product_id": "03C761CC",
     "control_stock": "1",
@@ -893,7 +893,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-CAJETA",
     "descripcion": "PALETA SIN AZUCAR Cajeta",
-    "stock": 47,
+    "stock": 46,
     "precio": 45.0,
     "product_id": "68DJ885D",
     "control_stock": "1",
@@ -1055,7 +1055,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-PISTACHE",
     "descripcion": "PALETA Pistaketo",
-    "stock": 20,
+    "stock": 19,
     "precio": 45.0,
     "product_id": "66B31F3E",
     "control_stock": "1",

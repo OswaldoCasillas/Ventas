@@ -5519,5 +5519,46 @@
     "status": "confirmado",
     "total": "190.00",
     "unidades": 3
+  },
+  "d3b53ca4-8249-4564-8b1d-e842d0844b5d": {
+    "issue": 536,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-21",
+    "hash": "8ae8196070947a0bdb4f7c79fc3a44bc3d86c8c63abd208510e86e3c63e43904",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "d3b53ca4-8249-4564-8b1d-e842d0844b5d",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-21",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-CAJETA",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-PISTACHE",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "EXTRA-CONO",
+          "cantidad": 1,
+          "precio": 5
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "130.00",
+    "unidades": 4
   }
 }
