@@ -821,7 +821,7 @@
   {
     "item": "PALETA-CREMA-SALTED-CARAMEL",
     "descripcion": "PALETA CREMA Salted Caramel",
-    "stock": 11,
+    "stock": 10,
     "precio": 35.0,
     "product_id": "05908024",
     "control_stock": "1",
@@ -1055,7 +1055,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-PISTACHE",
     "descripcion": "PALETA Pistaketo",
-    "stock": 19,
+    "stock": 18,
     "precio": 45.0,
     "product_id": "66B31F3E",
     "control_stock": "1",
