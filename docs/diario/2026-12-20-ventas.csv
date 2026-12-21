@@ -16,6 +16,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 3057a920-1cac-48ee-8a6e-a5e80bba320f,2026-12-20,PALETA-CREMA-PREMIUM-SELVA-NEGRA,2,40.0,80.0,509,tarjeta,client:3057a920-1cac-48ee-8a6e-a5e80bba320f#6,PALETA CREMA PREMIUM Selva Negra,activa,,
 3057a920-1cac-48ee-8a6e-a5e80bba320f,2026-12-20,PALETA-MINI-MINI-AGUA,5,7.0,35.0,509,tarjeta,client:3057a920-1cac-48ee-8a6e-a5e80bba320f#7,PALETA MINI Mini Agua,activa,,
 4ae3353d-6ee6-4290-8142-b87a0e7b4b3f,2026-12-20,PALETA-MINI-MINI-PERRO,3,10.0,30.0,493,efectivo,client:4ae3353d-6ee6-4290-8142-b87a0e7b4b3f#0,Paleta mini para perro,activa,,
+53c63b6f-a39a-41ef-bc36-2fd2ba2df060,2026-12-20,HELADO-GOURMET-SENCILLO,1,45.0,45.0,516,efectivo,client:53c63b6f-a39a-41ef-bc36-2fd2ba2df060#0,Helado Gourmet Sencillo,activa,,
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-CLASICO-SENCILLO,1,40.0,40.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#3,Helado Clasico Sencillo,activa,,
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,HELADO-NIEVE-MEDIO-LITRO,1,80.0,80.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#2,Helado Nieve Medio Litro,activa,,
 555a1796-14d8-4e45-bfea-1ed6700881ce,2026-12-20,PALETA-CREMA-FRESA-CON-CREMA,4,35.0,140.0,495,tarjeta,client:555a1796-14d8-4e45-bfea-1ed6700881ce#0,PALETA CREMA Fresa con Crema,activa,,
