@@ -5464,5 +5464,24 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "conc-general-20261220-511-v1": {
+    "issue": 534,
+    "type": "cancelacion",
+    "scope": "normal",
+    "fecha": "2026-12-20",
+    "hash": "451cb671023cc62c480eceddd55d2c35052993c30d7fbea87402430ae3fbf4ba",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conc-general-20261220-511-v1",
+      "type": "cancelacion",
+      "scope": "normal",
+      "fecha": "2026-12-20",
+      "issue_ref": 511,
+      "notas": "Conciliación WhatsApp 20-dic: Cargo separado de cinco minis forma parte del ticket $275 corregido en #509"
+    },
+    "status": "confirmado",
+    "total": "0.00",
+    "unidades": 0
   }
 }
