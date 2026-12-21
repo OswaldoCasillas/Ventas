@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 46,
+    "stock": 45,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -299,7 +299,7 @@
   {
     "item": "PALETA-AGUA-GUANABANA",
     "descripcion": "PALETA AGUA Guanabana",
-    "stock": 43,
+    "stock": 42,
     "precio": 30.0,
     "product_id": "K2F6E9F9",
     "control_stock": "1",
@@ -371,7 +371,7 @@
   {
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "stock": 47,
+    "stock": 46,
     "precio": 30.0,
     "product_id": "BFE88BE3",
     "control_stock": "1",
@@ -452,7 +452,7 @@
   {
     "item": "PALETA-AGUA-SANDIA",
     "descripcion": "PALETA AGUA Sandia",
-    "stock": 53,
+    "stock": 52,
     "precio": 30.0,
     "product_id": "21BFA58F",
     "control_stock": "1",
@@ -461,7 +461,7 @@
   {
     "item": "PALETA-AGUA-TAMARINDO",
     "descripcion": "PALETA AGUA Tamarindo",
-    "stock": 19,
+    "stock": 18,
     "precio": 30.0,
     "product_id": "98C5FF9E",
     "control_stock": "1",
