@@ -5813,5 +5813,46 @@
     "status": "confirmado",
     "total": "80.00",
     "unidades": 2
+  },
+  "2a5358d6-228c-4b9c-be89-ff2bb5923f2b": {
+    "issue": 545,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-21",
+    "hash": "bb33c3e5c89ec16a0dfae2dbc828907971eaa684838995990a8129fab975a28b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "2a5358d6-228c-4b9c-be89-ff2bb5923f2b",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-21",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-PICAFRESA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-CLASICO-MEGA-DOBLE",
+          "cantidad": 1,
+          "precio": 90
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "180.00",
+    "unidades": 4
   }
 }
