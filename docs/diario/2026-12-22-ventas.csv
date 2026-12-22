@@ -2,4 +2,5 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 308c2467-6e2c-4020-a80e-4f0913054dc0,2026-12-22,BOTANA-BOLSA-SONRICS,1,20.0,20.0,549,efectivo,client:308c2467-6e2c-4020-a80e-4f0913054dc0#0,Bolsa Sonrics,activa,,
 308c2467-6e2c-4020-a80e-4f0913054dc0,2026-12-22,EXTRA-CONO,2,5.0,10.0,549,efectivo,client:308c2467-6e2c-4020-a80e-4f0913054dc0#1,EXTRA Cono,activa,,
 4064e7dc-7379-4209-b2b5-9efe9d879ce0,2026-12-22,MALTEADA-CLASICA,1,75.0,75.0,547,efectivo,client:4064e7dc-7379-4209-b2b5-9efe9d879ce0#0,MALTEADA Clasica,activa,,
+83ae3365-f2fa-4ccb-b184-1e31d4adbf24,2026-12-22,HELADO-SIN-AZUCAR-DOBLE,1,90.0,90.0,550,efectivo,client:83ae3365-f2fa-4ccb-b184-1e31d4adbf24#0,Helado Sin Azucar Doble,activa,,
 ff952e15-184d-49a2-aeda-9aaa6ed9ea18,2026-12-22,HELADO-GOURMET-SENCILLO,1,45.0,45.0,548,efectivo,client:ff952e15-184d-49a2-aeda-9aaa6ed9ea18#0,Helado Gourmet Sencillo,activa,,

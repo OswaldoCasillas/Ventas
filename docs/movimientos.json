@@ -5963,5 +5963,31 @@
     "status": "confirmado",
     "total": "30.00",
     "unidades": 3
+  },
+  "83ae3365-f2fa-4ccb-b184-1e31d4adbf24": {
+    "issue": 550,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "691c21d4347e5a65244f154b63232e8363b42ec6170df5859ccf0c1c9cbd8e71",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "83ae3365-f2fa-4ccb-b184-1e31d4adbf24",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-SIN-AZUCAR-DOBLE",
+          "cantidad": 1,
+          "precio": 90
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "90.00",
+    "unidades": 1
   }
 }
