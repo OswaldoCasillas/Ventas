@@ -1276,5 +1276,14 @@
     "product_id": "DEE2D691A84B",
     "control_stock": "0",
     "activo": "1"
+  },
+  {
+    "item": "EXTRA-BOTELLA-AGUA",
+    "descripcion": "EXTRA Botella de agua",
+    "stock": 0,
+    "precio": 10.0,
+    "product_id": "CFBD440555B6",
+    "control_stock": "0",
+    "activo": "1"
   }
 ]
