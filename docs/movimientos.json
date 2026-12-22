@@ -6271,5 +6271,82 @@
     "status": "confirmado",
     "total": "35.00",
     "unidades": 1
+  },
+  "8312e4a6-2e67-4e04-aa9b-fba06125d8b6": {
+    "issue": 562,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "6f889dc4d2efc9e78c533308adefec0c38be5ed504f2bba2cbf168a2ea995e6d",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "8312e4a6-2e67-4e04-aa9b-fba06125d8b6",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 2,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-KIWI",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-SANDIA",
+          "cantidad": 1,
+          "precio": 20
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 5
+  },
+  "1f2d182c-3b36-4497-81db-d0b5bb2bd50b": {
+    "issue": 563,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "7d49248aa1d7db40ae211ef104f0a436125d52ac11057a081e8a5eb800b7d378",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "1f2d182c-3b36-4497-81db-d0b5bb2bd50b",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-PREMIUM-PICAFRESA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 2,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "160.00",
+    "unidades": 4
   }
 }
