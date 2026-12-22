@@ -5854,5 +5854,31 @@
     "status": "confirmado",
     "total": "180.00",
     "unidades": 4
+  },
+  "4138801d-67bc-4842-a5ea-720656807dc1": {
+    "issue": 546,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-21",
+    "hash": "eecf72d7499bbc070999c6a34ccba13956326c169c95cbca2924cbf953d10d74",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "4138801d-67bc-4842-a5ea-720656807dc1",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-21",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-ARROZ",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "35.00",
+    "unidades": 1
   }
 }

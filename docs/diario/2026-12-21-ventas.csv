@@ -8,6 +8,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 2a5358d6-228c-4b9c-be89-ff2bb5923f2b,2026-12-21,PALETA-AGUA-PREMIUM-PICAFRESA,1,30.0,30.0,545,efectivo,client:2a5358d6-228c-4b9c-be89-ff2bb5923f2b#2,PALETA AGUA PREMIUM Picafresa,activa,,
 332e3e39-fc8f-4479-a06e-b240130fbb22,2026-12-21,PALETA-CREMA-PAY-DE-LIMON,1,35.0,35.0,544,tarjeta,client:332e3e39-fc8f-4479-a06e-b240130fbb22#0,PALETA CREMA Pay de Limon,activa,,
 332e3e39-fc8f-4479-a06e-b240130fbb22,2026-12-21,PALETA-SIN-AZUCAR-LIMON-MENTA,1,45.0,45.0,544,tarjeta,client:332e3e39-fc8f-4479-a06e-b240130fbb22#1,PALETA SIN AZUCAR Limon-Menta,activa,,
+4138801d-67bc-4842-a5ea-720656807dc1,2026-12-21,PALETA-CREMA-ARROZ,1,35.0,35.0,546,tarjeta,client:4138801d-67bc-4842-a5ea-720656807dc1#0,PALETA CREMA Arroz,activa,,
 68d9af80-9e28-402a-adcb-49f8866a01c9,2026-12-21,PALETA-CREMA-SALTED-CARAMEL,1,35.0,35.0,540,efectivo,client:68d9af80-9e28-402a-adcb-49f8866a01c9#1,PALETA CREMA Salted Caramel,activa,,
 68d9af80-9e28-402a-adcb-49f8866a01c9,2026-12-21,PALETA-SIN-AZUCAR-PISTACHE,1,45.0,45.0,540,efectivo,client:68d9af80-9e28-402a-adcb-49f8866a01c9#0,PALETA Pistaketo,activa,,
 82c6ee4e-27e3-40d2-a494-769a15410d36,2026-12-21,HELADO-CLASICO-SENCILLO,1,40.0,40.0,537,efectivo,client:82c6ee4e-27e3-40d2-a494-769a15410d36#0,Helado Clasico Sencillo,activa,,
