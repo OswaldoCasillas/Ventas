@@ -6,4 +6,5 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 a1bd2043-c3e6-46ee-8512-82b475aee521,2026-12-22,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,552,efectivo,client:a1bd2043-c3e6-46ee-8512-82b475aee521#0,Helado Sin Azucar Sencillo,activa,,
 c4fff3c8-d251-4504-8569-7439ebb07b01,2026-12-22,HELADO-GOURMET-SENCILLO,1,45.0,45.0,551,tarjeta,client:c4fff3c8-d251-4504-8569-7439ebb07b01#0,Helado Gourmet Sencillo,activa,,
 c4fff3c8-d251-4504-8569-7439ebb07b01,2026-12-22,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,551,tarjeta,client:c4fff3c8-d251-4504-8569-7439ebb07b01#1,Helado Sin Azucar Sencillo,activa,,
+e5895bf6-3f7d-4758-980f-98b16e9679a5,2026-12-22,HELADO-CLASICO-SENCILLO,2,40.0,80.0,553,efectivo,client:e5895bf6-3f7d-4758-980f-98b16e9679a5#0,Helado Clasico Sencillo,activa,,
 ff952e15-184d-49a2-aeda-9aaa6ed9ea18,2026-12-22,HELADO-GOURMET-SENCILLO,1,45.0,45.0,548,efectivo,client:ff952e15-184d-49a2-aeda-9aaa6ed9ea18#0,Helado Gourmet Sencillo,activa,,
