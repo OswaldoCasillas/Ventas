@@ -6147,5 +6147,51 @@
     "precio": "20.00",
     "stock": 0,
     "activo": true
+  },
+  "retirar-extra-miclh-retono-20261222-v1": {
+    "issue": 557,
+    "type": "producto_estado",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "99a77e4fbc1af954e9d87974746af2b986ed13143fbabe3aee5e7fc6cd7611c6",
+    "payload": {
+      "version": 2,
+      "type": "producto_estado",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "client_txn_id": "retirar-extra-miclh-retono-20261222-v1",
+      "sku": "EXTRA-MICLH",
+      "activo": false,
+      "activo_anterior": true,
+      "notas": "Corrección de ortografía solicitada: el producto se llama Milch. Conservar historial y retirar el nombre incorrecto."
+    },
+    "status": "confirmado",
+    "sku": "EXTRA-MICLH",
+    "activo": false
+  },
+  "alta-extra-milch-retono-20261222-v1": {
+    "issue": 558,
+    "type": "producto_alta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "fa00a54c7e6f8f7520c48c798990ddf6f71d147348904fde828c05dc3dc57759",
+    "payload": {
+      "version": 2,
+      "type": "producto_alta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "client_txn_id": "alta-extra-milch-retono-20261222-v1",
+      "sku": "EXTRA-MILCH",
+      "descripcion": "EXTRA Milch",
+      "precio": 20,
+      "control_stock": false,
+      "stock": 0,
+      "notas": "Corrección de ortografía: dulce Milch $20 en General (El Retoño). Sustituye la ficha EXTRA-MICLH."
+    },
+    "status": "confirmado",
+    "sku": "EXTRA-MILCH",
+    "precio": "20.00",
+    "stock": 0,
+    "activo": true
   }
 }

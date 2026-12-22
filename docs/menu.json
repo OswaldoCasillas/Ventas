@@ -1302,6 +1302,15 @@
     "precio": 20.0,
     "product_id": "910A87A23488",
     "control_stock": "0",
+    "activo": "0"
+  },
+  {
+    "item": "EXTRA-MILCH",
+    "descripcion": "EXTRA Milch",
+    "stock": 0,
+    "precio": 20.0,
+    "product_id": "0A92E716DFBB",
+    "control_stock": "0",
     "activo": "1"
   }
 ]
