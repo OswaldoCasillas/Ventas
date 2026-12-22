@@ -1294,5 +1294,14 @@
     "product_id": "136281E54DEE",
     "control_stock": "0",
     "activo": "1"
+  },
+  {
+    "item": "EXTRA-MICLH",
+    "descripcion": "EXTRA Miclh",
+    "stock": 0,
+    "precio": 20.0,
+    "product_id": "910A87A23488",
+    "control_stock": "0",
+    "activo": "1"
   }
 ]

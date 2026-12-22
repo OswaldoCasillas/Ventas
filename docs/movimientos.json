@@ -6122,5 +6122,30 @@
     "precio": "5.00",
     "stock": 0,
     "activo": true
+  },
+  "alta-extra-miclh-retono-20261222-v1": {
+    "issue": 556,
+    "type": "producto_alta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "998ee2f46ce5db39bd361c5d94826013483377b21cdf5e790f6a41aa802e70bf",
+    "payload": {
+      "version": 2,
+      "type": "producto_alta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "client_txn_id": "alta-extra-miclh-retono-20261222-v1",
+      "sku": "EXTRA-MICLH",
+      "descripcion": "EXTRA Miclh",
+      "precio": 20,
+      "control_stock": false,
+      "stock": 0,
+      "notas": "Alta solicitada por el propietario: dulce Miclh $20 como extra en General (El Retoño)."
+    },
+    "status": "confirmado",
+    "sku": "EXTRA-MICLH",
+    "precio": "20.00",
+    "stock": 0,
+    "activo": true
   }
 }
