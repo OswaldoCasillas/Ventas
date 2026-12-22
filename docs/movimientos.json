@@ -6193,5 +6193,31 @@
     "precio": "20.00",
     "stock": 0,
     "activo": true
+  },
+  "12540ef5-c687-4fac-96fc-b9d1e6f24f03": {
+    "issue": 559,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-22",
+    "hash": "4fbf5b71c86e1046b58e2f6ac5b3cc32bb7d672908ea3ab1cab3273c8da059ea",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "12540ef5-c687-4fac-96fc-b9d1e6f24f03",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-22",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 10,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 10
   }
 }
