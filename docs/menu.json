@@ -1285,5 +1285,14 @@
     "product_id": "CFBD440555B6",
     "control_stock": "0",
     "activo": "1"
+  },
+  {
+    "item": "EXTRA-PALETA-CARAMELO",
+    "descripcion": "EXTRA Paleta de caramelo",
+    "stock": 0,
+    "precio": 5.0,
+    "product_id": "136281E54DEE",
+    "control_stock": "0",
+    "activo": "1"
   }
 ]
