@@ -1,6 +1,6 @@
 "use strict";
 const $=id=>document.getElementById(id), prefix="nicecream.prices.v1.", accessKey="nicecream.pos.access", terminal=s=>s==="confirmado"||s==="rechazado", active=new Set(), edits=new Map();
-const normalize=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), money=n=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(n), scopeName=s=>s==="normal"?"General":"Mercado";
+const normalize=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(), money=n=>new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(n), scopeName=s=>s==="normal"?"Paletería Retoño":"Mercado";
 const today=()=>{const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const t=Object.fromEntries(p.map(x=>[x.type,x.value]));return [t.year,t.month,t.day].join("-")};
 let scope=new URLSearchParams(location.search).get("scope")==="mercado"?"mercado":"normal", menu=[], loaded=false, revision=0, checking=false, loading=false;
 const cat=p=>p.item.split("-").slice(0,2).join(" "), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}, btn=(text,fn,cls)=>{const b=el("button",text,cls);b.type="button";b.onclick=fn;return b};
