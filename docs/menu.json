@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 45,
+    "stock": 44,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -470,7 +470,7 @@
   {
     "item": "PALETA-AGUA-UVA",
     "descripcion": "PALETA AGUA Uva",
-    "stock": 42,
+    "stock": 41,
     "precio": 30.0,
     "product_id": "27D27C45",
     "control_stock": "1",
@@ -524,7 +524,7 @@
   {
     "item": "PALETA-CREMA-ARROZ",
     "descripcion": "PALETA CREMA Arroz",
-    "stock": 72,
+    "stock": 71,
     "precio": 35.0,
     "product_id": "D24145B9",
     "control_stock": "1",
@@ -641,7 +641,7 @@
   {
     "item": "PALETA-CREMA-PAY-DE-LIMON",
     "descripcion": "PALETA CREMA Pay de Limon",
-    "stock": 31,
+    "stock": 30,
     "precio": 35.0,
     "product_id": "7B72DC7E",
     "control_stock": "1",
@@ -731,7 +731,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-PISTACHE",
     "descripcion": "PALETA CREMA PREMIUM Pistache",
-    "stock": 57,
+    "stock": 56,
     "precio": 40.0,
     "product_id": "E4F287A9",
     "control_stock": "1",
