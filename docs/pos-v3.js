@@ -147,7 +147,7 @@ function payload(){const d=draft(),t=d.type,p={version:2,client_txn_id:draftId,t
  if(t==="ajuste"){if(!d.sku||d.value===""||!Number.isSafeInteger(Number(d.value)))throw Error("Selecciona producto y cantidad entera");Object.assign(p,{sku:d.sku,modo:d.mode,valor:Number(d.value)})}
  else if(t!=="cancelacion"){if(!cart.length)throw Error("Agrega productos");const lines=[],offer=halfOffer();for(const [i,x] of cart.entries()){const free=offer.free.get(i)||0,paid=x.cantidad-free;if(paid)lines.push({item:x.item,cantidad:paid,...(paymentType()?{precio:x.precio}:{})});if(free)lines.push({item:x.item,cantidad:free,precio:0});if(paymentType()&&x.extra)lines.push({item:x.extra.item,cantidad:x.cantidad,precio:x.extra.precio})}const merged=new Map();for(const x of lines){const key=JSON.stringify([x.item,x.precio]);const prev=merged.get(key);if(prev)prev.cantidad+=x.cantidad;else merged.set(key,x)}p.items=[...merged.values()]}
  if(paymentType())p.metodo_pago=d.metodo_pago;
- if(t==="abasto"&&d.scope!=="normal")throw Error("El abasto parte de General");
+ if(t==="abasto"&&d.scope!=="normal")throw Error("El abasto parte de Paletería Retoño");
  return p}
 function updateCount(){$("pendingCount").textContent=outbox.filter(x=>!["confirmado","rechazado"].includes(x.status)).length||""}
 function persist(){const current=read(keyName,[]);for(const r of current){const local=outbox.find(x=>x.payload.client_txn_id===r.payload.client_txn_id);if(!local)outbox.push(r);else if(terminal(r.status)&&!terminal(local.status))Object.assign(local,r);else if(r.issue&&!local.issue&&!terminal(local.status))Object.assign(local,r);}save(keyName,outbox);updateCount();renderReceipts()}
@@ -160,7 +160,7 @@ $("submit").onclick=async()=>{if(busy)return;if(!auth()){requestKey();return}if(
  if(!save(keyName,outbox)){outbox.shift();return}lastSubmittedId=p.client_txn_id;resetDraft();persist();$("message").textContent="Enviando movimiento…";await send(rec);$("message").textContent=rec.status==="confirmado"?"✓ Movimiento confirmado.":rec.status==="rechazado"?"Rechazado: "+rec.detail:rec.status==="pendiente"?"Recibido. Se confirma automáticamente; puedes continuar.":"Envío sin confirmar. Consulta Movimientos antes de reintentar."}
  catch(e){$("message").textContent=e.message}finally{busy=false;$("submit").disabled=false;$("saleStatus").textContent=$("message").textContent;if(lastSubmittedId&&screen==="checkout"&&!cart.length){showScreen("products");$("saleStatus").textContent=$("message").textContent}}};
 function renderReceipts(){const box=$("receipts");box.replaceChildren();if(!outbox.length)box.append(node("p","Sin movimientos en este dispositivo.","hint"));
- for(const rec of outbox){const p=rec.payload,r=node("article",null,"receipt");r.append(node("b",labels[p.type]+" · "+(p.scope==="normal"?"General":"Mercado")),node("span",statusLabel(rec),"status "+rec.status),node("small",(rec.issue?"Issue #"+rec.issue+" · ":"")+p.fecha+" · "+p.client_txn_id),node("small",rec.detail||""));
+ for(const rec of outbox){const p=rec.payload,r=node("article",null,"receipt");r.append(node("b",labels[p.type]+" · "+(p.scope==="normal"?"Paletería Retoño":"Mercado")),node("span",statusLabel(rec),"status "+rec.status),node("small",(rec.issue?"Issue #"+rec.issue+" · ":"")+p.fecha+" · "+p.client_txn_id),node("small",rec.detail||""));
  if(retryable(rec))r.append(button("Reintentar mismo folio",()=>{if(!auth())requestKey();else send(rec)},"subtle"));
  if(rec.status==="confirmado"&&rec.total!=null)r.append(node("strong",money(Number(rec.total))));
  box.append(r)}}
@@ -179,21 +179,21 @@ if((!cart.length||!args.has("data")||confirm("¿Reemplazar el carrito actual por
 lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.client_txn_id===draftId))resetDraft();setup();catalog();saveDraft();updateCount();renderReceipts();if(args.has("type")||args.has("data")){operations=$("type").value!=="venta";showScreen(operations?"operations":"products")}else showScreen("home");refresh();
 // Traslado de paletas, separado del carrito de ventas.
 ;(()=>{
- const open=button('',start,'home-link'), title=node('div');title.append(node('strong','Pasar paletas a Mercado'),node('small','General → Mercado'));
+ const open=button('',start,'home-link'), title=node('div');title.append(node('strong','Pasar paletas a Mercado'),node('small','Paletería Retoño → Mercado'));
  open.append(node('span','⇄','home-icon'),title,node('span','›'));$('openOperations').before(open);
  const dialog=node('dialog'),bar=node('div'),list=node('div'),search=node('input'),message=node('p','', 'hint'),back=button('← Volver',()=>dialog.close(),'subtle'),review=button('Revisar',submit);
  dialog.style.cssText='width:min(96vw,570px);max-width:96vw;max-height:92dvh;padding:16px;border:0;border-radius:20px;color:#183849;background:#fafaf5;overflow:auto';
  bar.style.cssText='position:sticky;top:-16px;background:#fafaf5;padding:12px 0;z-index:1;display:flex;gap:8px;flex-wrap:wrap';
- search.type='search';search.placeholder='Buscar sabor o categoría';search.style.cssText='width:100%;font-size:16px;min-height:44px';review.style.flex='1';bar.append(back,review,search);dialog.append(node('h2','General → Mercado'),bar,message,list);document.body.append(dialog);
+ search.type='search';search.placeholder='Buscar sabor o categoría';search.style.cssText='width:100%;font-size:16px;min-height:44px';review.style.flex='1';bar.append(back,review,search);dialog.append(node('h2','Paletería Retoño → Mercado'),bar,message,list);document.body.append(dialog);
  let rows=[],checking=false,saving=false,serial=0;
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const picked=()=>rows.filter(x=>x.qty>0);
  function total(){const n=picked().reduce((s,x)=>s+x.qty,0);review.disabled=!n||saving;review.textContent=(checking?'Confirmar ':'Revisar ')+n+' pzas';}
- function draw(){list.replaceChildren();search.hidden=checking;back.textContent=checking?'← Editar':'← Volver';message.textContent=checking?'Verifica las cantidades antes de confirmar.':'Elige las piezas que salen de General.';
+ function draw(){list.replaceChildren();search.hidden=checking;back.textContent=checking?'← Editar':'← Volver';message.textContent=checking?'Verifica las cantidades antes de confirmar.':'Elige las piezas que salen de Paletería Retoño.';
  for(const x of rows){if(checking?!x.qty:!norm(x.name).includes(norm(search.value.trim())))continue;
  const row=node('div'),label=node('div'),stock=node('small'),field=node('input');row.style.cssText='display:flex;gap:5px;align-items:center;border-bottom:1px solid #dce5e1;padding:12px 0';label.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';stock.style.cssText='display:block;font-size:12px;color:#506872';label.append(node('strong',x.name),stock);row.append(label);
  const minus=button('−',()=>change(x.qty-1),'subtle'),plus=button('+',()=>change(x.qty+1));for(const b of [minus,plus])b.style.cssText='width:44px;min-height:44px;padding:0';field.type='text';field.inputMode='numeric';field.placeholder='0';field.setAttribute('aria-label',x.name);field.style.cssText='width:48px;text-align:center;font-size:16px;padding:6px 0;min-height:44px';
- function change(q){if(!Number.isSafeInteger(q)||q<0||q>x.g){message.textContent='Cantidad inválida. Disponibles en General: '+x.g;field.value=x.qty||'';return}x.qty=q;field.value=q||'';minus.disabled=!q;plus.disabled=q>=x.g;stock.textContent='General '+x.g+(q?' → '+(x.g-q):'')+' · Mercado '+x.m+(q?' → '+(x.m+q):'');total()}
+ function change(q){if(!Number.isSafeInteger(q)||q<0||q>x.g){message.textContent='Cantidad inválida. Disponibles en Paletería Retoño: '+x.g;field.value=x.qty||'';return}x.qty=q;field.value=q||'';minus.disabled=!q;plus.disabled=q>=x.g;stock.textContent='Paletería Retoño '+x.g+(q?' → '+(x.g-q):'')+' · Mercado '+x.m+(q?' → '+(x.m+q):'');total()}
  field.oninput=()=>change(/^\d*$/.test(field.value)?Number(field.value):NaN);change(x.qty);if(checking)row.append(node('strong',x.qty+' pzas'));else row.append(minus,field,plus);list.append(row)}total()}
  search.oninput=draw;back.onclick=()=>{if(checking){checking=false;draw();dialog.scrollTop=0}else dialog.close()};
  async function start(){if(saving)return;if(!auth()){requestKey();return}if(read(keyName,[]).some(r=>r.payload.type==='abasto'&&!terminal(r.status))){showScreen('history');return}
