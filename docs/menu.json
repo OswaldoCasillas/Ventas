@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 44,
+    "stock": 41,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -308,7 +308,7 @@
   {
     "item": "PALETA-AGUA-GUAYABA",
     "descripcion": "PALETA AGUA Guayaba",
-    "stock": 41,
+    "stock": 38,
     "precio": 30.0,
     "product_id": "F2E6E9F9",
     "control_stock": "1",
@@ -317,7 +317,7 @@
   {
     "item": "PALETA-AGUA-KIWI",
     "descripcion": "PALETA AGUA Kiwi",
-    "stock": 16,
+    "stock": 15,
     "precio": 30.0,
     "product_id": "FRTO8948",
     "control_stock": "1",
@@ -326,7 +326,7 @@
   {
     "item": "PALETA-AGUA-LIMON",
     "descripcion": "PALETA AGUA Limon",
-    "stock": 25,
+    "stock": 23,
     "precio": 30.0,
     "product_id": "FFFB8948",
     "control_stock": "1",
@@ -344,7 +344,7 @@
   {
     "item": "PALETA-AGUA-MANGO",
     "descripcion": "PALETA AGUA Mango",
-    "stock": 21,
+    "stock": 20,
     "precio": 30.0,
     "product_id": "6263D0A1",
     "control_stock": "1",
@@ -362,7 +362,7 @@
   {
     "item": "PALETA-AGUA-MELON",
     "descripcion": "PALETA AGUA Melon",
-    "stock": 54,
+    "stock": 52,
     "precio": 30.0,
     "product_id": "5A40D3E3",
     "control_stock": "1",
@@ -371,7 +371,7 @@
   {
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "stock": 46,
+    "stock": 44,
     "precio": 30.0,
     "product_id": "BFE88BE3",
     "control_stock": "1",
@@ -398,7 +398,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Mango-Chamoy",
-    "stock": 33,
+    "stock": 31,
     "precio": 30.0,
     "product_id": "331268B8",
     "control_stock": "1",
@@ -416,7 +416,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
     "descripcion": "PALETA AGUA PREMIUM Picapanda",
-    "stock": 59,
+    "stock": 58,
     "precio": 30.0,
     "product_id": "431378B8",
     "control_stock": "1",
@@ -452,7 +452,7 @@
   {
     "item": "PALETA-AGUA-SANDIA",
     "descripcion": "PALETA AGUA Sandia",
-    "stock": 51,
+    "stock": 50,
     "precio": 30.0,
     "product_id": "21BFA58F",
     "control_stock": "1",
@@ -461,7 +461,7 @@
   {
     "item": "PALETA-AGUA-TAMARINDO",
     "descripcion": "PALETA AGUA Tamarindo",
-    "stock": 18,
+    "stock": 17,
     "precio": 30.0,
     "product_id": "98C5FF9E",
     "control_stock": "1",
@@ -524,7 +524,7 @@
   {
     "item": "PALETA-CREMA-ARROZ",
     "descripcion": "PALETA CREMA Arroz",
-    "stock": 71,
+    "stock": 70,
     "precio": 35.0,
     "product_id": "D24145B9",
     "control_stock": "1",
@@ -551,7 +551,7 @@
   {
     "item": "PALETA-CREMA-CHICLE",
     "descripcion": "PALETA CREMA Chicle",
-    "stock": 29,
+    "stock": 28,
     "precio": 35.0,
     "product_id": "053D0623",
     "control_stock": "1",
@@ -587,7 +587,7 @@
   {
     "item": "PALETA-CREMA-FRESA-CON-CREMA",
     "descripcion": "PALETA CREMA Fresa con Crema",
-    "stock": 51,
+    "stock": 47,
     "precio": 35.0,
     "product_id": "03C761CC",
     "control_stock": "1",
@@ -605,7 +605,7 @@
   {
     "item": "PALETA-CREMA-MAMEY",
     "descripcion": "PALETA CREMA Mamey",
-    "stock": 49,
+    "stock": 47,
     "precio": 35.0,
     "product_id": "07A7670E",
     "control_stock": "1",
@@ -632,7 +632,7 @@
   {
     "item": "PALETA-CREMA-OREO",
     "descripcion": "PALETA CREMA Oreo",
-    "stock": 35,
+    "stock": 33,
     "precio": 35.0,
     "product_id": "02298874",
     "control_stock": "1",
@@ -641,7 +641,7 @@
   {
     "item": "PALETA-CREMA-PAY-DE-LIMON",
     "descripcion": "PALETA CREMA Pay de Limon",
-    "stock": 30,
+    "stock": 27,
     "precio": 35.0,
     "product_id": "7B72DC7E",
     "control_stock": "1",
@@ -722,7 +722,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-PINON",
     "descripcion": "PALETA CREMA PREMIUM Pinon",
-    "stock": 27,
+    "stock": 26,
     "precio": 40.0,
     "product_id": "F6F917A9",
     "control_stock": "1",
@@ -956,7 +956,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-FRUTOS-ROJOS",
     "descripcion": "PALETA SIN AZUCAR Ketofrutos",
-    "stock": 35,
+    "stock": 34,
     "precio": 45.0,
     "product_id": "EE158D68",
     "control_stock": "1",
@@ -1001,7 +1001,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-MAMEY",
     "descripcion": "PALETA SIN AZUCAR Mamey",
-    "stock": 24,
+    "stock": 23,
     "precio": 45.0,
     "product_id": "43F5B285",
     "control_stock": "1",
@@ -1046,7 +1046,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-PINON",
     "descripcion": "PALETA SIN AZUCAR Pinon",
-    "stock": 18,
+    "stock": 17,
     "precio": 45.0,
     "product_id": "F797E587",
     "control_stock": "1",
