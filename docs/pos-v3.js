@@ -177,10 +177,29 @@ outbox=read(keyName,[]);outbox.forEach(r=>{if(r.status==="enviando")r.status="si
 $("fecha").value=(d.cart?.length||d.ref||d.sku)?d.fecha||dateToday():dateToday();$("scope").value=d.scope||"normal";$("type").value=d.type||"venta";$("payment").value=d.metodo_pago||"efectivo";$("notes").value=d.notas||"";$("ref").value=d.ref||"";$("sku").value=d.sku||"";$("mode").value=d.mode||"set";$("value").value=d.value||"";cart=d.cart||[];
 if((!cart.length||!args.has("data")||confirm("¿Reemplazar el carrito actual por la venta a corregir?"))&&!loadLegacy()&&args.has("type")&&!cart.length){if(labels[args.get("type")])$("type").value=args.get("type");if(["normal","mercado"].includes(args.get("scope")))$("scope").value=args.get("scope");if(args.has("sku"))$("sku").value=args.get("sku")}
 lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.client_txn_id===draftId))resetDraft();setup();catalog();saveDraft();updateCount();renderReceipts();if(args.has("type")||args.has("data")){operations=$("type").value!=="venta";showScreen(operations?"operations":"products")}else showScreen("home");refresh();
-
-
-
-
-
-
-
+// Traslado de paletas, separado del carrito de ventas.
+;(()=>{
+ const open=button('',start,'home-link'), title=node('div');title.append(node('strong','Pasar paletas a Mercado'),node('small','General → Mercado'));
+ open.append(node('span','⇄','home-icon'),title,node('span','›'));$('openOperations').before(open);
+ const dialog=node('dialog'),bar=node('div'),list=node('div'),search=node('input'),message=node('p','', 'hint'),back=button('← Volver',()=>dialog.close(),'subtle'),review=button('Revisar',submit);
+ dialog.style.cssText='width:min(96vw,570px);max-width:96vw;max-height:92dvh;padding:16px;border:0;border-radius:20px;color:#183849;background:#fafaf5;overflow:auto';
+ bar.style.cssText='position:sticky;top:-16px;background:#fafaf5;padding:12px 0;z-index:1;display:flex;gap:8px;flex-wrap:wrap';
+ search.type='search';search.placeholder='Buscar sabor o categoría';search.style.cssText='width:100%;font-size:16px;min-height:44px';review.style.flex='1';bar.append(back,review,search);dialog.append(node('h2','General → Mercado'),bar,message,list);document.body.append(dialog);
+ let rows=[],checking=false,saving=false,serial=0;
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const picked=()=>rows.filter(x=>x.qty>0);
+ function total(){const n=picked().reduce((s,x)=>s+x.qty,0);review.disabled=!n||saving;review.textContent=(checking?'Confirmar ':'Revisar ')+n+' pzas';}
+ function draw(){list.replaceChildren();search.hidden=checking;back.textContent=checking?'← Editar':'← Volver';message.textContent=checking?'Verifica las cantidades antes de confirmar.':'Elige las piezas que salen de General.';
+ for(const x of rows){if(checking?!x.qty:!norm(x.name).includes(norm(search.value.trim())))continue;
+ const row=node('div'),label=node('div'),stock=node('small'),field=node('input');row.style.cssText='display:flex;gap:5px;align-items:center;border-bottom:1px solid #dce5e1;padding:12px 0';label.style.cssText='flex:1;min-width:0;overflow-wrap:anywhere';stock.style.cssText='display:block;font-size:12px;color:#506872';label.append(node('strong',x.name),stock);row.append(label);
+ const minus=button('−',()=>change(x.qty-1),'subtle'),plus=button('+',()=>change(x.qty+1));for(const b of [minus,plus])b.style.cssText='width:44px;min-height:44px;padding:0';field.type='text';field.inputMode='numeric';field.placeholder='0';field.setAttribute('aria-label',x.name);field.style.cssText='width:48px;text-align:center;font-size:16px;padding:6px 0;min-height:44px';
+ function change(q){if(!Number.isSafeInteger(q)||q<0||q>x.g){message.textContent='Cantidad inválida. Disponibles en General: '+x.g;field.value=x.qty||'';return}x.qty=q;field.value=q||'';minus.disabled=!q;plus.disabled=q>=x.g;stock.textContent='General '+x.g+(q?' → '+(x.g-q):'')+' · Mercado '+x.m+(q?' → '+(x.m+q):'');total()}
+ field.oninput=()=>change(/^\d*$/.test(field.value)?Number(field.value):NaN);change(x.qty);if(checking)row.append(node('strong',x.qty+' pzas'));else row.append(minus,field,plus);list.append(row)}total()}
+ search.oninput=draw;back.onclick=()=>{if(checking){checking=false;draw();dialog.scrollTop=0}else dialog.close()};
+ async function start(){if(saving)return;if(!auth()){requestKey();return}if(read(keyName,[]).some(r=>r.payload.type==='abasto'&&!terminal(r.status))){showScreen('history');return}
+ const id=++serial;dialog.showModal();list.replaceChildren();search.value='';search.hidden=true;back.textContent='← Volver';checking=false;rows=[];total();message.textContent='Cargando existencias…';try{const [g,m]=await Promise.all(['menu.json','menu_mercado.json'].map(async path=>{const r=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();return r.json()}));if(id!==serial)return;
+ const ok=x=>x&&String(x.control_stock)==='1'&&String(x.activo)!=='0'&&Number.isSafeInteger(Number(x.stock))&&Number(x.stock)>=0;
+ for(const x of g){const dest=m.find(y=>y.item===x.item);if(!ok(x)||!ok(dest)||!(/^PALETA-(AGUA|CREMA|ALCOHOL|SIN-AZUCAR)-/.test(x.item)||x.item==='PALETAS-PERRO'))continue;rows.push({item:x.item,name:x.descripcion.replace(/^PALETA /i,'').replace(/sin az[uú]car/i,'Keto'),g:Number(x.stock),m:Number(dest.stock),qty:0})}if(!rows.length)throw Error();rows.sort((a,b)=>a.name.localeCompare(b.name,'es'));draw()}catch{message.textContent='No se pudo cargar el inventario. Cierra y vuelve a entrar.'}}
+ async function submit(){if(saving||!picked().length)return;if(!checking){checking=true;draw();dialog.scrollTop=0;return}if(!auth()){dialog.close();requestKey();return}if(!storageOK){message.textContent='No se puede guardar el folio en este dispositivo.';return}
+ saving=true;total();try{const rec={payload:{version:2,type:'abasto',scope:'normal',fecha:dateToday(),client_txn_id:crypto.randomUUID(),notas:'Traslado de paletas',items:picked().map(x=>({item:x.item,cantidad:x.qty}))},created:new Date().toISOString(),status:'por enviar'};outbox.unshift(rec);persist();if(!read(keyName,[]).some(r=>r.payload.client_txn_id===rec.payload.client_txn_id)){outbox.shift();message.textContent='No se guardó el folio. No se envió.';return}dialog.close();rows=[];await send(rec);showScreen('history')}finally{saving=false;total()}}
+})();
