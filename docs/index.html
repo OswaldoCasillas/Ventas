@@ -79,6 +79,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   </nav>
   <h3 class="eyebrow" style="margin:18px 0 8px">Insumos y compras</h3>
   <nav class="home-grid" aria-label="Insumos y compras">
+    <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226" id="openWaterBook"><span class="home-icon" aria-hidden="true">☰</span><div><strong>Recetario</strong><small>16 paletas de agua · Ver y editar</small></div><span>›</span></a>
     <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=12#gid=12" target="_blank" rel="noopener noreferrer"><span class="home-icon" aria-hidden="true">＋</span><div><strong>Capturar insumos</strong><small>Compras, entradas y consumos</small></div><span>›</span></a>
     <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit#gid=11" target="_blank" rel="noopener noreferrer"><span class="home-icon" aria-hidden="true">▦</span><div><strong>Inventario de insumos</strong><small>Consultar existencias y catálogo</small></div><span>›</span></a>
     <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit#gid=15" target="_blank" rel="noopener noreferrer"><span class="home-icon" aria-hidden="true">$</span><div><strong>Precios de insumos</strong><small>Consultar precios y compras registradas</small></div><span>›</span></a>
@@ -105,6 +106,76 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section id="reports" hidden><div class="panel"><h2>Consultas y administración</h2><div class="report-groups"><section><h3>Ventas</h3><div class="links"><a href="cierre_mercado.html">Cierre por inventario · Mercado <span>→</span></a><a href="resumen_dia.html">Resumen del día <span>→</span></a><a href="ventas.html">Ventas Paletería Retoño <span>→</span></a><a href="reportes_mercado.html">Ventas Mercado <span>→</span></a><a href="reporte.html">Reporte histórico <span>→</span></a></div></section><section><h3>Existencias y catálogo</h3><div class="links"><a href="inventario.html">Inventario Paletería Retoño <span>→</span></a><a href="inventario_mercado.html">Inventario Mercado <span>→</span></a><a href="inventario_total.html">Inventario total <span>→</span></a><a href="precios.html">Productos y precios <span>→</span></a></div></section></div><p class="hint">Las consultas se actualizan después de confirmar cada movimiento.</p></div></section>
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
+<style>
+#waterBook{width:min(710px,96vw);max-width:96vw;max-height:92dvh;padding:0;border:0;border-radius:22px;background:#fffcf6;color:#173e58;overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+#waterBook::backdrop{background:#0c253ac2}
+#waterBook .bookTop{position:sticky;top:0;z-index:1;background:#fffcf6;padding:16px 16px 12px;border-bottom:1px solid #e2e6de}
+#waterBook .bookTop button{display:block;background:transparent;color:#196856;padding:0 8px 0 0;border:0;font-size:16px;min-height:42px;font-weight:700}
+#waterBook h2{font-size:clamp(24px,6vw,32px);line-height:1.15;letter-spacing:-.8px;margin:6px 0}
+#waterBook p{font-size:14px;line-height:1.45;margin:5px 0 12px;color:#536875}
+#waterBook input{width:100%;border:1px solid #ccdacf;background:white;color:#173e58;border-radius:14px;font-size:16px;min-height:46px;box-sizing:border-box;padding:10px 14px}
+#waterBook .flavors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 14px 24px}
+#waterBook .flavors a{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:132px;box-sizing:border-box;border-radius:18px;background:var(--paper);color:#183849;text-decoration:none;font-size:16px;line-height:1.18;font-weight:750;padding:14px;gap:15px}
+#waterBook .flavors a[hidden]{display:none}
+#waterBook .flavors a:active{transform:scale(.97)}
+#waterBook .flavors b{position:absolute;top:10px;right:13px;font-size:19px;color:#173e5899}
+#waterBook .flavors i{display:block;position:relative;transform:rotate(17deg);margin:0 0 6px 9px;width:33px;height:52px;border-radius:17px 17px 8px 8px;background:linear-gradient(110deg,#ffffff45,transparent 54%),var(--fruit);box-shadow:inset -4px -3px #0000000d,2px 4px 6px #492b1d18}
+#waterBook i:before,#waterBook i:after{content:'';position:absolute;border-radius:6px}
+#waterBook i:before{background:#d89d64;width:9px;height:13px;top:100%;left:12px}
+#waterBook i:after{background:#ffffff51;width:5px;height:27px;left:7px;top:10px;box-shadow:12px 0 #ffffff26}
+#waterBook #waterEmpty{padding:0 16px 14px}
+@media(min-width:600px){#waterBook .flavors{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<dialog id="waterBook" aria-labelledby="waterTitle">
+  <div class="bookTop">
+    <button type="button" id="closeWaterBook">← Menú principal</button>
+    <h2 id="waterTitle">Paletas de agua</h2>
+    <p>Elige un sabor para consultar o editar su receta en Google Sheets.</p>
+    <input type="search" id="waterSearch" placeholder="Buscar sabor" aria-label="Buscar sabor" autocomplete="off">
+  </div>
+  <div class="flavors">
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A20" target="_blank" rel="noopener noreferrer" style="--fruit:#c62850;--paper:#ffe6ed"><i aria-hidden="true"></i><span>Grosella</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A48" target="_blank" rel="noopener noreferrer" style="--fruit:#91bf36;--paper:#eef7cf"><i aria-hidden="true"></i><span>Limón</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A76" target="_blank" rel="noopener noreferrer" style="--fruit:#ffa219;--paper:#fff0cf"><i aria-hidden="true"></i><span>Mango Manila</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A105" target="_blank" rel="noopener noreferrer" style="--fruit:#f07c85;--paper:#ffe9df"><i aria-hidden="true"></i><span>Guayaba</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A139" target="_blank" rel="noopener noreferrer" style="--fruit:#96bfa4;--paper:#edf6e5"><i aria-hidden="true"></i><span>Guanábana</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A168" target="_blank" rel="noopener noreferrer" style="--fruit:#e9a31e;--paper:#fff3c9"><i aria-hidden="true"></i><span>Maracuyá</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A196" target="_blank" rel="noopener noreferrer" style="--fruit:#9b5133;--paper:#fae8d7"><i aria-hidden="true"></i><span>Tamarindo</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A225" target="_blank" rel="noopener noreferrer" style="--fruit:#f3c332;--paper:#fff6ce"><i aria-hidden="true"></i><span>Piña</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A256" target="_blank" rel="noopener noreferrer" style="--fruit:#58372c;--paper:#ffebd7"><i aria-hidden="true"></i><span>Zapote negro con naranja</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A288" target="_blank" rel="noopener noreferrer" style="--fruit:#ed5163;--paper:#ffe7e9"><i aria-hidden="true"></i><span>Sandía</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A318" target="_blank" rel="noopener noreferrer" style="--fruit:#da3044;--paper:#ffdfdf"><i aria-hidden="true"></i><span>Fresa</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A348" target="_blank" rel="noopener noreferrer" style="--fruit:#80ae38;--paper:#eaf4d8"><i aria-hidden="true"></i><span>Kiwi</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A380" target="_blank" rel="noopener noreferrer" style="--fruit:#82549f;--paper:#f1e8fd"><i aria-hidden="true"></i><span>Uva</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A410" target="_blank" rel="noopener noreferrer" style="--fruit:#aa4827;--paper:#ffe7d9"><i aria-hidden="true"></i><span>Pulparindo</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A432" target="_blank" rel="noopener noreferrer" style="--fruit:#991e54;--paper:#ffe3ef"><i aria-hidden="true"></i><span>Frutos rojos</span><b aria-hidden="true">↗</b></a>
+      <a href="https://docs.google.com/spreadsheets/d/1p45CZ4wNQMZy9a4ULRxe8ELz0e2jnFksHKodMuiIGjg/edit?gid=241226#gid=241226&amp;range=A464" target="_blank" rel="noopener noreferrer" style="--fruit:#b62834;--paper:#ffe8df"><i aria-hidden="true"></i><span>Sandía con chamoy</span><b aria-hidden="true">↗</b></a>
+  </div>
+  <p id="waterEmpty" role="status" hidden>Sin coincidencias. Prueba con otro sabor.</p>
+</dialog>
+<script>
+(() => {
+  const book = document.getElementById('waterBook');
+  const search = document.getElementById('waterSearch');
+  const items = [...book.querySelectorAll('.flavors a')];
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  function filterRecipes() {
+    const query = normalize(search.value);
+    for (const item of items) item.hidden = !normalize(item.querySelector('span').textContent).includes(query);
+    document.getElementById('waterEmpty').hidden = items.some(item => !item.hidden);
+    book.scrollTop = 0;
+  }
+  search.addEventListener('input', filterRecipes);
+  document.getElementById('openWaterBook').addEventListener('click', event => {
+    if (typeof book.showModal !== 'function') return;
+    event.preventDefault();
+    search.value = '';
+    book.showModal();
+    filterRecipes();
+  });
+  document.getElementById('closeWaterBook').addEventListener('click', () => book.close());
+})();
+</script>
 </body></html>
 
 
