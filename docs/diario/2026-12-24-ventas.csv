@@ -2,3 +2,4 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 5a71b836-dd17-4035-9d70-c2e850c79d35,2026-12-24,PALETA-MINI-MINI-AGUA,5,6.0,30.0,570,efectivo,client:5a71b836-dd17-4035-9d70-c2e850c79d35#0,PALETA MINI Mini Agua,activa,,
 8c8b9cb2-a66d-4585-a110-062727ef2100,2026-12-24,PALETA-MINI-MINI-AGUA,5,6.0,30.0,569,tarjeta,client:8c8b9cb2-a66d-4585-a110-062727ef2100#0,PALETA MINI Mini Agua,activa,,
 ada4cea0-ffa1-4c64-a0ee-32bb0686b333,2026-12-24,PALETA-MINI-MINI-AGUA,10,6.0,60.0,568,tarjeta,client:ada4cea0-ffa1-4c64-a0ee-32bb0686b333#0,PALETA MINI Mini Agua,activa,,
+e3712898-a9b8-4fbb-af98-891496ed82da,2026-12-24,HELADO-CLASICO-SENCILLO,1,40.0,40.0,571,efectivo,client:e3712898-a9b8-4fbb-af98-891496ed82da#0,Helado Clasico Sencillo,activa,,
