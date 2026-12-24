@@ -6550,5 +6550,31 @@
     "status": "confirmado",
     "total": "0.00",
     "unidades": 36
+  },
+  "ada4cea0-ffa1-4c64-a0ee-32bb0686b333": {
+    "issue": 568,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-24",
+    "hash": "9011f27a575a2e11a5e31373d5145e019db5fe45cca5501499925b0f57a7c32b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ada4cea0-ffa1-4c64-a0ee-32bb0686b333",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-24",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 10,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 10
   }
 }
