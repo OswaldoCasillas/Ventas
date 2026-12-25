@@ -7273,5 +7273,46 @@
     "status": "confirmado",
     "total": "65.00",
     "unidades": 6
+  },
+  "4d6f655c-c800-4df5-83ec-e1a28846959e": {
+    "issue": 591,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "fc664e472462fef637f36a4b35dff8f4c61d97dc4a7a2bf22eb648f48e426f02",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "4d6f655c-c800-4df5-83ec-e1a28846959e",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 1,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-ROMPOPE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "EXTRA-COBERTURA-CON-TOPPING",
+          "cantidad": 1,
+          "precio": 15
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 4
   }
 }

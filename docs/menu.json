@@ -785,7 +785,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
     "descripcion": "PALETA CREMA PREMIUM Selva Negra",
-    "stock": 36,
+    "stock": 35,
     "precio": 40.0,
     "product_id": "05833CE3",
     "control_stock": "1",
@@ -812,7 +812,7 @@
   {
     "item": "PALETA-CREMA-ROMPOPE",
     "descripcion": "PALETA CREMA Rompope",
-    "stock": 40,
+    "stock": 39,
     "precio": 35.0,
     "product_id": "ACF8DA00",
     "control_stock": "1",
