@@ -7051,5 +7051,36 @@
     "status": "confirmado",
     "total": "60.00",
     "unidades": 2
+  },
+  "09881f41-cc0a-4b83-8582-99269c287b79": {
+    "issue": 584,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "5f0d4a7afa0b2499474ec8d4578fb0843d623dc47c67f377eaef675f721bfd8c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "09881f41-cc0a-4b83-8582-99269c287b79",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-FRESA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-GUAYABA",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 2
   }
 }
