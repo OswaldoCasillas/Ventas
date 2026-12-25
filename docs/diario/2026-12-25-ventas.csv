@@ -1,4 +1,6 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+0087877a-2df2-45c5-9cda-4a740c35ef94,2026-12-25,AGUA-FRESCA-GRANDE,1,35.0,35.0,590,efectivo,client:0087877a-2df2-45c5-9cda-4a740c35ef94#0,AGUA FRESCA Grande,activa,,
+0087877a-2df2-45c5-9cda-4a740c35ef94,2026-12-25,PALETA-MINI-MINI-AGUA,5,6.0,30.0,590,efectivo,client:0087877a-2df2-45c5-9cda-4a740c35ef94#1,PALETA MINI Mini Agua,activa,,
 04f46471-8e8f-426b-92c5-9c528310b527,2026-12-25,EXTRA-COBERTURA-CON-TOPPING,1,15.0,15.0,573,tarjeta,client:04f46471-8e8f-426b-92c5-9c528310b527#0,EXTRA Cobertura con Topping,activa,,
 04f46471-8e8f-426b-92c5-9c528310b527,2026-12-25,HELADO-GOURMET-DOBLE,1,80.0,80.0,573,tarjeta,client:04f46471-8e8f-426b-92c5-9c528310b527#2,Helado Gourmet Doble,activa,,
 04f46471-8e8f-426b-92c5-9c528310b527,2026-12-25,PALETA-CREMA-PREMIUM-RON-CON-PASAS,1,40.0,40.0,573,tarjeta,client:04f46471-8e8f-426b-92c5-9c528310b527#1,PALETA CREMA PREMIUM Ron con Pasas,activa,,
