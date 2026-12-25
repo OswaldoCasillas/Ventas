@@ -6958,5 +6958,41 @@
     "status": "confirmado",
     "total": "90.00",
     "unidades": 2
+  },
+  "58425558-a849-4711-8fe2-338992e1a043": {
+    "issue": 581,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "6559003deeca087952ee7db39a1fcc5888f04b1bb40bc42bf5ed8e123d1a4e61",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "58425558-a849-4711-8fe2-338992e1a043",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-MEDIO-LITRO",
+          "cantidad": 2,
+          "precio": 100
+        },
+        {
+          "item": "HELADO-CLASICO-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 0
+        },
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "235.00",
+    "unidades": 4
   }
 }
