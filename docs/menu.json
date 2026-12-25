@@ -281,7 +281,7 @@
   {
     "item": "PALETA-AGUA-FRESA",
     "descripcion": "PALETA AGUA Fresa",
-    "stock": 41,
+    "stock": 40,
     "precio": 30.0,
     "product_id": "6D8A2D50",
     "control_stock": "1",
@@ -290,7 +290,7 @@
   {
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "stock": 28,
+    "stock": 27,
     "precio": 30.0,
     "product_id": "81CEF3B7",
     "control_stock": "1",
@@ -326,7 +326,7 @@
   {
     "item": "PALETA-AGUA-LIMON",
     "descripcion": "PALETA AGUA Limon",
-    "stock": 23,
+    "stock": 21,
     "precio": 30.0,
     "product_id": "FFFB8948",
     "control_stock": "1",
@@ -353,7 +353,7 @@
   {
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "stock": 33,
+    "stock": 32,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
     "control_stock": "1",
@@ -398,7 +398,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Mango-Chamoy",
-    "stock": 31,
+    "stock": 30,
     "precio": 30.0,
     "product_id": "331268B8",
     "control_stock": "1",
