@@ -7314,5 +7314,46 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 4
+  },
+  "ad5c589f-afdf-4c2e-85b0-b7ae5cf3300d": {
+    "issue": 592,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "e4608001cb9aed006830ceb034c3a0de1c1d52da5331c6d0990090de7ccbf57f",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ad5c589f-afdf-4c2e-85b0-b7ae5cf3300d",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 1,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-OREO",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-FERRERO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "115.00",
+    "unidades": 4
   }
 }

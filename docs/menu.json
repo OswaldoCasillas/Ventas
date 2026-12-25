@@ -335,7 +335,7 @@
   {
     "item": "PALETA-AGUA-MANDARINA",
     "descripcion": "PALETA AGUA Mandarina",
-    "stock": 21,
+    "stock": 20,
     "precio": 30.0,
     "product_id": "3D2B18C9",
     "control_stock": "1",
@@ -632,7 +632,7 @@
   {
     "item": "PALETA-CREMA-OREO",
     "descripcion": "PALETA CREMA Oreo",
-    "stock": 33,
+    "stock": 32,
     "precio": 35.0,
     "product_id": "02298874",
     "control_stock": "1",
@@ -677,7 +677,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-FERRERO",
     "descripcion": "PALETA CREMA PREMIUM Ferrero",
-    "stock": 31,
+    "stock": 30,
     "precio": 40.0,
     "product_id": "516E1BCF",
     "control_stock": "1",
