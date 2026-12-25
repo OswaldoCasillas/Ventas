@@ -6762,5 +6762,57 @@
     "status": "confirmado",
     "total": "80.00",
     "unidades": 2
+  },
+  "1ffc41f2-b11b-47d5-adb4-3ed8541c2cfe": {
+    "issue": 575,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "4f78616586b567b56f9f4c11cd91c80ae9459d889ccdf86b5627eacec8bda922",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "1ffc41f2-b11b-47d5-adb4-3ed8541c2cfe",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 10,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 10
+  },
+  "d9910dfd-ec0c-4007-8a96-87a1e436ea6c": {
+    "issue": 576,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "841ac6526aa948bb430c7a1b7b8fa39651b457a7244d8af1279c282ec3e70d6b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "d9910dfd-ec0c-4007-8a96-87a1e436ea6c",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 5,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 5
   }
 }
