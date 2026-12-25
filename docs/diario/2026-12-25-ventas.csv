@@ -15,6 +15,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-LIMON,2,20.0,40.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#2,PALETA AGUA Limon,activa,,
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-MARACUYA,1,20.0,20.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#3,PALETA AGUA Maracuya,activa,,
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-PREMIUM-MANGO-CHAMOY,1,30.0,30.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#4,PALETA AGUA PREMIUM Mango-Chamoy,activa,,
+797ea8b6-5c68-436c-8912-b237c611024f,2026-12-25,PALETA-CREMA-PREMIUM-NUEZ,1,40.0,40.0,586,efectivo,client:797ea8b6-5c68-436c-8912-b237c611024f#0,PALETA CREMA PREMIUM Nuez,activa,,
 8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-25,PALETA-AGUA-GUANABANA,1,30.0,30.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#0,PALETA AGUA Guanabana,activa,,
 8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-25,PALETA-CREMA-MAMEY,1,35.0,35.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#1,PALETA CREMA Mamey,activa,,
 91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7,2026-12-25,BOTANA-DORILOCOS,1,55.0,55.0,580,tarjeta,client:91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7#0,BOTANA Dorilocos,activa,,
