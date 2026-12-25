@@ -10,4 +10,6 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-LIMON,2,20.0,40.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#2,PALETA AGUA Limon,activa,,
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-MARACUYA,1,20.0,20.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#3,PALETA AGUA Maracuya,activa,,
 636ca1ec-dbf3-4617-8189-4efcea9073f2,2026-12-25,PALETA-AGUA-PREMIUM-MANGO-CHAMOY,1,30.0,30.0,572,efectivo,client:636ca1ec-dbf3-4617-8189-4efcea9073f2#4,PALETA AGUA PREMIUM Mango-Chamoy,activa,,
+8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-25,PALETA-AGUA-GUANABANA,1,30.0,30.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#0,PALETA AGUA Guanabana,activa,,
+8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-25,PALETA-CREMA-MAMEY,1,35.0,35.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#1,PALETA CREMA Mamey,activa,,
 d9910dfd-ec0c-4007-8a96-87a1e436ea6c,2026-12-25,PALETA-MINI-MINI-AGUA,5,6.0,30.0,576,efectivo,client:d9910dfd-ec0c-4007-8a96-87a1e436ea6c#0,PALETA MINI Mini Agua,activa,,

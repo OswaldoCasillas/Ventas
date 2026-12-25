@@ -6840,5 +6840,36 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "8d642976-60e5-4b47-b858-f83dd4b053a4": {
+    "issue": 578,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "2dfbec3354bafc044b1be5e1dea93cfb2f7aa18bf71a9ed89bbb5689f86f0a09",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "8d642976-60e5-4b47-b858-f83dd4b053a4",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GUANABANA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-MAMEY",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "65.00",
+    "unidades": 2
   }
 }

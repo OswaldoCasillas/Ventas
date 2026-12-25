@@ -299,7 +299,7 @@
   {
     "item": "PALETA-AGUA-GUANABANA",
     "descripcion": "PALETA AGUA Guanabana",
-    "stock": 42,
+    "stock": 41,
     "precio": 30.0,
     "product_id": "K2F6E9F9",
     "control_stock": "1",
@@ -605,7 +605,7 @@
   {
     "item": "PALETA-CREMA-MAMEY",
     "descripcion": "PALETA CREMA Mamey",
-    "stock": 47,
+    "stock": 46,
     "precio": 35.0,
     "product_id": "07A7670E",
     "control_stock": "1",
