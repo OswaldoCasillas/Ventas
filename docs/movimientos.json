@@ -7355,5 +7355,31 @@
     "status": "confirmado",
     "total": "115.00",
     "unidades": 4
+  },
+  "ea68a6ba-3daa-451b-af25-86c9e0644ffd": {
+    "issue": 593,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-25",
+    "hash": "c840f0eb2ca6c04997f50c21b727f59a3a684b5073a52a5934ba8e00292017c7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ea68a6ba-3daa-451b-af25-86c9e0644ffd",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-25",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 90
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "90.00",
+    "unidades": 1
   }
 }
