@@ -524,7 +524,7 @@
   {
     "item": "PALETA-CREMA-ARROZ",
     "descripcion": "PALETA CREMA Arroz",
-    "stock": 70,
+    "stock": 69,
     "precio": 35.0,
     "product_id": "D24145B9",
     "control_stock": "1",
@@ -605,7 +605,7 @@
   {
     "item": "PALETA-CREMA-MAMEY",
     "descripcion": "PALETA CREMA Mamey",
-    "stock": 46,
+    "stock": 45,
     "precio": 35.0,
     "product_id": "07A7670E",
     "control_stock": "1",
