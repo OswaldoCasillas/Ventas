@@ -8137,5 +8137,41 @@
     "status": "confirmado",
     "total": "55.00",
     "unidades": 1
+  },
+  "37604424-20ea-494d-a73a-3483c4aca8ea": {
+    "issue": 619,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "ea7730a83da84fe2385b2827a9fb74357f6fcfd0663c6ba31d90e9c94bb22d3e",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "37604424-20ea-494d-a73a-3483c4aca8ea",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-TAMARINDO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 3,
+          "precio": 20
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 5
   }
 }
