@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NiceCream · Taller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#17394b;font:16px/1.45 system-ui}header{background:#173e58;color:white}header div,main{max-width:780px;margin:auto;padding:16px}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:inherit;text-decoration:none}header b{font-size:23px;letter-spacing:-1px}button,input,select,textarea{font:inherit;color:inherit;border-radius:13px;border:1px solid #cddbd7;padding:12px;min-height:46px;background:white}button{cursor:pointer;font-weight:650;border:0;background:#e5eeea}button:active{transform:scale(.98)}button:disabled{opacity:.5}input,select,textarea{width:100%;margin:5px 0 13px}textarea{min-height:130px;resize:vertical}label{font-weight:600}label input,label textarea{font-weight:400}nav{display:flex;gap:6px;overflow:auto;padding:4px 0 10px}nav button{font-size:14px;white-space:nowrap;padding:10px}.on,form button[type=submit]{background:#126957;color:white}form button[type=submit]{width:100%}h1,h2,h3{line-height:1.15;letter-spacing:-.5px}h1{font-size:27px}small,p{color:#506973}small{display:block}article,form,details{background:white;padding:18px;border:1px solid #dce4de;border-radius:20px;margin:12px 0;overflow-wrap:anywhere}article h2,form h2{margin-top:0}li{padding:10px 0;border-bottom:1px solid #edf0e8}ol,ul{padding-left:23px}li::marker{color:#137364;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,45%),1fr));gap:10px}.flavor{display:grid;gap:20px;text-align:left;align-content:space-between;padding:17px;line-height:1.25;border-radius:18px;background:color-mix(in srgb,var(--c) 15%,white)}i{width:34px;height:50px;margin:0 8px 4px;transform:rotate(17deg);border-radius:18px 18px 7px 7px;background:linear-gradient(100deg,#fff5,transparent 60%),var(--c);box-shadow:inset -5px -3px #0001}i:after{content:'';display:block;margin:50px auto;width:9px;height:12px;border-radius:0 0 6px 6px;background:#dba470}.row{width:100%;text-align:left;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;border:1px solid #dde6df}.row span{overflow-wrap:anywhere}.row strong{font-size:15px;text-align:right;color:#106653}.row small{font-weight:400}#msg{background:#fff0c9;border-radius:13px;padding:12px;position:sticky;top:4px;z-index:2}#msg:empty,[hidden]{display:none!important}summary{cursor:pointer;font-weight:650}#lock{color:#fff;background:#ffffff21}footer{margin:28px 0;color:#52676a}#login{max-width:460px;margin:7vh auto}header a{font-size:14px}
+</style>
+<header><div><b>nicecream</b><a href="index.html">← Menú principal</a><button hidden id="lock">Bloquear</button></div></header>
+<main><div id="msg" role="status"></div><section id="app"></section></main>
+<script>
+const app=document.querySelector('#app'),msg=document.querySelector('#msg'),lock=document.querySelector('#lock');
+const store='nc.taller.v1', encoder=new TextEncoder();
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const fmt=n=>n==null?'Sin precio':n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:5});
+const colors='c62850 91bf36 ffa219 f07c85 96bfa4 e9a31e 9b5133 f3c332 58372c ed5163 da3044 80ae38 82549f aa4827 991e54 b62834'.split(' ');
+const tabs=['Recetas','Insumos','Precios','Historial'];
+let db,key,salt,raw,timer,until,tab=location.hash==='#compras'?1:Math.max(0,['recetas','insumos','precios','historial'].indexOf(location.hash.slice(1)));
+function login(){
+ clearTimeout(timer);db=key=raw=salt=null;lock.hidden=true;msg.textContent='';
+ app.innerHTML='<form id="login"><small>ADMINISTRACIÓN</small><h1>Recetas e insumos</h1><label>Contraseña del taller<input type="password" autocomplete="current-password" name="pw" required></label><label>Archivo cifrado (opcional para restaurar)<input type="file" name="backup"></label><button type="submit">Abrir taller</button><p>Los cambios se guardan cifrados en este navegador. Descarga un respaldo antes de cambiar de dispositivo o borrar datos.</p></form>';
+ app.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();const f=e.target;f.querySelector('button').disabled=true;
+  try{
+   const old=localStorage.getItem(store),file=f.backup.files[0];
+   let seed;
+   if(!old&&!file){
+    const res=await fetch('https://ventas-backend-rose.vercel.app/api/recetario',{method:'POST',body:new URLSearchParams({password:f.pw.value}),redirect:'error',credentials:'omit'});
+    if(!res.ok)throw Error(res.status===401?'Contraseña incorrecta.':'Servicio temporalmente no disponible. Intenta más tarde.');
+    seed=await res.json();
+   }
+   const input=file?(await file.text()).trim():old;
+   const bytes=Uint8Array.from(atob(input||""),c=>c.charCodeAt(0));
+   const base=await crypto.subtle.importKey('raw',encoder.encode(f.pw.value),'PBKDF2',false,['deriveKey']);
+   const s=seed?crypto.getRandomValues(new Uint8Array(16)):bytes.slice(0,16);
+   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+   const data=seed||JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},k,bytes.slice(28))));
+   if(!data.items||!data.recipes||!data.moves)throw Error();
+   if(old&&file&&old!==input&&!confirm('¿Reemplazar los datos de este navegador con el respaldo?'))return;
+   if(localStorage.getItem(store)!==old)throw Error();
+   if(file)localStorage.setItem(store,input);
+   raw=input;db=data;key=k;salt=s;until=Date.now()+1800000;timer=setTimeout(login,1800000);if(seed)await save(data);lock.hidden=false;home(tab);
+  }catch(err){msg.textContent=/^(Servicio|Contraseña)/.test(err.message)?err.message:'Comprueba tu contraseña, archivo y almacenamiento disponible.'}
+  finally{f.querySelector('button').disabled=false}
+ };
+}
+lock.onclick=login;
+window.addEventListener('pagehide',login);
+document.addEventListener('visibilitychange',()=>{if(db&&Date.now()>=until)login()});
+async function save(next){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,encoder.encode(JSON.stringify(next))));
+ const result=btoa(Array.from([...salt,...iv,...cipher],b=>String.fromCharCode(b)).join(''));
+ function write(){
+  if(!db||Date.now()>=until||localStorage.getItem(store)!==raw)throw Error('Vuelve a abrir el taller. Hay cambios en otra pestaña o venció la sesión.');
+  localStorage.setItem(store,result);raw=result;db=next;
+ }
+ if(navigator.locks)await navigator.locks.request(store,write);else write();
+}
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/octet-stream'}));a.download='NiceCream-'+Date.now()+'.nc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function home(n){
+ tab=n;msg.textContent='';scrollTo(0,0);
+ app.innerHTML='<nav>'+tabs.map((t,i)=>'<button class="'+(n===i?'on':'')+'" onclick="home('+i+')">'+t+'</button>').join('')+'</nav><div class="bar"><h1>'+['Paletas de agua',location.hash==='#compras'?'Selecciona un insumo':'Inventario','Precios de insumos','Movimientos'][n]+'</h1>'+(n===3?'':'<button onclick="edit(-1)">＋ '+(n?'Insumo':'Receta')+'</button>')+'</div><input type="search" placeholder="Buscar por nombre" aria-label="Buscar"><div id="list" class="'+(n?'':'grid')+'"></div><footer><button onclick="backup()">Descargar respaldo cifrado</button><p>Guardado en este navegador · Sin sincronización entre equipos.</p></footer>';
+ const q=app.querySelector('input'),list=app.querySelector('#list');
+ q.oninput=()=>{
+  const data=n===0?db.recipes:n===3?db.moves:db.items;
+  list.innerHTML=data.map((r,i)=>{
+   if(!norm(r.name+' '+(r.group||'')).includes(norm(q.value)))return '';
+   if(n===0)return '<button class="flavor" style="--c:#'+colors[i%16]+'" onclick="recipe('+i+')"><i></i>'+esc(r.name)+'</button>';
+   if(n===3)return '<article><b>'+esc(r.name)+' · '+esc(r.type)+'</b><p>'+esc(r.date)+' · '+esc(r.qty)+' '+esc(r.unit)+' '+(r.total==null?'':fmt(r.total))+'</p>'+esc(r.note)+'</article>';
+   const stock=r.stock==null?'Sin conteo':Number(r.stock.toFixed(4))+' '+r.unit;
+   return '<button class="row" onclick="movement('+i+')"><span>'+esc(r.name)+'<small>'+esc(r.group)+(r.stock!=null&&r.stock<=r.min?' · Reponer':'')+'</small></span><strong>'+esc(n===2?fmt(r.price)+' / '+r.unit:stock)+' ›</strong></button>';
+  }).join('')||'<p>Sin resultados</p>';
+ };q.oninput();
+}
+function back(){return '<button onclick="home(tab)">← '+tabs[tab]+'</button>'}
+function recipe(i){
+ const r=db.recipes[i];scrollTo(0,0);
+ app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>Ingredientes por lote</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Preparación</h3><ol>'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
+}
+function field(label,name,value='',num=false,required=true){
+ return '<label>'+label+'<input name="'+name+'" value="'+esc(value)+'" '+(num?'type="number" min="0" step="any" inputmode="decimal"':'')+(required?' required':'')+'></label>';
+}
+function form(title,html,apply,done){
+ scrollTo(0,0);msg.textContent='';app.innerHTML=back()+'<form><h2>'+esc(title)+'</h2>'+html+'<button type="submit">Guardar</button></form>';
+ const f=app.querySelector('form');
+ f.onsubmit=async e=>{
+  e.preventDefault();const button=f.querySelector('[type=submit]');if(button.disabled)return;button.disabled=true;
+  try{
+   const next=structuredClone(db),values=Object.fromEntries(new FormData(f));
+   apply(next,values);await save(next);done();msg.textContent='Guardado en este navegador.';
+  }catch(err){msg.textContent=err.message||'No se pudo guardar.'}finally{button.disabled=false}
+ };return f;
+}
+function edit(i){
+ const recipeMode=tab===0,arr=recipeMode?db.recipes:db.items,r=arr[i]||{},index=i<0?arr.length:i;
+ const multiline=(label,k)=>'<label>'+label+'<textarea required name="'+k+'" rows="'+(k==='steps'?14:8)+'">'+esc((r[k]||[]).join('\n'))+'</textarea></label>';
+ const html=field('Nombre','name',r.name)+(recipeMode?field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):field('Familia','group',r.group)+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
+ form(recipeMode?'Receta de agua':'Nuevo insumo',html,(d,v)=>{
+  const target=recipeMode?d.recipes:d.items;v.name=v.name.trim();
+  if(!v.name||target.some((x,j)=>j!==index&&norm(x.name)===norm(v.name)))throw Error('Revisa el nombre. Debe ser único.');
+  if(recipeMode){for(const k of ['ingredients','steps']){v[k]=v[k].split('\n').map(x=>x.trim()).filter(Boolean);if(!v[k].length)throw Error('Completa los ingredientes y pasos.')}}else Object.assign(v,{stock:null,price:null,min:Number(v.min)});
+  target[index]=v;
+ },()=>recipeMode?recipe(index):movement(index));
+}
+function movement(i){
+ const r=db.items[i],options=['Compra','Conteo físico','Consumo','Merma','Entrada','Precio de referencia'];
+ if(tab===2)options.unshift(options.pop());
+ const units={g:['g','kg'],ml:['ml','L'],pza:['pza']}[r.unit]||[r.unit];
+ const date=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Mexico_City'});
+ const html='<p>Existencia · '+(r.stock==null?'Sin conteo':r.stock+' '+esc(r.unit))+'<br>Precio · '+fmt(r.price)+' / '+esc(r.unit)+'</p><label>Movimiento<select name="type">'+options.map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Fecha<input name="date" type="date" required max="'+date+'" value="'+date+'"></label>'+field('Cantidad','qty','',true)+'<label>Unidad<select name="unit">'+units.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label><div id="cost">'+field('Importe total (MXN)','total','',true)+'</div>'+field('Proveedor, lote o nota','note','',false,false)+'<p id="preview"></p>';
+ const f=form(r.name,html,(d,v)=>{
+  const x=d.items[i],qty=Number(v.qty)*(v.unit==='kg'||v.unit==='L'?1000:1),amount=v.total===''?null:Number(v.total);
+  if(!Number.isFinite(qty)||qty<0||(!qty&&v.type!=='Conteo físico')||(r.unit==='pza'&&!Number.isInteger(qty)))throw Error('Revisa la cantidad y la unidad.');
+  if(v.type==='Compra'||v.type==='Precio de referencia'){if(!(amount>0))throw Error('Indica el importe total.');x.price=amount/qty}
+  if(v.type==='Conteo físico')x.stock=qty;
+  else if(v.type!=='Precio de referencia'){
+   const exit=['Consumo','Merma'].includes(v.type);
+   if(exit&&(x.stock==null||x.stock<qty))throw Error('Existencia insuficiente. Verifica el conteo.');
+   x.stock=Number(((x.stock??0)+(exit?-qty:qty)).toFixed(6));
+  }
+  d.moves.unshift({...v,total:amount,name:r.name,id:crypto.randomUUID()});
+ },()=>home(tab));
+ f.oninput=()=>{
+  const cost=['Compra','Precio de referencia'].includes(f.elements.type.value);
+  f.querySelector('#cost').hidden=!cost;f.total.required=cost;if(!cost)f.total.value='';
+  f.querySelector('#preview').textContent=cost&&+f.qty.value>0&&+f.total.value>0?fmt(f.total.value/f.qty.value)+' por '+f.unit.value:r.stock==null&&['Compra','Entrada'].includes(f.elements.type.value)?'Primera entrada. Se tomará cero como saldo inicial.':'';
+ };f.oninput();
+}
+login();
+</script></html>
