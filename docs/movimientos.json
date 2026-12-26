@@ -7945,5 +7945,41 @@
     "status": "confirmado",
     "total": "60.00",
     "unidades": 10
+  },
+  "c0ae0fac-91f7-4c05-b9e4-998012866537": {
+    "issue": 613,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "cf17b1d79bda5afa8d37123b3fd1109f9372399651bdccc2cf638f038e0a857f",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c0ae0fac-91f7-4c05-b9e4-998012866537",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "HELADO-CLASICO-DOBLE",
+          "cantidad": 1,
+          "precio": 70
+        },
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 1,
+          "precio": 7
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "157.00",
+    "unidades": 4
   }
 }
