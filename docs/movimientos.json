@@ -7647,5 +7647,37 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 1
+  },
+  "b6116218-6c3d-4e79-ac25-dda308661fe0": {
+    "issue": 603,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "0aa5c51cbf0083275edf2716d1cf36359a0c89195fbfc0e8f6d33785b5f3dff4",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "b6116218-6c3d-4e79-ac25-dda308661fe0",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "Efectivo",
+      "metodo_pago": "efectivo",
+      "issue_ref": "599",
+      "items": [
+        {
+          "item": "MALTEADA-CLASICA",
+          "cantidad": 1,
+          "precio": 75
+        },
+        {
+          "item": "MALTEADA-GOURMET",
+          "cantidad": 3,
+          "precio": 80
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "315.00",
+    "unidades": 4
   }
 }
