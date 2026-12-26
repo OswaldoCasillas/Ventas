@@ -75,6 +75,34 @@ async function save(next){
 function backup(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/octet-stream'}));a.download='NiceCream-'+Date.now()+'.nc';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
+
+const families=['Envases','Fruta fresca','Pulpa congelada','Limpieza','Bases','Concentrados y esencias','Lácteos','Azúcares y endulzantes','Estabilizantes y aditivos','Chocolate y coberturas','Frutos secos y semillas','Galletas y dulces','Bebidas y licores','Despensa','Otros insumos']
+const rules=[
+ /\b(envases?|vasos?|tapas?|bolsas?|palitos?|cucharitas?|cucharas?|popotes?|empaques?|desechables?|servilletas?|contenedores?|botellas?|tarrinas?|etiquetas?)\b/,
+ /\b(frutas? frescas?|frutas? naturales?)\b|^frutas?$/,
+ /\b(pulpas?|congelad[oa]s?)\b/,
+ /\b(limpieza|jabon|cloro|detergente|desinfectante|sanitizante|esponja|escoba|trapeador|desengrasante)\b/,
+ /\bbases?\b/,
+ /\b(concentrados?|esencias?|extractos?|saborizantes?|aromas?)\b/
+]
+function family(r){
+ const g=norm(r.group||''),name=norm(r.name)
+ const explicit=families.find(x=>norm(x)===g)
+ if(explicit)return explicit
+ for(const value of [name,g]){
+  for(const k of [3,0,5,2,4,1])if(rules[k].test(value))return families[k]
+ }
+ const extra=[/lacteo|\bleche\b|crema|yogur|queso|mantequilla/,/azucar|alulosa|dextrosa|glucosa|endulzante|miel|stevia|jarabe|eritritol/,/estabiliz|aditivo|goma |xantana|\bcmc\b|colorante|emulsion|acido citrico|gren(etina|atina)/,/chocolate|cocoa|cacao|cobertura/,/frutos secos|semilla|pistache|nuez|almendra|pinon|cacahuate|avellana/,/galleta|dulce|oreo|gomita|caramelo|mazapan|chamoy/,/bebida|licor|alcohol|\bron\b|vino|tequila|baileys|agua purificada|cafe/,/despensa|harina|\bsal\b|canela|aceite|maicena/]
+ for(const value of [name,g]){
+  const index=extra.findIndex(rule=>rule.test(value))
+  if(index>=0)return families[index+6]
+ }
+ return /^(fresas?|mangos?|limones?|limon|pina|melon|sandia|kiwi|mamey|maracuya|guayaba|guanabana|durazno|mandarina|naranja|platano|uva|zapote|frambuesa|zarzamora|papaya|aguacate|tuna|arandano|coco)( fresc[ao]| natural| verde| amarillo| sin semilla)?$/.test(name)?families[1]:families.at(-1)
+}
+function ordered(items){
+ return items.map((r,i)=>({r,i,f:family(r)})).sort((a,b)=>families.indexOf(a.f)-families.indexOf(b.f)||a.r.name.localeCompare(b.r.name,'es',{sensitivity:'base',numeric:true}))
+}
+let chosenFamily=''
 function home(n){
  tab=n;msg.textContent='';scrollTo(0,0);
  app.innerHTML='<nav>'+tabs.map((t,i)=>'<button class="'+(n===i?'on':'')+'" onclick="home('+i+')">'+t+'</button>').join('')+'</nav><div class="bar"><h1>'+['Recetario',location.hash==='#compras'?'Selecciona un insumo':'Inventario','Precios de insumos','Movimientos'][n]+'</h1>'+(n===3?'':'<button onclick="edit(-1)">＋ '+(n?'Insumo':'Receta')+'</button>')+'</div><input type="search" placeholder="Buscar por nombre" aria-label="Buscar"><div id="list" class="'+(n?'':'grid')+'"></div><footer><button onclick="backup()">Descargar respaldo cifrado</button><p>Guardado en este navegador · Sin sincronización entre equipos.</p></footer>';
@@ -86,20 +114,34 @@ function home(n){
   select.value=category;select.onchange=()=>{category=select.value;q.oninput()};
   app.querySelector('input').before(select);
  }
+ if(n===1||n===2){
+  const filter=document.createElement('select')
+  filter.setAttribute('aria-label','Familia de insumos')
+  filter.add(new Option('Todas las familias',''))
+  for(const name of families)filter.add(new Option(name,name))
+  filter.value=chosenFamily
+  filter.onchange=()=>{chosenFamily=filter.value;q.oninput()}
+  app.querySelector('input').before(filter)
+ }
  if(n===2){
   const pending=document.createElement('button');pending.textContent='Sin precio · '+db.items.filter(x=>!(x.price>0)).length;pending.onclick=()=>{pending.classList.toggle('on');q.oninput()};pending.id='pending';app.querySelector('input').before(pending)
  }
  const q=app.querySelector('input'),list=app.querySelector('#list');
  q.oninput=()=>{
   const data=n===0?db.recipes:n===3?db.moves:db.items;
-  list.innerHTML=data.map((r,i)=>{
+  let last=''
+  const entries=n===1||n===2?ordered(data):data.map((r,i)=>({r,i,f:''}))
+  list.innerHTML=entries.map(({r,i,f})=>{
+   if(f&&chosenFamily&&f!==chosenFamily)return '';
    if(n===2&&app.querySelector('#pending.on')&&r.price>0)return '';
    if(!n&&category&&groupOf(r)!==category)return '';
-   if(!norm(r.name+' '+(r.group||'')).includes(norm(q.value)))return '';
+   if(!norm(r.name+' '+(r.group||'')+' '+f).includes(norm(q.value)))return '';
    if(n===0)return '<button class="flavor" style="--c:#'+colors[i%16]+'" onclick="recipe('+i+')"><i></i>'+esc(r.name)+ '<small>'+esc(groupOf(r))+'</small></button>';
    if(n===3)return '<article><b>'+esc(r.name)+' · '+esc(r.type)+'</b><p>'+esc(r.date)+' · '+esc(r.qty)+' '+esc(r.unit)+' '+(r.total==null?'':fmt(r.total))+'</p>'+esc(r.note)+'</article>';
    const stock=r.stock==null?'Sin conteo':Number(r.stock.toFixed(4))+' '+r.unit;
-   return '<button class="row" onclick="movement('+i+')"><span>'+esc(r.name)+'<small>'+esc(r.group)+(r.stock!=null&&r.stock<=r.min?' · Reponer':'')+'</small></span><strong>'+esc(n===2?fmt(r.price)+' / '+r.unit:stock)+' ›</strong></button>';
+   const heading=last===f?'':'<h2 style="font-size:18px;color:#126957;margin:24px 0 8px">'+esc(f)+'</h2>'
+   last=f
+   return heading+'<button class="row" onclick="movement('+i+')"><span>'+esc(r.name)+'<small>'+esc(r.group)+(r.stock!=null&&r.stock<=r.min?' · Reponer':'')+'</small></span><strong>'+esc(n===2?fmt(r.price)+' / '+r.unit:stock)+' ›</strong></button>';
   }).join('')||'<p>Sin resultados</p>';
  };q.oninput();
 }
@@ -126,12 +168,19 @@ function totals(lines,n,extra){
  sum+=extra
  return {sum,missing,unit:used&&!missing&&Number.isSafeInteger(n)&&n>0&&Number.isFinite(sum)&&extra>=0?sum/n:null}
 }
+const monthlyLabels=['Renta','Luz','Agua y filtro','Gas','Nómina y prestaciones','Mantenimiento y equipo','Transporte','Internet y administración','Otros gastos']
+function overhead(values,pieces,share){
+ const sum=values.reduce((a,b)=>a+b,0)
+ return {sum,unit:sum===0?0:pieces>0&&share>0&&share<=100?sum*share/100/pieces:null}
+}
 function costs(i){
  const r=db.recipes[i],c=r.costing||{},yieldGuess=r.yield.match(/(?:aproximadamente\s+|rinde:?\s+)(\d+)\s+paletas/i)?.[1]||''
  const labels=[...r.ingredients,'Palito de paleta','Bolsa de paleta']
- const choices=db.items.map((x,j)=>'<option value="'+j+'">'+esc(x.name)+' · '+esc(x.unit)+'</option>').join('')
+ const monthly=db.monthlyCosts||{}
+ const section='<details class="batch"><summary>Gastos mensuales · renta, luz y más</summary><p>Se usan en todas las recetas de paletas de este navegador. Captura el mes completo en pesos y evita repetir gastos del lote.</p>'+monthlyLabels.map((label,j)=>field(label,'expense'+j,monthly.values?.[j]||'',true,false)).join('')+field('Porcentaje de gastos atribuible a paletas (1 a 100)','share',monthly.share||'',true,false)+field('Paletas vendibles de todas las recetas al mes','volume',monthly.pieces||'',true,false)+'<p id="monthlySummary"></p></details>'
+ const choices=families.map(label=>'<optgroup label="'+esc(label)+'">'+ordered(db.items).filter(e=>e.f===label).map(({r:x,i:j})=>'<option value="'+j+'">'+esc(x.name)+' · '+esc(x.unit)+'</option>').join('')+'</optgroup>').join('')
  scrollTo(0,0)
- app.innerHTML='<button onclick="recipe('+i+')">← Receta</button><h1>Costo por paleta</h1><b>'+esc(r.name)+'</b><p>'+esc(r.yield)+'</p><form id="calc">'+field('Paletas vendibles del lote','pieces',c.n||yieldGuess,true)+field('Otros costos del lote (MXN) · mano de obra, energía…','extra',c.extra??0,true)+'<p>Revisa cantidades y unidades sugeridas. Usa precio de Insumos o captura el costo de toda la cantidad usada. Para agua se estima 1 g = 1 ml.</p><section id="rows"></section><button type="button" id="more">＋ Otro ingrediente</button><p>Los importes manuales se guardan solo en esta receta. El cálculo no descuenta inventario.</p><button type="submit">Guardar cálculo</button></form><article id="result" role="status" style="position:sticky;bottom:0;border-top:3px solid teal"></article>'
+ app.innerHTML='<button onclick="recipe('+i+')">← Receta</button><h1>Costo por paleta</h1><b>'+esc(r.name)+'</b><p>'+esc(r.yield)+'</p><form id="calc">'+field('Paletas vendibles del lote','pieces',c.n||yieldGuess,true)+section+field('Otros costos exclusivos del lote (MXN)','extra',c.extra??0,true)+'<p>Revisa cantidades y unidades sugeridas. Usa precio de Insumos o captura el costo de toda la cantidad usada. Para agua se estima 1 g = 1 ml.</p><section id="rows"></section><button type="button" id="more">＋ Otro ingrediente</button><p>Los importes manuales se guardan solo en esta receta. El cálculo no descuenta inventario.</p><button type="submit">Guardar cálculo</button></form><article id="result" role="status" style="position:sticky;bottom:0;border-top:3px solid teal"></article>'
  const f=app.querySelector('form'),rows=f.querySelector('#rows'),result=app.querySelector('#result')
  function add(label,j,prev={}){
   const pack=j>=r.ingredients.length&&j<r.ingredients.length+2
@@ -157,8 +206,12 @@ function costs(i){
  for(const line of (c.lines||[]).slice(labels.length))add(line.label,rows.children.length,line)
  function refresh(){
   const lines=Array.from(rows.children,a=>a.read()),n=Number(f.pieces.value),extra=Number(f.extra.value),v=totals(lines,n,extra)
+  const settings={values:monthlyLabels.map((_,j)=>Number(f.elements['expense'+j].value)),pieces:Number(f.volume.value),share:Number(f.share.value)}
+  const h=overhead(settings.values,settings.pieces,settings.share)
+  f.querySelector('#monthlySummary').textContent='Gastos del mes '+fmt(h.sum)+(h.unit==null?' · Indica porcentaje y producción mensual':' · '+fmt(h.unit)+' por paleta')
   result.textContent=(v.unit==null?'Parcial · '+v.missing+' pendientes · revisa rendimiento':fmt(v.unit)+' por paleta')+' · Lote '+fmt(v.sum)+' · Excluidos '+lines.filter(x=>x.skip).length
-  return {lines,n,extra}
+  if(h.sum)result.textContent=h.unit==null?'Completa los gastos mensuales':(v.unit==null?result.textContent:'Directo '+fmt(v.unit)+' + gastos '+fmt(h.unit)+' = '+fmt(v.unit+h.unit)+' por paleta · Lote '+fmt(v.sum+n*h.unit))
+  return {lines,n,extra,settings}
  }
  f.querySelector('#more').onclick=()=>{add('Adicional '+(rows.children.length-labels.length+1),rows.children.length);refresh()}
  f.oninput=refresh;refresh()
@@ -168,6 +221,10 @@ function costs(i){
   try{
    const next=structuredClone(db),data=refresh()
    if(!Number.isSafeInteger(data.n)||data.n<1)throw Error('Indica las piezas vendibles.')
+   const {values,pieces,share}=data.settings
+   if(overhead(values,pieces,share).unit==null||!Number.isSafeInteger(pieces)||share>100)throw Error('Revisa el porcentaje y las piezas mensuales.')
+   next.monthlyCosts=data.settings
+   delete data.settings
    next.recipes[i].costing=data
    await save(next);recipe(i);msg.textContent='Cálculo guardado en este navegador.'
   }catch(err){result.textContent=err.message}finally{b.disabled=false}
@@ -296,7 +353,7 @@ function form(title,html,apply,done){
 function edit(i){
  const recipeMode=tab===0,arr=recipeMode?db.recipes:db.items,r=arr[i]||{},index=i<0?arr.length:i;
  const multiline=(label,k)=>'<label>'+label+'<textarea '+(k==='steps'&&r.group==='Guías de coberturas'?'':'required')+' name="'+k+'" rows="'+(k==='steps'?14:8)+'">'+esc((r[k]||[]).join('\n'))+'</textarea></label>';
- const html=field('Nombre','name',r.name)+(recipeMode?field('Categoría','group',i<0?category||'Paletas de agua':groupOf(r))+field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):field('Familia','group',r.group)+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
+ const html=field('Nombre','name',r.name)+(recipeMode?field('Categoría','group',i<0?category||'Paletas de agua':groupOf(r))+field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):'<label>Familia<select name="group" required><option value="">Selecciona una familia</option>'+families.map(x=>'<option '+(x===chosenFamily?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
  const editor=form(recipeMode?'Editar ficha':'Nuevo insumo',html,(d,v)=>{
   const target=recipeMode?d.recipes:d.items;v.name=v.name.trim();
   if(!v.name||target.some((x,j)=>j!==index&&norm(x.name)===norm(v.name)))throw Error('Revisa el nombre. Debe ser único.');
@@ -316,6 +373,7 @@ function edit(i){
     })
    }
   }
+  if(!recipeMode)chosenFamily=v.group
   target[index]=v;
  },()=>recipeMode?recipe(index):movement(index));
  if(recipeMode&&r.ingredients&&r.steps.length)batchEditor(editor,r);
@@ -346,5 +404,3 @@ function movement(i){
 }
 login();
 </script></html>
-
-
