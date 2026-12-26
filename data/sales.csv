@@ -300,6 +300,9 @@ d19e70e5-b1c9-438f-b4d3-e1e11a46f895,2026-12-26,HELADO-SIN-AZUCAR-MEDIO-LITRO,1,
 69c66fa4-dcab-4234-86f7-4f6bb675a15b,2026-12-26,PALETA-CREMA-ARROZ,1,35.00,35.00,611,efectivo,client:69c66fa4-dcab-4234-86f7-4f6bb675a15b#0,PALETA CREMA Arroz,activa,,
 69c66fa4-dcab-4234-86f7-4f6bb675a15b,2026-12-26,PALETA-CREMA-MAMEY,1,35.00,35.00,611,efectivo,client:69c66fa4-dcab-4234-86f7-4f6bb675a15b#1,PALETA CREMA Mamey,activa,,
 17690487-1aa9-4a9b-826d-07b6c243b6bd,2026-12-26,PALETA-MINI-MINI-AGUA,10,6.00,60.00,612,efectivo,client:17690487-1aa9-4a9b-826d-07b6c243b6bd#0,PALETA MINI Mini Agua,activa,610,E
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.00,80.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#0,Helado Clasico Sencillo,activa,,
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-DOBLE,1,70.00,70.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#1,Helado Clasico Doble,activa,,
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,PALETA-MINI-MINI-AGUA,1,7.00,7.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#2,PALETA MINI Mini Agua,activa,,
+c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.00,80.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#0,Helado Clasico Sencillo,corregida,614,
+c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-DOBLE,1,70.00,70.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#1,Helado Clasico Doble,corregida,614,
+c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,PALETA-MINI-MINI-AGUA,1,7.00,7.00,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#2,PALETA MINI Mini Agua,corregida,614,
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,HELADO-CLASICO-DOBLE,1,70.00,70.00,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#0,Helado Clasico Doble,activa,613,Me equivoque de precio
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.00,80.00,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#1,Helado Clasico Sencillo,activa,613,Me equivoque de precio
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,PALETA-MINI-MINI-AGUA,1,6.00,6.00,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#2,PALETA MINI Mini Agua,activa,613,Me equivoque de precio

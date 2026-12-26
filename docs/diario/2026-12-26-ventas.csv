@@ -5,6 +5,9 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 1747e02e-b481-4fa7-85ad-8e428a26e7ac,2026-12-26,PALETA-AGUA-PREMIUM-SANDIA-CHAMOY,1,30.0,30.0,598,tarjeta,client:1747e02e-b481-4fa7-85ad-8e428a26e7ac#1,PALETA AGUA PREMIUM Sandia-Chamoy,activa,,
 17690487-1aa9-4a9b-826d-07b6c243b6bd,2026-12-26,PALETA-MINI-MINI-AGUA,10,6.0,60.0,612,efectivo,client:17690487-1aa9-4a9b-826d-07b6c243b6bd#0,PALETA MINI Mini Agua,activa,610,E
 27b45482-3f88-4782-9c55-8bb5f13008f5,2026-12-26,HELADO-GOURMET-SENCILLO,1,45.0,45.0,608,efectivo,client:27b45482-3f88-4782-9c55-8bb5f13008f5#0,Helado Gourmet Sencillo,activa,,
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,HELADO-CLASICO-DOBLE,1,70.0,70.0,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#0,Helado Clasico Doble,activa,613,Me equivoque de precio
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.0,80.0,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#1,Helado Clasico Sencillo,activa,613,Me equivoque de precio
+2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,PALETA-MINI-MINI-AGUA,1,6.0,6.0,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#2,PALETA MINI Mini Agua,activa,613,Me equivoque de precio
 3f79f6fc-2fda-4842-a908-2ee26acac007,2026-12-26,PALETA-AGUA-GROSSELLA,2,30.0,60.0,606,efectivo,client:3f79f6fc-2fda-4842-a908-2ee26acac007#0,PALETA AGUA Grosella,activa,,
 3f79f6fc-2fda-4842-a908-2ee26acac007,2026-12-26,PALETA-CREMA-FRESA-CON-CREMA,2,35.0,70.0,606,efectivo,client:3f79f6fc-2fda-4842-a908-2ee26acac007#1,PALETA CREMA Fresa con Crema,activa,,
 3f95123c-fdb6-4d69-993b-b9e37548e8e8,2026-12-26,BOTANA-PLATANITOS,1,15.0,15.0,607,efectivo,client:3f95123c-fdb6-4d69-993b-b9e37548e8e8#1,BOTANA Platanitos,activa,,
@@ -19,7 +22,4 @@ a20d23f7-a8df-4aab-8339-d5ed430c2bf5,2026-12-26,PALETA-CREMA-PREMIUM-NUEZ,1,40.0
 a20d23f7-a8df-4aab-8339-d5ed430c2bf5,2026-12-26,PALETA-MINI-MINI-PERRO,5,10.0,50.0,604,efectivo,client:a20d23f7-a8df-4aab-8339-d5ed430c2bf5#2,Paleta mini para perro,activa,600,Efectivo
 b6116218-6c3d-4e79-ac25-dda308661fe0,2026-12-26,MALTEADA-CLASICA,1,75.0,75.0,603,efectivo,client:b6116218-6c3d-4e79-ac25-dda308661fe0#0,MALTEADA Clasica,activa,599,Efectivo
 b6116218-6c3d-4e79-ac25-dda308661fe0,2026-12-26,MALTEADA-GOURMET,3,80.0,240.0,603,efectivo,client:b6116218-6c3d-4e79-ac25-dda308661fe0#1,MALTEADA Gourmet,activa,599,Efectivo
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-DOBLE,1,70.0,70.0,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#1,Helado Clasico Doble,activa,,
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.0,80.0,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#0,Helado Clasico Sencillo,activa,,
-c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,PALETA-MINI-MINI-AGUA,1,7.0,7.0,613,efectivo,client:c0ae0fac-91f7-4c05-b9e4-998012866537#2,PALETA MINI Mini Agua,activa,,
 d19e70e5-b1c9-438f-b4d3-e1e11a46f895,2026-12-26,HELADO-SIN-AZUCAR-MEDIO-LITRO,1,110.0,110.0,609,tarjeta,client:d19e70e5-b1c9-438f-b4d3-e1e11a46f895#0,Helado Sin Azucar Medio Litro,activa,,
