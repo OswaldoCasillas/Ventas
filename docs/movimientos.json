@@ -7747,5 +7747,36 @@
     "status": "confirmado",
     "total": "85.00",
     "unidades": 2
+  },
+  "3f79f6fc-2fda-4842-a908-2ee26acac007": {
+    "issue": 606,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "912fc80ecc81a726e433c232a8a6796eae08f8632f16ec65f8f4453e3070e695",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "3f79f6fc-2fda-4842-a908-2ee26acac007",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 2,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 2,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "130.00",
+    "unidades": 4
   }
 }
