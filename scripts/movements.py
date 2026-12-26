@@ -417,30 +417,6 @@ def run():
         receipt_dir.mkdir(exist_ok=True)
         (receipt_dir / (txn + ".json")).write_text(json.dumps(receipt, ensure_ascii=False)+"\n")
         changed = True
-
-    # Conciliación única. Los recibos originales se conservan. No se toca stock:
-    # los folios duplicados corresponden a artículos sin conteo.
-    sales = state["sales.csv"]
-    batch = [r for r in sales if r["issue"] in ['568', '569', '570', '571', '575', '576', '577', '578', '579', '580', '581', '582', '591']]
-    if hashlib.sha256(json.dumps(batch,sort_keys=True).encode()).hexdigest() == "472b1eecbaadb5f70a3819245cf1507b5190d9c25162098436704b14a81b8f55":
-        links = {'575': '568', '576': '570', '577': '571', '569': '570'}
-        tracked = {r["item"] for r in state["inventory.csv"] if r.get("control_stock") != "0"}
-        if not any(r["item"] in tracked and r["issue"] in links for r in batch):
-            for row in batch:
-                num = int(row["issue"])
-                if num == 591:
-                    row.update(metodo_pago="efectivo",notas="Conciliación efectivo 25 dic")
-                if row["issue"] in links:
-                    row.update(status="cancelada",correction_ref=links[row["issue"]],notas="Recaptura duplicada")
-                elif 578 <= num <= 582:
-                    row.update(fecha="2026-12-24",notas="Conciliación de captura del 25")
-                    if num == 578 and row["item"] == "PALETA-CREMA-MAMEY":
-                        row.update(precio_unit="30.00",importe="30.00",notas="Ajuste de ticket -5")
-                    if num == 579 and row["item"] == "HELADO-GOURMET-MEDIO-LITRO":
-                        row.update(precio_unit="105.00",importe="105.00",notas="Ajuste de ticket +5")
-                    if num == 582:
-                        row.update(metodo_pago="efectivo")
-            write_csv(DATA / "sales.csv",sales,SALE_FIELDS)
     if not changed:
         return
     for name, rows in state.items():
@@ -498,7 +474,6 @@ if __name__ == "__main__":
         close_confirmed()
     else:
         run()
-
 
 
 
