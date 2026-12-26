@@ -7594,5 +7594,31 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 7
+  },
+  "037b2add-2ffa-4fe1-b808-9c6970afd252": {
+    "issue": 601,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "9ee5a5ac23d3255bd8f74a7396b568c8660ac8c8bdb8febd085e587c87cbc5d3",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "037b2add-2ffa-4fe1-b808-9c6970afd252",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-DOBLE",
+          "cantidad": 1,
+          "precio": 70
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 1
   }
 }
