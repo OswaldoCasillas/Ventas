@@ -15,7 +15,10 @@ const fmt=n=>n==null?'Sin precio':n.toLocaleString('es-MX',{style:'currency',cur
 const colors='c62850 91bf36 ffa219 f07c85 96bfa4 e9a31e 9b5133 f3c332 58372c ed5163 da3044 80ae38 82549f aa4827 991e54 b62834'.split(' ');
 const tabs=['Recetas','Insumos','Precios','Historial'];
 let db,key,salt,raw,timer,until,tab=location.hash==='#compras'?1:Math.max(0,['recetas','insumos','precios','historial'].indexOf(location.hash.slice(1)));
+let category='';
+const groupOf=r=>r.group||'Paletas de agua';
 function login(){
+ category='';
  clearTimeout(timer);db=key=raw=salt=null;lock.hidden=true;msg.textContent='';
  app.innerHTML='<form id="login"><small>ADMINISTRACIÓN</small><h1>Recetas e insumos</h1><label>Contraseña del taller<input type="password" autocomplete="current-password" name="pw" required></label><label>Archivo cifrado (opcional para restaurar)<input type="file" name="backup"></label><button type="submit">Abrir taller</button><p>Los cambios se guardan cifrados en este navegador. Descarga un respaldo antes de cambiar de dispositivo o borrar datos.</p></form>';
  app.querySelector('form').onsubmit=async e=>{
@@ -23,11 +26,12 @@ function login(){
   try{
    const old=localStorage.getItem(store),file=f.backup.files[0];
    let seed;
-   if(!old&&!file){
+   async function loadBook(){
     const res=await fetch('https://ventas-backend-rose.vercel.app/api/recetario',{method:'POST',body:new URLSearchParams({password:f.pw.value}),redirect:'error',credentials:'omit'});
     if(!res.ok)throw Error(res.status===401?'Contraseña incorrecta.':'Servicio temporalmente no disponible. Intenta más tarde.');
-    seed=await res.json();
+    return await res.json();
    }
+   if(!old&&!file)seed=await loadBook();
    const input=file?(await file.text()).trim():old;
    const bytes=Uint8Array.from(atob(input||""),c=>c.charCodeAt(0));
    const base=await crypto.subtle.importKey('raw',encoder.encode(f.pw.value),'PBKDF2',false,['deriveKey']);
@@ -35,10 +39,22 @@ function login(){
    const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
    const data=seed||JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},k,bytes.slice(28))));
    if(!data.items||!data.recipes||!data.moves)throw Error();
+   let merged=false;
+   if(!data.bookVersion){
+    try{
+     const source=seed||await loadBook();
+     if(source.bookVersion===2){
+      for(const r of source.recipes.filter(x=>x.id)){
+       if(!data.recipes.some(x=>x.id===r.id||norm(x.name)===norm(r.name)))data.recipes.push(r);
+      }
+      data.bookVersion=2;merged=true;
+     }
+    }catch{}
+   }
    if(old&&file&&old!==input&&!confirm('¿Reemplazar los datos de este navegador con el respaldo?'))return;
    if(localStorage.getItem(store)!==old)throw Error();
    if(file)localStorage.setItem(store,input);
-   raw=input;db=data;key=k;salt=s;until=Date.now()+1800000;timer=setTimeout(login,1800000);if(seed)await save(data);lock.hidden=false;home(tab);
+   raw=input;db=data;key=k;salt=s;until=Date.now()+1800000;timer=setTimeout(login,1800000);if(seed||merged)await save(data);lock.hidden=false;home(tab);if(!data.bookVersion)msg.textContent="Se abrió la versión anterior. Vuelve a entrar con conexión para actualizar.";
   }catch(err){msg.textContent=/^(Servicio|Contraseña)/.test(err.message)?err.message:'Comprueba tu contraseña, archivo y almacenamiento disponible.'}
   finally{f.querySelector('button').disabled=false}
  };
@@ -61,13 +77,22 @@ function backup(){
 }
 function home(n){
  tab=n;msg.textContent='';scrollTo(0,0);
- app.innerHTML='<nav>'+tabs.map((t,i)=>'<button class="'+(n===i?'on':'')+'" onclick="home('+i+')">'+t+'</button>').join('')+'</nav><div class="bar"><h1>'+['Paletas de agua',location.hash==='#compras'?'Selecciona un insumo':'Inventario','Precios de insumos','Movimientos'][n]+'</h1>'+(n===3?'':'<button onclick="edit(-1)">＋ '+(n?'Insumo':'Receta')+'</button>')+'</div><input type="search" placeholder="Buscar por nombre" aria-label="Buscar"><div id="list" class="'+(n?'':'grid')+'"></div><footer><button onclick="backup()">Descargar respaldo cifrado</button><p>Guardado en este navegador · Sin sincronización entre equipos.</p></footer>';
+ app.innerHTML='<nav>'+tabs.map((t,i)=>'<button class="'+(n===i?'on':'')+'" onclick="home('+i+')">'+t+'</button>').join('')+'</nav><div class="bar"><h1>'+['Recetario',location.hash==='#compras'?'Selecciona un insumo':'Inventario','Precios de insumos','Movimientos'][n]+'</h1>'+(n===3?'':'<button onclick="edit(-1)">＋ '+(n?'Insumo':'Receta')+'</button>')+'</div><input type="search" placeholder="Buscar por nombre" aria-label="Buscar"><div id="list" class="'+(n?'':'grid')+'"></div><footer><button onclick="backup()">Descargar respaldo cifrado</button><p>Guardado en este navegador · Sin sincronización entre equipos.</p></footer>';
+ if(!n){
+  const select=document.createElement('select');
+  select.setAttribute('aria-label','Categoría');
+  select.add(new Option('Todas las categorías',''));
+  for(const name of new Set(db.recipes.map(groupOf)))select.add(new Option(name,name));
+  select.value=category;select.onchange=()=>{category=select.value;q.oninput()};
+  app.querySelector('input').before(select);
+ }
  const q=app.querySelector('input'),list=app.querySelector('#list');
  q.oninput=()=>{
   const data=n===0?db.recipes:n===3?db.moves:db.items;
   list.innerHTML=data.map((r,i)=>{
+   if(!n&&category&&groupOf(r)!==category)return '';
    if(!norm(r.name+' '+(r.group||'')).includes(norm(q.value)))return '';
-   if(n===0)return '<button class="flavor" style="--c:#'+colors[i%16]+'" onclick="recipe('+i+')"><i></i>'+esc(r.name)+'</button>';
+   if(n===0)return '<button class="flavor" style="--c:#'+colors[i%16]+'" onclick="recipe('+i+')"><i></i>'+esc(r.name)+ '<small>'+esc(groupOf(r))+'</small></button>';
    if(n===3)return '<article><b>'+esc(r.name)+' · '+esc(r.type)+'</b><p>'+esc(r.date)+' · '+esc(r.qty)+' '+esc(r.unit)+' '+(r.total==null?'':fmt(r.total))+'</p>'+esc(r.note)+'</article>';
    const stock=r.stock==null?'Sin conteo':Number(r.stock.toFixed(4))+' '+r.unit;
    return '<button class="row" onclick="movement('+i+')"><span>'+esc(r.name)+'<small>'+esc(r.group)+(r.stock!=null&&r.stock<=r.min?' · Reponer':'')+'</small></span><strong>'+esc(n===2?fmt(r.price)+' / '+r.unit:stock)+' ›</strong></button>';
@@ -77,7 +102,7 @@ function home(n){
 function back(){return '<button onclick="home(tab)">← '+tabs[tab]+'</button>'}
 function recipe(i){
  const r=db.recipes[i];scrollTo(0,0);
- app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>Ingredientes por lote</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Preparación</h3><ol>'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
+ app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>'+(r.steps.length?'Ingredientes por lote':r.ingredients.length?'Guía':'Pendiente de completar')+'</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.steps.length?'<h3>Preparación y notas</h3>':'')+'<ol style="'+(r.id?'list-style:none;padding-left:0':'')+'">'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
 }
 function field(label,name,value='',num=false,required=true){
  return '<label>'+label+'<input name="'+name+'" value="'+esc(value)+'" '+(num?'type="number" min="0" step="any" inputmode="decimal"':'')+(required?' required':'')+'></label>';
@@ -95,12 +120,13 @@ function form(title,html,apply,done){
 }
 function edit(i){
  const recipeMode=tab===0,arr=recipeMode?db.recipes:db.items,r=arr[i]||{},index=i<0?arr.length:i;
- const multiline=(label,k)=>'<label>'+label+'<textarea required name="'+k+'" rows="'+(k==='steps'?14:8)+'">'+esc((r[k]||[]).join('\n'))+'</textarea></label>';
- const html=field('Nombre','name',r.name)+(recipeMode?field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):field('Familia','group',r.group)+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
- form(recipeMode?'Receta de agua':'Nuevo insumo',html,(d,v)=>{
+ const multiline=(label,k)=>'<label>'+label+'<textarea '+(k==='steps'&&r.group==='Guías de coberturas'?'':'required')+' name="'+k+'" rows="'+(k==='steps'?14:8)+'">'+esc((r[k]||[]).join('\n'))+'</textarea></label>';
+ const html=field('Nombre','name',r.name)+(recipeMode?field('Categoría','group',i<0?category||'Paletas de agua':groupOf(r))+field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):field('Familia','group',r.group)+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
+ form(recipeMode?'Editar ficha':'Nuevo insumo',html,(d,v)=>{
   const target=recipeMode?d.recipes:d.items;v.name=v.name.trim();
   if(!v.name||target.some((x,j)=>j!==index&&norm(x.name)===norm(v.name)))throw Error('Revisa el nombre. Debe ser único.');
-  if(recipeMode){for(const k of ['ingredients','steps']){v[k]=v[k].split('\n').map(x=>x.trim()).filter(Boolean);if(!v[k].length)throw Error('Completa los ingredientes y pasos.')}}else Object.assign(v,{stock:null,price:null,min:Number(v.min)});
+  if(recipeMode){for(const k of ['ingredients','steps']){v[k]=v[k].split('\n').map(x=>x.trim()).filter(Boolean);if(!v[k].length&&!(k==='steps'&&r.group==='Guías de coberturas'))throw Error('Completa los ingredientes y pasos.')}}else Object.assign(v,{stock:null,price:null,min:Number(v.min)});
+  if(recipeMode){v.id=r.id;category=v.group}
   target[index]=v;
  },()=>recipeMode?recipe(index):movement(index));
 }
