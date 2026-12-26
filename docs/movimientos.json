@@ -8085,5 +8085,31 @@
     "status": "confirmado",
     "total": "250.00",
     "unidades": 5
+  },
+  "3be67cd6-de60-47d8-b9a0-2f941fca6014": {
+    "issue": 617,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "eaad629e6830246d19d705004805354cd103c59287ac2ad4faef862eba75e961",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "3be67cd6-de60-47d8-b9a0-2f941fca6014",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "MALTEADA-CLASICA",
+          "cantidad": 1,
+          "precio": 75
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 1
   }
 }
