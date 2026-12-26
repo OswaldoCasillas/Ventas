@@ -8018,5 +8018,31 @@
     "status": "confirmado",
     "total": "156.00",
     "unidades": 4
+  },
+  "9ba3d033-2c14-4137-a53c-6a9ed7c09f7f": {
+    "issue": 615,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "42652af0383bb355003c208ecf389862aefc4458ca0cc2affcac0ae602b3c33d",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "9ba3d033-2c14-4137-a53c-6a9ed7c09f7f",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 4,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 4
   }
 }
