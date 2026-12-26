@@ -86,10 +86,14 @@ function home(n){
   select.value=category;select.onchange=()=>{category=select.value;q.oninput()};
   app.querySelector('input').before(select);
  }
+ if(n===2){
+  const pending=document.createElement('button');pending.textContent='Sin precio · '+db.items.filter(x=>!(x.price>0)).length;pending.onclick=()=>{pending.classList.toggle('on');q.oninput()};pending.id='pending';app.querySelector('input').before(pending)
+ }
  const q=app.querySelector('input'),list=app.querySelector('#list');
  q.oninput=()=>{
   const data=n===0?db.recipes:n===3?db.moves:db.items;
   list.innerHTML=data.map((r,i)=>{
+   if(n===2&&app.querySelector('#pending.on')&&r.price>0)return '';
    if(!n&&category&&groupOf(r)!==category)return '';
    if(!norm(r.name+' '+(r.group||'')).includes(norm(q.value)))return '';
    if(n===0)return '<button class="flavor" style="--c:#'+colors[i%16]+'" onclick="recipe('+i+')"><i></i>'+esc(r.name)+ '<small>'+esc(groupOf(r))+'</small></button>';
@@ -100,9 +104,79 @@ function home(n){
  };q.oninput();
 }
 function back(){return '<button onclick="home(tab)">← '+tabs[tab]+'</button>'}
+
+function suggest(line){
+ const m=norm(line).match(/^(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(kg|kilogramos?|g|gramos?|litros?|l|ml|piezas?|pza)\s+(?:de\s+)?(.+)$/)
+ if(!m)return {}
+ let [,q,u,name]=m
+ name=name.replace(/\.$/,'')
+ name=({'goma xantana':'xantana','azucar refinada':'azucar blanca','agua':'agua purificada'})[name]||name
+ const unit=/^g|^k/.test(u)?'g':/^p/.test(u)?'pza':'ml'
+ const item=db.items.find(x=>norm(x.name)===name&&(x.unit===unit||(name==='agua purificada'&&unit==='g'&&x.unit==='ml')))
+ return {name:item?.name,qty:Number(q.replaceAll(',',''))*(/^[kl]/.test(u)?1000:1),unit}
+}
+function totals(lines,n,extra){
+ let sum=0,missing=0,used=0
+ for(const x of lines){
+  if(x.skip)continue
+  used++
+  if(!(x.cost>0&&Number.isFinite(x.cost)))missing++
+  else sum+=x.cost
+ }
+ sum+=extra
+ return {sum,missing,unit:used&&!missing&&Number.isSafeInteger(n)&&n>0&&Number.isFinite(sum)&&extra>=0?sum/n:null}
+}
+function costs(i){
+ const r=db.recipes[i],c=r.costing||{},yieldGuess=r.yield.match(/(?:aproximadamente\s+|rinde:?\s+)(\d+)\s+paletas/i)?.[1]||''
+ const labels=[...r.ingredients,'Palito de paleta','Bolsa de paleta']
+ const choices=db.items.map((x,j)=>'<option value="'+j+'">'+esc(x.name)+' · '+esc(x.unit)+'</option>').join('')
+ scrollTo(0,0)
+ app.innerHTML='<button onclick="recipe('+i+')">← Receta</button><h1>Costo por paleta</h1><b>'+esc(r.name)+'</b><p>'+esc(r.yield)+'</p><form id="calc">'+field('Paletas vendibles del lote','pieces',c.n||yieldGuess,true)+field('Otros costos del lote (MXN) · mano de obra, energía…','extra',c.extra??0,true)+'<p>Revisa cantidades y unidades sugeridas. Usa precio de Insumos o captura el costo de toda la cantidad usada. Para agua se estima 1 g = 1 ml.</p><section id="rows"></section><button type="button" id="more">＋ Otro ingrediente</button><p>Los importes manuales se guardan solo en esta receta. El cálculo no descuenta inventario.</p><button type="submit">Guardar cálculo</button></form><article id="result" role="status" style="position:sticky;bottom:0;border-top:3px solid teal"></article>'
+ const f=app.querySelector('form'),rows=f.querySelector('#rows'),result=app.querySelector('#result')
+ function add(label,j,prev={}){
+  const pack=j>=r.ingredients.length&&j<r.ingredients.length+2
+  const a=document.createElement('article'),s=pack?{name:label}:suggest(label)
+  a.innerHTML='<b>'+esc(label)+'</b><select aria-label="Insumo"><option value="">Seleccionar insumo</option>'+choices+'<option value="manual">Importe manual del lote</option><option value="skip">Excluir del cálculo</option></select><label class="amount">Cantidad<input type="number" min="0" step="any" inputmode="decimal"></label><small></small>'
+  rows.append(a)
+  const sel=a.querySelector('select'),inp=a.querySelector('input')
+  let idx=db.items.findIndex(x=>x.name===(prev.name??s.name))
+  sel.value=prev.mode|| (idx<0?'':String(idx))
+  inp.value=prev.qty??s.qty??''
+  sel.onchange=()=>{inp.value='';refresh()}
+  a.read=()=>{
+   let mode=sel.value,x=mode===''?null:db.items[mode],skip=mode==='skip',manual=mode==='manual'
+   const q=pack&&!manual?Number(f.pieces.value):Number(inp.value)
+   a.querySelector('label').hidden=skip||pack&&!manual||!mode
+   let cost=manual?q:x&&q>0?x.price*q:null
+   const note=skip?'Excluido':manual?'Importe MXN':!x?'Falta vincular'+(s.qty?' · '+s.qty+' '+s.unit:''):q+' '+x.unit+' × '+fmt(x.price)+' / '+x.unit
+   a.querySelector('small').textContent=note+(cost>0?' = '+fmt(cost):skip?'':' · Pendiente')
+   return {label,mode:x?'':mode,name:x?.name||'',qty:inp.value,skip,cost}
+  }
+ }
+ labels.forEach((l,j)=>add(l,j,c.lines?.[j]))
+ for(const line of (c.lines||[]).slice(labels.length))add(line.label,rows.children.length,line)
+ function refresh(){
+  const lines=Array.from(rows.children,a=>a.read()),n=Number(f.pieces.value),extra=Number(f.extra.value),v=totals(lines,n,extra)
+  result.textContent=(v.unit==null?'Parcial · '+v.missing+' pendientes · revisa rendimiento':fmt(v.unit)+' por paleta')+' · Lote '+fmt(v.sum)+' · Excluidos '+lines.filter(x=>x.skip).length
+  return {lines,n,extra}
+ }
+ f.querySelector('#more').onclick=()=>{add('Adicional '+(rows.children.length-labels.length+1),rows.children.length);refresh()}
+ f.oninput=refresh;refresh()
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  const b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true
+  try{
+   const next=structuredClone(db),data=refresh()
+   if(!Number.isSafeInteger(data.n)||data.n<1)throw Error('Indica las piezas vendibles.')
+   next.recipes[i].costing=data
+   await save(next);recipe(i);msg.textContent='Cálculo guardado en este navegador.'
+  }catch(err){result.textContent=err.message}finally{b.disabled=false}
+ }
+}
+
 function recipe(i){
  const r=db.recipes[i];scrollTo(0,0);
- app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>'+(r.steps.length?'Ingredientes por lote':r.ingredients.length?'Guía':'Pendiente de completar')+'</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.steps.length?'<h3>Preparación y notas</h3>':'')+'<ol style="'+(r.id?'list-style:none;padding-left:0':'')+'">'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
+ app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><button class="on" style="width:100%;margin-top:14px" onclick="costs('+i+')">Calcular costo por paleta</button><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>'+(r.steps.length?'Ingredientes por lote':r.ingredients.length?'Guía':'Pendiente de completar')+'</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.steps.length?'<h3>Preparación y notas</h3>':'')+'<ol style="'+(r.id?'list-style:none;padding-left:0':'')+'">'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
 }
 function field(label,name,value='',num=false,required=true){
  return '<label>'+label+'<input name="'+name+'" value="'+esc(value)+'" '+(num?'type="number" min="0" step="any" inputmode="decimal"':'')+(required?' required':'')+'></label>';
@@ -127,6 +201,7 @@ function edit(i){
   if(!v.name||target.some((x,j)=>j!==index&&norm(x.name)===norm(v.name)))throw Error('Revisa el nombre. Debe ser único.');
   if(recipeMode){for(const k of ['ingredients','steps']){v[k]=v[k].split('\n').map(x=>x.trim()).filter(Boolean);if(!v[k].length&&!(k==='steps'&&r.group==='Guías de coberturas'))throw Error('Completa los ingredientes y pasos.')}}else Object.assign(v,{stock:null,price:null,min:Number(v.min)});
   if(recipeMode){v.id=r.id;category=v.group}
+  if(recipeMode&&r.costing&&JSON.stringify(r.ingredients)===JSON.stringify(v.ingredients))v.costing=r.costing;
   target[index]=v;
  },()=>recipeMode?recipe(index):movement(index));
 }
@@ -156,3 +231,4 @@ function movement(i){
 }
 login();
 </script></html>
+
