@@ -7407,5 +7407,42 @@
     "status": "confirmado",
     "total": "35.00",
     "unidades": 1
+  },
+  "conciliar-581-20261224-335": {
+    "issue": 595,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-24",
+    "hash": "a86e0e27e5c652a69c66dacbd842d952db409cf8ef727de3e4c5c8ff45d58792",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "conciliar-581-20261224-335",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-24",
+      "issue_ref": "581",
+      "notas": "Total corregido a 335. Ajuste de 100 en medios sin cambio de piezas ni de precios de catálogo.",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-MEDIO-LITRO",
+          "cantidad": 2,
+          "precio": 150
+        },
+        {
+          "item": "HELADO-CLASICO-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 0
+        },
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "335.00",
+    "unidades": 4
   }
 }

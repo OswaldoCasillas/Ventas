@@ -1,13 +1,13 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
-58425558-a849-4711-8fe2-338992e1a043,2026-12-24,AGUA-FRESCA-GRANDE,1,35.0,35.0,581,tarjeta,client:58425558-a849-4711-8fe2-338992e1a043#2,AGUA FRESCA Grande,activa,,Conciliación de captura del 25
-58425558-a849-4711-8fe2-338992e1a043,2026-12-24,HELADO-CLASICO-MEDIO-LITRO,1,0.0,0.0,581,tarjeta,client:58425558-a849-4711-8fe2-338992e1a043#1,Helado Clasico Medio Litro,activa,,Conciliación de captura del 25
-58425558-a849-4711-8fe2-338992e1a043,2026-12-24,HELADO-GOURMET-MEDIO-LITRO,2,100.0,200.0,581,tarjeta,client:58425558-a849-4711-8fe2-338992e1a043#0,Helado Gourmet Medio Litro,activa,,Conciliación de captura del 25
 5a71b836-dd17-4035-9d70-c2e850c79d35,2026-12-24,PALETA-MINI-MINI-AGUA,5,6.0,30.0,570,efectivo,client:5a71b836-dd17-4035-9d70-c2e850c79d35#0,PALETA MINI Mini Agua,activa,,
 8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-24,PALETA-AGUA-GUANABANA,1,30.0,30.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#0,PALETA AGUA Guanabana,activa,,Conciliación de captura del 25
 8d642976-60e5-4b47-b858-f83dd4b053a4,2026-12-24,PALETA-CREMA-MAMEY,1,30.0,30.0,578,efectivo,client:8d642976-60e5-4b47-b858-f83dd4b053a4#1,PALETA CREMA Mamey,activa,,Ajuste de ticket -5
 91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7,2026-12-24,BOTANA-DORILOCOS,1,55.0,55.0,580,tarjeta,client:91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7#0,BOTANA Dorilocos,activa,,Conciliación de captura del 25
 91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7,2026-12-24,POSTRE-DANONINO-COBERTURA,1,35.0,35.0,580,tarjeta,client:91e88b7e-31bb-439d-a5c1-52c8f9a8b1f7#1,Danonino con cobertura,activa,,Conciliación de captura del 25
 ada4cea0-ffa1-4c64-a0ee-32bb0686b333,2026-12-24,PALETA-MINI-MINI-AGUA,10,6.0,60.0,568,tarjeta,client:ada4cea0-ffa1-4c64-a0ee-32bb0686b333#0,PALETA MINI Mini Agua,activa,,
+conciliar-581-20261224-335,2026-12-24,AGUA-FRESCA-GRANDE,1,35.0,35.0,595,tarjeta,client:conciliar-581-20261224-335#2,AGUA FRESCA Grande,activa,581,Total corregido a 335. Ajuste de 100 en medios sin cambio de piezas ni de precios de catálogo.
+conciliar-581-20261224-335,2026-12-24,HELADO-CLASICO-MEDIO-LITRO,1,0.0,0.0,595,tarjeta,client:conciliar-581-20261224-335#1,Helado Clasico Medio Litro,activa,581,Total corregido a 335. Ajuste de 100 en medios sin cambio de piezas ni de precios de catálogo.
+conciliar-581-20261224-335,2026-12-24,HELADO-GOURMET-MEDIO-LITRO,2,150.0,300.0,595,tarjeta,client:conciliar-581-20261224-335#0,Helado Gourmet Medio Litro,activa,581,Total corregido a 335. Ajuste de 100 en medios sin cambio de piezas ni de precios de catálogo.
 d036e40a-2431-409b-ba60-9f52620f05fa,2026-12-24,HELADO-GOURMET-MEDIO-LITRO,1,105.0,105.0,579,tarjeta,client:d036e40a-2431-409b-ba60-9f52620f05fa#4,Helado Gourmet Medio Litro,activa,,Ajuste de ticket +5
 d036e40a-2431-409b-ba60-9f52620f05fa,2026-12-24,HELADO-NIEVE-MEDIO-LITRO,1,0.0,0.0,579,tarjeta,client:d036e40a-2431-409b-ba60-9f52620f05fa#6,Helado Nieve Medio Litro,activa,,Conciliación de captura del 25
 d036e40a-2431-409b-ba60-9f52620f05fa,2026-12-24,HELADO-SIN-AZUCAR-MEDIO-LITRO,1,110.0,110.0,579,tarjeta,client:d036e40a-2431-409b-ba60-9f52620f05fa#5,Helado Sin Azucar Medio Litro,activa,,Conciliación de captura del 25
