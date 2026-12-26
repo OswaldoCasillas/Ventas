@@ -7679,5 +7679,42 @@
     "status": "confirmado",
     "total": "315.00",
     "unidades": 4
+  },
+  "a20d23f7-a8df-4aab-8339-d5ed430c2bf5": {
+    "issue": 604,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "54f4250a8fd277b87c70b8aa3c6f1248062fe8bb0abd6563395ff2eedf532ddf",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "a20d23f7-a8df-4aab-8339-d5ed430c2bf5",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "Efectivo",
+      "metodo_pago": "efectivo",
+      "issue_ref": "600",
+      "items": [
+        {
+          "item": "EXTRA-COBERTURA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-NUEZ",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 5,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 7
   }
 }

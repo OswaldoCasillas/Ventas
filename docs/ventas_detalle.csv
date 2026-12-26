@@ -226,13 +226,13 @@ c26a8989-7c89-48fd-b717-55da09860781,2026-12-25,HELADO-NIEVE-MEDIO-LITRO,2,80.0,
 c26a8989-7c89-48fd-b717-55da09860781,2026-12-25,HELADO-NIEVE-MEDIO-LITRO,1,0.0,0.0,585,tarjeta,client:c26a8989-7c89-48fd-b717-55da09860781#2,Helado Nieve Medio Litro,activa,,
 c26a8989-7c89-48fd-b717-55da09860781,2026-12-25,MALTEADA-GOURMET,1,80.0,80.0,585,tarjeta,client:c26a8989-7c89-48fd-b717-55da09860781#3,MALTEADA Gourmet,activa,,
 ea68a6ba-3daa-451b-af25-86c9e0644ffd,2026-12-25,HELADO-CLASICO-MEDIO-LITRO,1,90.0,90.0,593,efectivo,client:ea68a6ba-3daa-451b-af25-86c9e0644ffd#0,Helado Clasico Medio Litro,activa,,
-107bedc6-9c38-462b-97df-5dbf2f97b5fc,2026-12-26,EXTRA-COBERTURA-CHOCOLATE,1,10.0,10.0,600,tarjeta,client:107bedc6-9c38-462b-97df-5dbf2f97b5fc#1,EXTRA Cobertura Chocolate,activa,,
-107bedc6-9c38-462b-97df-5dbf2f97b5fc,2026-12-26,PALETA-CREMA-PREMIUM-NUEZ,1,40.0,40.0,600,tarjeta,client:107bedc6-9c38-462b-97df-5dbf2f97b5fc#0,PALETA CREMA PREMIUM Nuez,activa,,
-107bedc6-9c38-462b-97df-5dbf2f97b5fc,2026-12-26,PALETA-MINI-MINI-PERRO,5,10.0,50.0,600,tarjeta,client:107bedc6-9c38-462b-97df-5dbf2f97b5fc#2,Paleta mini para perro,activa,,
 1747e02e-b481-4fa7-85ad-8e428a26e7ac,2026-12-26,PALETA-AGUA-PREMIUM-MANGO-CHAMOY,1,30.0,30.0,598,tarjeta,client:1747e02e-b481-4fa7-85ad-8e428a26e7ac#0,PALETA AGUA PREMIUM Mango-Chamoy,activa,,
 1747e02e-b481-4fa7-85ad-8e428a26e7ac,2026-12-26,PALETA-AGUA-PREMIUM-SANDIA-CHAMOY,1,30.0,30.0,598,tarjeta,client:1747e02e-b481-4fa7-85ad-8e428a26e7ac#1,PALETA AGUA PREMIUM Sandia-Chamoy,activa,,
 647ee9ea-ef3f-42f7-b0d0-3eb9a6a401a3,2026-12-26,PALETA-MINI-MINI-AGUA,5,6.0,30.0,597,efectivo,client:647ee9ea-ef3f-42f7-b0d0-3eb9a6a401a3#0,PALETA MINI Mini Agua,activa,,
 6f5543ac-8bd5-431e-8355-2f1d142ad91b,2026-12-26,PALETA-CREMA-PREMIUM-FERRERO,1,40.0,40.0,596,efectivo,client:6f5543ac-8bd5-431e-8355-2f1d142ad91b#0,PALETA CREMA PREMIUM Ferrero,activa,,
 9a6532ee-50a9-42ce-82b3-5e565c8eddc1,2026-12-26,HELADO-CLASICO-DOBLE,1,70.0,70.0,602,efectivo,client:9a6532ee-50a9-42ce-82b3-5e565c8eddc1#0,Helado Clasico Doble,activa,601,Fue con efectivo
+a20d23f7-a8df-4aab-8339-d5ed430c2bf5,2026-12-26,EXTRA-COBERTURA-CHOCOLATE,1,10.0,10.0,604,efectivo,client:a20d23f7-a8df-4aab-8339-d5ed430c2bf5#0,EXTRA Cobertura Chocolate,activa,600,Efectivo
+a20d23f7-a8df-4aab-8339-d5ed430c2bf5,2026-12-26,PALETA-CREMA-PREMIUM-NUEZ,1,40.0,40.0,604,efectivo,client:a20d23f7-a8df-4aab-8339-d5ed430c2bf5#1,PALETA CREMA PREMIUM Nuez,activa,600,Efectivo
+a20d23f7-a8df-4aab-8339-d5ed430c2bf5,2026-12-26,PALETA-MINI-MINI-PERRO,5,10.0,50.0,604,efectivo,client:a20d23f7-a8df-4aab-8339-d5ed430c2bf5#2,Paleta mini para perro,activa,600,Efectivo
 b6116218-6c3d-4e79-ac25-dda308661fe0,2026-12-26,MALTEADA-CLASICA,1,75.0,75.0,603,efectivo,client:b6116218-6c3d-4e79-ac25-dda308661fe0#0,MALTEADA Clasica,activa,599,Efectivo
 b6116218-6c3d-4e79-ac25-dda308661fe0,2026-12-26,MALTEADA-GOURMET,3,80.0,240.0,603,efectivo,client:b6116218-6c3d-4e79-ac25-dda308661fe0#1,MALTEADA Gourmet,activa,599,Efectivo
