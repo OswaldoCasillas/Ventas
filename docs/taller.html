@@ -3,7 +3,7 @@
 <title>NiceCream · Taller</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#17394b;font:16px/1.45 system-ui}header{background:#173e58;color:white}header div,main{max-width:780px;margin:auto;padding:16px}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:inherit;text-decoration:none}header b{font-size:23px;letter-spacing:-1px}button,input,select,textarea{font:inherit;color:inherit;border-radius:13px;border:1px solid #cddbd7;padding:12px;min-height:46px;background:white}button{cursor:pointer;font-weight:650;border:0;background:#e5eeea}button:active{transform:scale(.98)}button:disabled{opacity:.5}input,select,textarea{width:100%;margin:5px 0 13px}textarea{min-height:130px;resize:vertical}label{font-weight:600}label input,label textarea{font-weight:400}nav{display:flex;gap:6px;overflow:auto;padding:4px 0 10px}nav button{font-size:14px;white-space:nowrap;padding:10px}.on,form button[type=submit]{background:#126957;color:white}form button[type=submit]{width:100%}h1,h2,h3{line-height:1.15;letter-spacing:-.5px}h1{font-size:27px}small,p{color:#506973}small{display:block}article,form,details{background:white;padding:18px;border:1px solid #dce4de;border-radius:20px;margin:12px 0;overflow-wrap:anywhere}article h2,form h2{margin-top:0}li{padding:10px 0;border-bottom:1px solid #edf0e8}ol,ul{padding-left:23px}li::marker{color:#137364;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,45%),1fr));gap:10px}.flavor{display:grid;gap:20px;text-align:left;align-content:space-between;padding:17px;line-height:1.25;border-radius:18px;background:color-mix(in srgb,var(--c) 15%,white)}i{width:34px;height:50px;margin:0 8px 4px;transform:rotate(17deg);border-radius:18px 18px 7px 7px;background:linear-gradient(100deg,#fff5,transparent 60%),var(--c);box-shadow:inset -5px -3px #0001}i:after{content:'';display:block;margin:50px auto;width:9px;height:12px;border-radius:0 0 6px 6px;background:#dba470}.row{width:100%;text-align:left;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;border:1px solid #dde6df}.row span{overflow-wrap:anywhere}.row strong{font-size:15px;text-align:right;color:#106653}.row small{font-weight:400}#msg{background:#fff0c9;border-radius:13px;padding:12px;position:sticky;top:4px;z-index:2}#msg:empty,[hidden]{display:none!important}summary{cursor:pointer;font-weight:650}#lock{color:#fff;background:#ffffff21}footer{margin:28px 0;color:#52676a}#login{max-width:460px;margin:7vh auto}header a{font-size:14px}
-</style>
+.measure{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2ebe7;overflow-wrap:anywhere}.measure b,mark{background:#def4e9;color:#095746;border-radius:8px;padding:3px 6px}.measure input{width:105px;margin:0}.method{display:grid;grid-template-columns:32px 1fr;gap:10px;margin:18px 0;line-height:1.58;overflow-wrap:anywhere}.method>span{background:#173e58;color:white;border-radius:50%;height:32px;text-align:center;line-height:32px}.method strong{display:block;margin-bottom:4px}.batch{background:#edf6f2;padding:14px;border-radius:16px}.batch h3{margin:4px 0}details{margin:16px 0}summary{cursor:pointer;font-weight:bold}</style>
 <header><div><b>nicecream</b><a href="index.html">← Menú principal</a><button hidden id="lock">Bloquear</button></div></header>
 <main><div id="msg" role="status"></div><section id="app"></section></main>
 <script>
@@ -174,9 +174,110 @@ function costs(i){
  }
 }
 
+
+const amount=/^(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(kg|kilogramos?|g|gramos?|litros?|l|ml|piezas?|pza|tazas?|cucharadas?|cucharaditas?|sobres?|paquetes?|tapas?|gotas?)\b\s*(?:de\s+)?(.+)/i
+const numberOf=x=>Number(x.replaceAll(',',''))
+const pretty=x=>x.toLocaleString('en-US',{maximumFractionDigits:6})
+function parts(line){
+ const m=line.trim().match(amount)
+ return m&&{q:numberOf(m[1]),u:m[2],name:m[3],key:norm(m[2]+' '+m[3]).replace(/\.$/,'')}
+}
+function revise(before,after,steps){
+ const changes=new Map(),review=new Set()
+ for(const a of before.map(parts).filter(Boolean)){
+  const matches=after.map(parts).filter(b=>b&&b.key===a.key)
+  if(matches.length!==1||before.filter(l=>parts(l)?.key===a.key).length!==1){review.add(a.name);continue}
+  const b=matches[0]
+  if(a.q===b.q)continue
+  const unit=norm(a.u),key=a.q+' '+unit
+  const list=changes.get(key)||[]
+  list.push({a,b});changes.set(key,list)
+  if(a.key==='g agua'&&a.q>0){
+   const all=steps.join(' ')
+   const split=all.match(/Separar ([\d,.]+) g de los ([\d,.]+) g de agua/i)
+   const rest=all.match(/([\d,.]+) g de agua restantes/i)
+   if(split&&rest&&numberOf(split[2])===a.q&&numberOf(split[1])+numberOf(rest[1])===a.q){
+    const hot=Math.round(numberOf(split[1])*b.q/a.q*1000)/1000
+    for(const [q,n,pattern] of [[split[1],hot,/^(de los |de agua caliente)/],[rest[1],b.q-hot,/^de agua restantes/]]){
+     const k=numberOf(q)+' g'
+     changes.set(k,[...(changes.get(k)||[]),{a,b:{q:n},pattern}])
+    }
+   }
+  }
+ }
+ const result=steps.map(line=>line.replace(/(?<![\d.,/–-])(\d+(?:,\d{3})*(?:\.\d+)?)(\s*)([a-záéíóú]+)\b/gi,(full,num,space,u,pos)=>{
+  const list=changes.get(numberOf(num)+' '+norm(u))
+  if(!list)return full
+  const tail=norm(line.slice(pos+full.length))
+  const candidates=list.filter(({a,pattern})=>{
+   if(pattern)return pattern.test(tail)
+   const name=norm(a.name).replace(/\.$/,'')
+   const t=tail.replace(/^de /,'')
+   return t.startsWith(name)&&!/[a-z0-9]/.test(t[name.length]||'')&&!before.some(l=>{
+    const other=parts(l),longer=other&&norm(other.name).replace(/\.$/,'')
+    return other&&other.q===a.q&&norm(other.u)===norm(a.u)&&longer.length>name.length&&t.startsWith(longer)
+   })
+  })
+  if(candidates.length!==1){list.forEach(x=>review.add(x.a.name));return full}
+  candidates[0].used=true
+  return pretty(candidates[0].b.q)+space+u
+ }))
+ for(const list of changes.values())for(const x of list)if(!x.used)review.add(x.a.name)
+ return {result,review:[...review]}
+}
+function method(lines){
+ return lines.map((line,j)=>{
+  const t=line.replace(/^\d+[.)]\s+/,'')
+  const k=t.indexOf(':')
+  const title=k>0&&k<80
+  const body=esc(title?t.slice(k+1):t).replace(/\b\d[\d,.]*\s*(?:g|kg|ml|l|litros?|gramos?|piezas?)\b/gi,'<mark>$&</mark>')
+  return '<div class="method"><span>'+(j+1)+'</span><div>'+(title?'<strong>'+esc(t.slice(0,k))+'</strong>':'')+body+'</div></div>'
+ }).join('')
+}
 function recipe(i){
- const r=db.recipes[i];scrollTo(0,0);
- app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><button class="on" style="width:100%;margin-top:14px" onclick="costs('+i+')">Calcular costo por paleta</button><article><h1>'+esc(r.name)+'</h1><p>'+esc(r.yield)+'</p><h3>'+(r.steps.length?'Ingredientes por lote':r.ingredients.length?'Guía':'Pendiente de completar')+'</h3><ul>'+r.ingredients.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.steps.length?'<h3>Preparación y notas</h3>':'')+'<ol style="'+(r.id?'list-style:none;padding-left:0':'')+'">'+r.steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></article>';
+ const r=db.recipes[i];scrollTo(0,0)
+ app.innerHTML='<div class="bar">'+back()+'<button class="on" onclick="edit('+i+')">Editar receta</button></div><article><small>'+esc(groupOf(r))+'</small><h1>'+esc(r.name)+'</h1><p class="batch">'+esc(r.yield)+'</p><button onclick="costs('+i+')">Calcular costo por paleta</button><h3>'+(r.steps.length?'Ingredientes por lote':'Guía')+'</h3>'+r.ingredients.map(line=>{
+ const a=parts(line)
+ return '<div class="measure"><span>'+esc(a?a.name:line)+'</span>'+(a?'<b>'+pretty(a.q)+' '+esc(a.u)+'</b>':'')+'</div>'
+ }).join('')+(r.steps.length?'<h3>Preparación</h3>'+method(r.steps):'')+'</article>'
+}
+function batchEditor(f,r){
+ const raw=f.elements.ingredients,steps=f.elements.steps
+ const box=document.createElement('section')
+ raw.parentElement.before(box)
+ const details=document.createElement('details')
+ box.after(details)
+ details.innerHTML='<summary>Editar lista y texto de los pasos</summary><p>Las cantidades originales se sustituyen al guardar. Revisa la vista previa.</p>'
+ for(const el of [raw,steps])el.oninvalid=()=>details.open=true
+ details.append(raw.parentElement,steps.parentElement)
+ box.innerHTML='<div class="batch"><h3>Cantidades por lote</h3><small>Cambia una cantidad para ver el resultado en la preparación.</small><div></div></div><p role="status"></p><h3>Preparación actualizada</h3><section></section>'
+ function preview(){
+  const x=revise(r.ingredients,raw.value.split('\n'),steps.value.split('\n').filter(Boolean))
+  box.querySelector('section').innerHTML=method(x.result)
+  box.querySelector('p').textContent=x.review.length?'Revisa las menciones sin vínculo o ambiguas de '+x.review.join(', ')+'.':''
+ }
+ function build(){
+  const rows=box.querySelector('div div')
+  rows.replaceChildren()
+  raw.value.split('\n').forEach((line,j)=>{
+   const a=parts(line),row=document.createElement('label')
+   row.className='measure'
+   row.textContent=a?a.name+' ('+a.u+')':line
+   rows.append(row)
+   if(!a)return
+   const input=document.createElement('input')
+   input.type='number';input.inputMode='decimal';input.step='any';input.min='0.000001';input.required=true;input.value=a.q
+   row.append(input)
+   input.oninput=()=>{
+    if(!input.validity.valid)return
+    const lines=raw.value.split('\n')
+    lines[j]=line.trim().replace(/^[\d,.]+/,pretty(input.valueAsNumber))
+    raw.value=lines.join('\n');preview()
+   }
+  })
+  preview()
+ }
+ raw.oninput=build;steps.oninput=preview;build()
 }
 function field(label,name,value='',num=false,required=true){
  return '<label>'+label+'<input name="'+name+'" value="'+esc(value)+'" '+(num?'type="number" min="0" step="any" inputmode="decimal"':'')+(required?' required':'')+'></label>';
@@ -196,14 +297,28 @@ function edit(i){
  const recipeMode=tab===0,arr=recipeMode?db.recipes:db.items,r=arr[i]||{},index=i<0?arr.length:i;
  const multiline=(label,k)=>'<label>'+label+'<textarea '+(k==='steps'&&r.group==='Guías de coberturas'?'':'required')+' name="'+k+'" rows="'+(k==='steps'?14:8)+'">'+esc((r[k]||[]).join('\n'))+'</textarea></label>';
  const html=field('Nombre','name',r.name)+(recipeMode?field('Categoría','group',i<0?category||'Paletas de agua':groupOf(r))+field('Rendimiento y tiempos','yield',r.yield)+multiline('Ingredientes · uno por línea','ingredients')+multiline('Preparación · un paso por línea','steps'):field('Familia','group',r.group)+'<label>Unidad base<select name="unit">'+['g','ml','pza'].map(u=>'<option>'+u+'</option>').join('')+'</select></label>'+field('Existencia mínima','min',0,true));
- form(recipeMode?'Editar ficha':'Nuevo insumo',html,(d,v)=>{
+ const editor=form(recipeMode?'Editar ficha':'Nuevo insumo',html,(d,v)=>{
   const target=recipeMode?d.recipes:d.items;v.name=v.name.trim();
   if(!v.name||target.some((x,j)=>j!==index&&norm(x.name)===norm(v.name)))throw Error('Revisa el nombre. Debe ser único.');
   if(recipeMode){for(const k of ['ingredients','steps']){v[k]=v[k].split('\n').map(x=>x.trim()).filter(Boolean);if(!v[k].length&&!(k==='steps'&&r.group==='Guías de coberturas'))throw Error('Completa los ingredientes y pasos.')}}else Object.assign(v,{stock:null,price:null,min:Number(v.min)});
   if(recipeMode){v.id=r.id;category=v.group}
   if(recipeMode&&r.costing&&JSON.stringify(r.ingredients)===JSON.stringify(v.ingredients))v.costing=r.costing;
+  if(recipeMode&&r.ingredients){
+   v.steps=revise(r.ingredients,v.ingredients,v.steps).result
+   if(r.costing&&!v.costing&&r.ingredients.length===v.ingredients.length&&r.ingredients.every((l,j)=>l===v.ingredients[j]||parts(l)&&parts(l).key===parts(v.ingredients[j])?.key)){
+    v.costing=structuredClone(r.costing)
+    v.ingredients.forEach((l,j)=>{
+     const old=v.costing.lines?.[j]
+     if(!old||l===r.ingredients[j])return
+     const q=suggest(l).qty
+     old.label=l;old.qty=old.mode==='skip'?'':old.mode==='manual'?'':q??''
+     old.cost=null
+    })
+   }
+  }
   target[index]=v;
  },()=>recipeMode?recipe(index):movement(index));
+ if(recipeMode&&r.ingredients&&r.steps.length)batchEditor(editor,r);
 }
 function movement(i){
  const r=db.items[i],options=['Compra','Conteo físico','Consumo','Merma','Entrada','Precio de referencia'];
@@ -231,4 +346,5 @@ function movement(i){
 }
 login();
 </script></html>
+
 
