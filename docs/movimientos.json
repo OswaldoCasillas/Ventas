@@ -7496,5 +7496,36 @@
     "status": "confirmado",
     "total": "30.00",
     "unidades": 5
+  },
+  "1747e02e-b481-4fa7-85ad-8e428a26e7ac": {
+    "issue": 598,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "236a06e595638f69ed61003809458095ce39cedff5d35de09eea4df8db5f80b7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "1747e02e-b481-4fa7-85ad-8e428a26e7ac",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-SANDIA-CHAMOY",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 2
   }
 }
