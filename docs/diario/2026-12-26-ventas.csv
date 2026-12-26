@@ -1,4 +1,6 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+0addfd91-ae34-4a91-a93b-9f4edfe8aba4,2026-12-26,HELADO-CLASICO-SENCILLO,1,40.0,40.0,605,efectivo,client:0addfd91-ae34-4a91-a93b-9f4edfe8aba4#1,Helado Clasico Sencillo,activa,,
+0addfd91-ae34-4a91-a93b-9f4edfe8aba4,2026-12-26,HELADO-GOURMET-SENCILLO,1,45.0,45.0,605,efectivo,client:0addfd91-ae34-4a91-a93b-9f4edfe8aba4#0,Helado Gourmet Sencillo,activa,,
 1747e02e-b481-4fa7-85ad-8e428a26e7ac,2026-12-26,PALETA-AGUA-PREMIUM-MANGO-CHAMOY,1,30.0,30.0,598,tarjeta,client:1747e02e-b481-4fa7-85ad-8e428a26e7ac#0,PALETA AGUA PREMIUM Mango-Chamoy,activa,,
 1747e02e-b481-4fa7-85ad-8e428a26e7ac,2026-12-26,PALETA-AGUA-PREMIUM-SANDIA-CHAMOY,1,30.0,30.0,598,tarjeta,client:1747e02e-b481-4fa7-85ad-8e428a26e7ac#1,PALETA AGUA PREMIUM Sandia-Chamoy,activa,,
 647ee9ea-ef3f-42f7-b0d0-3eb9a6a401a3,2026-12-26,PALETA-MINI-MINI-AGUA,5,6.0,30.0,597,efectivo,client:647ee9ea-ef3f-42f7-b0d0-3eb9a6a401a3#0,PALETA MINI Mini Agua,activa,,

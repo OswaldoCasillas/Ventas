@@ -7716,5 +7716,36 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 7
+  },
+  "0addfd91-ae34-4a91-a93b-9f4edfe8aba4": {
+    "issue": 605,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "b1d9361a8d3583569d2db29d9b6f8b6c6f0eda6a2a15e9eaee873ba059f1fe21",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "0addfd91-ae34-4a91-a93b-9f4edfe8aba4",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "HELADO-CLASICO-SENCILLO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "85.00",
+    "unidades": 2
   }
 }
