@@ -8173,5 +8173,31 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 5
+  },
+  "24fe8208-bedb-41cd-8e45-271c4e564671": {
+    "issue": 620,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "a09989958543d5e3b64ab9da0e06704439c01c0caf7883f789b0b74cd5f82802",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "24fe8208-bedb-41cd-8e45-271c4e564671",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-ROMPOPE",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "35.00",
+    "unidades": 1
   }
 }
