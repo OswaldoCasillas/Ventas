@@ -54,7 +54,65 @@ document.addEventListener('DOMContentLoaded',()=>{
  renderCart();
 });
 </script>
-<script>document.addEventListener("DOMContentLoaded",()=>{const quick=node("div",null,"chips");quick.id="quickExtras";$("cart").after(quick);const prior=renderCart;renderCart=()=>{prior();quick.replaceChildren();if(!paymentType()||!cart.length){quick.hidden=true;return}for(const sku of ["EXTRA-CONO","EXTRA-CHAMOY"]){const p=menu.find(x=>x.item===sku&&String(x.activo??"1")!=="0");if(p)quick.append(button("+ "+displayName(p)+" · "+money(Number(p.precio)),()=>add(p),"subtle"))}quick.hidden=!quick.childElementCount};renderCart()});</script></head>
+<script>document.addEventListener("DOMContentLoaded",()=>{const quick=node("div",null,"chips");quick.id="quickExtras";$("cart").after(quick);const prior=renderCart;renderCart=()=>{prior();quick.replaceChildren();if(!paymentType()||!cart.length){quick.hidden=true;return}for(const sku of ["EXTRA-CONO","EXTRA-CHAMOY"]){const p=menu.find(x=>x.item===sku&&String(x.activo??"1")!=="0");if(p)quick.append(button("+ "+displayName(p)+" · "+money(Number(p.precio)),()=>add(p),"subtle"))}quick.hidden=!quick.childElementCount};renderCart()});</script><style>
+main[data-screen=checkout] #sale>a[href="cierre_mercado.html"]{display:none!important}
+main[data-screen=checkout] #ticket{display:flex;flex-direction:column;gap:12px;padding:14px;min-width:0}
+#ticket .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#ticket :is(label,input,select,.fields,.cash-box,.line>div){min-width:0;max-width:100%;box-sizing:border-box}
+#ticket #fecha,#ticket #payment{display:block;width:100%;height:46px;padding:7px;font-size:16px;margin:5px 0 0}
+#fecha::-webkit-date-and-time-value{text-align:left}
+#ticket .compact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:14px 0;border-top:1px solid #dde7e5}
+.compact .line-subtotal{font-size:17px;color:#106653;font-weight:750}
+.compact strong{display:block;overflow-wrap:anywhere}
+.compact .quantity button{width:44px;height:44px}
+#ticket summary{cursor:pointer;font-size:14px;font-weight:650;color:#176454;padding:12px 0;overflow-wrap:anywhere}
+#ticket .options{grid-column:1/-1;background:#f3f8f6;padding:0 12px;border-radius:12px}
+#ticket .options[open]{padding-bottom:10px}
+#ticket .options .price-input{font-size:16px;width:100%;max-width:100%}
+#ticket .options .extra-control{padding:6px 0}
+main[data-screen=checkout] #ticket>:is(.fields,#cashBox){order:2}
+main[data-screen=checkout] #ticket>.moreNotes{order:3}
+main[data-screen=checkout] #ticket>#message{order:4}
+main[data-screen=checkout] #ticket>.checkout{order:5;position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:4;flex-wrap:wrap;gap:6px;margin:0}
+#ticket #message:empty{display:none}
+#ticket #clear{background:transparent;color:#805049;font-size:14px}
+@media(max-width:355px){#ticket .fields{grid-template-columns:1fr}#ticket #submit{flex:1}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const prior=renderCart,notes=node('details',null,'moreNotes'),label=$('notesLabel')
+ label.before(notes);notes.append(node('summary','Agregar nota'),label)
+ const quick=$('quickExtras'),extras=node('details')
+ quick.before(extras);extras.append(node('summary','Agregar cono o chamoy'),quick)
+ renderCart=()=>{
+  prior()
+  const pay=document.querySelector('main').dataset.screen==='checkout'
+  extras.hidden=quick.hidden
+  extras.open=!pay
+  notes.hidden=label.hidden
+  notes.open=!pay||!!$('notes').value
+  notes.querySelector('summary').textContent=pay?($('notes').value?'Nota del ticket':'Agregar nota'):'Notas y motivo'
+  if(!pay)return
+  $('ticketTitle').textContent='Tu pedido'
+  if(!halfOffer().count)$('halfOfferInfo').hidden=true
+  $('units').textContent=$('units').textContent.replace(/^1 piezas$/,'1 pieza')
+  $('cart').querySelectorAll('.line').forEach((line,i)=>{
+   const item=cart[i],info=line.firstElementChild,price=info.querySelector('label'),extra=info.querySelector('.extra-control')
+   if(!price)return
+   line.classList.add('compact')
+   const edit=node('details',null,'options')
+   const canExtra=extra?.querySelector('select')
+   const title=item.extra?(item.extra.descripcion||item.extra.item)+' · Editar':canExtra?'Editar precio o agregar extra':'Editar precio'
+   edit.append(node('summary',title),price)
+   if(extra)edit.append(extra)
+   line.append(edit)
+   if(item.cantidad>1)info.append(node('span',money(Number(item.precio))+' c/u antes de extras y descuentos','hint'))
+   if(item.promoTag)info.append(node('span','Promoción aplicada','extra-selected'))
+  })
+ }
+ renderCart()
+})
+</script></head>
 <body>
 <header><div class="head"><a class="brand" href="index.html">nice<span>cream</span><small>CAJA &amp; INVENTARIO</small></a><button id="access" class="subtle" type="button">Acceso</button></div></header>
 <main class="pos-v3" data-screen="home">
@@ -92,7 +150,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <section class="panel catalog" id="catalog"><div class="panel-head"><h2>Productos</h2><span id="catalogCount"></span></div><input id="search" type="search" placeholder="Buscar sabor o producto" autocomplete="off"><p id="halfOfferCatalog" class="extra-control hint" hidden></p><div id="categories" class="category-grid" aria-label="Familias de productos"></div><label id="subcatLabel" hidden>Tipo de producto<select id="subcat"><option value="">Todos los tipos</option></select></label><div id="products" class="products" aria-live="polite"></div><button id="more" class="subtle" hidden>Ver más productos</button></section>
 <section class="panel ticket" id="ticket"><div class="panel-head"><h2 id="ticketTitle">Ticket</h2><button class="subtle" id="clear" type="button">Vaciar</button></div>
 <div class="fields"><label>Fecha<input id="fecha" type="date"></label><label id="paymentLabel">Pago<select id="payment"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></label></div>
-<div id="cashBox" class="cash-box" hidden><label>Efectivo recibido (opcional)<input id="receivedCash" type="number" min="0" step=".01" inputmode="decimal" placeholder="Ej. 200"></label><div><small>Cambio</small><strong id="changeDue">—</strong></div></div>
+<div id="cashBox" class="cash-box" hidden><label>Recibido<input id="receivedCash" type="number" min="0" step=".01" inputmode="decimal" placeholder="Opcional"></label><div><small>Cambio</small><strong id="changeDue">—</strong></div></div>
 <div id="refFields" hidden><label>Folio original (número)<input id="ref" inputmode="numeric" placeholder="Ej. 434"></label><button id="loadOriginal" type="button" class="subtle">Buscar ticket en ventas</button></div>
 <div id="cart"></div><p id="halfOfferInfo" class="extra-control extra-selected" role="status" hidden></p><div id="promos" class="chips" hidden><button type="button" id="promoWater">5 agua · $100</button><button type="button" id="promoSugar">4 sin azúcar de agua · $150</button><button type="button" id="promoMini">5 minis agua · $30</button><button type="button" id="promoMiniCovered">Mini crema cubierta · $13</button></div>
 <div id="adjustFields" hidden><label>Producto seleccionado<input id="sku" readonly></label><label>Modo<select id="mode"><option value="set">Fijar stock real</option><option value="delta">Sumar o restar unidades</option></select></label><label>Unidades<input id="value" type="number" step="1" inputmode="numeric"></label></div>
