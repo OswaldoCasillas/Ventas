@@ -7620,5 +7620,32 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 1
+  },
+  "9a6532ee-50a9-42ce-82b3-5e565c8eddc1": {
+    "issue": 602,
+    "type": "correccion",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "65203b3687f25051748f3b95e9309667e0359b26c692c29dd51fb5037f223714",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "9a6532ee-50a9-42ce-82b3-5e565c8eddc1",
+      "type": "correccion",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "Fue con efectivo",
+      "metodo_pago": "efectivo",
+      "issue_ref": "601",
+      "items": [
+        {
+          "item": "HELADO-CLASICO-DOBLE",
+          "cantidad": 1,
+          "precio": 70
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 1
   }
 }
