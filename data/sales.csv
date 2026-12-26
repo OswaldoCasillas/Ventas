@@ -307,3 +307,7 @@ c0ae0fac-91f7-4c05-b9e4-998012866537,2026-12-26,PALETA-MINI-MINI-AGUA,1,7.00,7.0
 2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,HELADO-CLASICO-SENCILLO,2,40.00,80.00,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#1,Helado Clasico Sencillo,activa,613,Me equivoque de precio
 2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb,2026-12-26,PALETA-MINI-MINI-AGUA,1,6.00,6.00,614,efectivo,client:2ab91e1d-72f9-4cd5-8ff3-b34e7d1225cb#2,PALETA MINI Mini Agua,activa,613,Me equivoque de precio
 9ba3d033-2c14-4137-a53c-6a9ed7c09f7f,2026-12-26,PALETA-MINI-MINI-CREMA,4,10.00,40.00,615,efectivo,client:9ba3d033-2c14-4137-a53c-6a9ed7c09f7f#0,PALETA MINI Mini Crema,activa,,
+564fa78f-9961-4aa3-b299-d26ef0f4a26e,2026-12-26,PALETA-CREMA-FRESA-CON-CREMA,1,35.00,35.00,616,tarjeta,client:564fa78f-9961-4aa3-b299-d26ef0f4a26e#0,PALETA CREMA Fresa con Crema,activa,,
+564fa78f-9961-4aa3-b299-d26ef0f4a26e,2026-12-26,PALETA-CREMA-OREO,1,35.00,35.00,616,tarjeta,client:564fa78f-9961-4aa3-b299-d26ef0f4a26e#1,PALETA CREMA Oreo,activa,,
+564fa78f-9961-4aa3-b299-d26ef0f4a26e,2026-12-26,HELADO-CLASICO-MEDIO-LITRO,2,90.00,180.00,616,tarjeta,client:564fa78f-9961-4aa3-b299-d26ef0f4a26e#2,Helado Clasico Medio Litro,activa,,
+564fa78f-9961-4aa3-b299-d26ef0f4a26e,2026-12-26,HELADO-CLASICO-MEDIO-LITRO,1,0.00,0.00,616,tarjeta,client:564fa78f-9961-4aa3-b299-d26ef0f4a26e#3,Helado Clasico Medio Litro,activa,,
