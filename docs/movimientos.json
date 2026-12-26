@@ -7835,5 +7835,57 @@
     "status": "confirmado",
     "total": "45.00",
     "unidades": 1
+  },
+  "d19e70e5-b1c9-438f-b4d3-e1e11a46f895": {
+    "issue": 609,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "db28f40b3d82bd6a1fec897224fd7f91aea161aaea8b6bb40b5c1c7f153f3872",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "d19e70e5-b1c9-438f-b4d3-e1e11a46f895",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-SIN-AZUCAR-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 110
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "110.00",
+    "unidades": 1
+  },
+  "7ef6ab58-d6bd-4e2f-b239-95f3e6a3536f": {
+    "issue": 610,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-26",
+    "hash": "d80cbc5525c92c719b032d536eb2abc9b3810b77e4a8aaad746693f626df02b7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "7ef6ab58-d6bd-4e2f-b239-95f3e6a3536f",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 10,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 10
   }
 }
