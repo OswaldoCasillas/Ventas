@@ -50,7 +50,7 @@ async function catalog(preserve=false){
 function renderCatalog(){
  const base=menu.filter(x=>(!["venta","correccion"].includes($("type").value)||String(x.activo??"1")!=="0")&&(!["produccion","abasto","ajuste"].includes($("type").value)||String(x.control_stock)!=="0"));
  const chips=$("categories");chips.replaceChildren();
- for(const [c,label] of [["","Todos"],...families.filter(f=>base.some(x=>family(x.item)===f[0]))]){const b=button(label,()=>{category=c;subcat="";limit=60;renderCatalog()},c===category?"active":"");b.setAttribute("aria-pressed",String(c===category));chips.append(b)}
+ for(const [c,label] of [["","Todos"],...families.filter(f=>base.some(x=>family(x.item)===f[0]))]){const b=button(label,()=>{category=c;subcat="";$("search").value="";limit=60;renderCatalog()},c===category?"active":"");b.setAttribute("aria-pressed",String(c===category));chips.append(b)}
  const branch=base.filter(x=>!category||family(x.item)===category),types=[...new Set(branch.map(x=>cat(x.item)))].sort((a,b)=>typeName(a).localeCompare(typeName(b),"es"));
  $("subcatLabel").hidden=!category||types.length<2;const select=$("subcat");select.replaceChildren(new Option("Todos los tipos",""));for(const t of types)select.append(new Option(typeName(t),t));if(!types.includes(subcat))subcat="";select.value=subcat;
  const term=normal($("search").value).split(/\s+/).filter(Boolean);
@@ -62,7 +62,7 @@ function renderCatalog(){
  if(!list.length)$("products").append(node("p","Sin coincidencias","hint"));
  $("more").hidden=list.length<=limit;
 }
-$("subcat").onchange=()=>{subcat=$("subcat").value;limit=60;renderCatalog()};
+$("subcat").onchange=()=>{subcat=$("subcat").value;$("search").value="";limit=60;renderCatalog()};
 function add(p){if(["venta","correccion"].includes($("type").value)&&String(p.activo??"1")==="0")return;if($("type").value==="ajuste"){$("sku").value=p.item;saveDraft();$("value").focus();return}
  if($("type").value==="cancelacion")return;
  const price=paymentType()?Number(p.precio):0;
@@ -124,7 +124,7 @@ function renderCart(){
  controls.append(button("−",()=>{if(--x.cantidad===0)cart.splice(i,1);renderCart();saveDraft()}),node("b",x.cantidad),button("+",()=>{x.cantidad++;renderCart();saveDraft()}));line.append(details,controls);box.append(line)});
  $("units").textContent=cart.reduce((s,x)=>s+x.cantidad,0)+" piezas";
  $("total").textContent=paymentType()?money(ticketCents()/100):"—";
- $("barUnits").textContent=$("units").textContent;$("barTotal").textContent=$("total").textContent;$("jumpCart").disabled=!cart.length||busy;$("jumpCart").textContent="Cobrar →";updateProductCounts();updateChange();
+ $("barUnits").textContent=$("units").textContent;$("barTotal").textContent=$("total").textContent;if($("emptyCart"))$("emptyCart").hidden=!cart.length;$("jumpCart").disabled=!cart.length||busy;$("jumpCart").textContent="Cobrar →";updateProductCounts();updateChange();
 }
 function applyPromo(matches,pack,unit,tag){const eligible=cart.filter(x=>matches(x.item));const count=eligible.reduce((n,x)=>n+x.cantidad,0);if(count!==pack){$("message").textContent="La promoción exige exactamente "+pack+" piezas elegibles en el ticket.";return}for(const x of eligible){if(!x.promoTag)x.promoOriginal=x.precio;x.promoTag=tag;x.precio=unit;}renderCart();saveDraft();$("message").textContent="Promoción aplicada a "+pack+" piezas; se descuenta cada sabor individualmente."}
 $("promoWater").onclick=()=>applyPromo(s=>s.startsWith("PALETA-AGUA-")&&!s.includes("PREMIUM")&&!s.includes("CHAMOY")&&!s.includes("FRUTOS-ROJOS"),5,20,"water");
@@ -134,7 +134,8 @@ $("promoMini").onclick=()=>applyPromo(s=>s==="PALETA-MINI-MINI-AGUA",5,6,"mini")
 $("promoMiniCovered").onclick=miniCoveredPromo;
 function setup(){const t=$("type").value;$("promos").hidden=t!=="venta"||$("scope").value!=="normal";$("ticketTitle").textContent=labels[t];$("paymentLabel").hidden=!paymentType();$("refFields").hidden=!["correccion","cancelacion"].includes(t);$("adjustFields").hidden=t!=="ajuste";$("catalog").hidden=t==="cancelacion"||screen==="checkout";$("notesLabel").firstChild.textContent=["ajuste","correccion","cancelacion"].includes(t)?"Motivo obligatorio":"Notas";$("submit").textContent=t==="venta"?"Confirmar cobro":"Enviar movimiento";renderCart();renderCatalog()}
 function resetDraft(){$("receivedCash").value="";draftId=crypto.randomUUID();cart=[];$("notes").value="";$("sku").value="";$("value").value="";$("ref").value="";$("fecha").value=dateToday();renderCart();saveDraft()}
-$("clear").onclick=()=>{if(!cart.length||confirm("¿Vaciar el ticket actual?"))resetDraft()};
+$("clear").onclick=()=>{if(busy)return;if(!cart.length||confirm("¿Vaciar el carrito completo?")){resetDraft();$("search").value="";limit=60;renderCatalog()}};
+if($("emptyCart"))$("emptyCart").onclick=()=>$("clear").click();
 for(const id of ["fecha","payment","notes","ref","sku","mode","value"])$(id).addEventListener("change",saveDraft);
 let lastType,lastScope;
 function changeContext(){if(cart.length&&!confirm("Cambiar de sucursal o movimiento vaciará el ticket. ¿Continuar?")){$("type").value=lastType;$("scope").value=lastScope;return}cart=[];$("sku").value="";$("ref").value="";lastType=$("type").value;lastScope=$("scope").value;subcat="";setup();saveDraft();catalog()}
