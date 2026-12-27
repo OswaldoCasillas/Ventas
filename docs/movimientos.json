@@ -8640,5 +8640,46 @@
     "status": "confirmado",
     "total": "75.00",
     "unidades": 2
+  },
+  "146db360-b231-4b53-b65c-79049af5a99d": {
+    "issue": 631,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "5556b3200d4787484acafc548b92fe8cb969aa41983cca106f58c22034a14ea9",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "146db360-b231-4b53-b65c-79049af5a99d",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-TAMARINDO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-ZAPOTE",
+          "cantidad": 2,
+          "precio": 20
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 5
   }
 }
