@@ -26,4 +26,5 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 bf976f8b-261b-483a-834e-fdab16ae9da2,2026-12-27,PALETA-CREMA-PREMIUM-CAJETA,1,40.0,40.0,636,efectivo,client:bf976f8b-261b-483a-834e-fdab16ae9da2#0,PALETA CREMA PREMIUM Cajeta,activa,,
 ce3ca1b9-7b6d-4a0a-b644-84b783968685,2026-12-27,AGUA-FRESCA-GRANDE,1,35.0,35.0,629,efectivo,client:ce3ca1b9-7b6d-4a0a-b644-84b783968685#0,AGUA FRESCA Grande,activa,,
 ce3ca1b9-7b6d-4a0a-b644-84b783968685,2026-12-27,HELADO-NIEVE-SENCILLO,1,30.0,30.0,629,efectivo,client:ce3ca1b9-7b6d-4a0a-b644-84b783968685#1,Helado Nieve Sencillo,activa,,
+da36c252-0d27-42a2-8cb7-3b02b3fd9716,2026-12-27,HELADO-CLASICO-SENCILLO,1,40.0,40.0,637,tarjeta,client:da36c252-0d27-42a2-8cb7-3b02b3fd9716#0,Helado Clasico Sencillo,activa,,
 dd50bd32-ed20-47df-b56d-56a7e002fc79,2026-12-27,PALETA-CREMA-PREMIUM-PINON,1,40.0,40.0,632,efectivo,client:dd50bd32-ed20-47df-b56d-56a7e002fc79#0,PALETA CREMA PREMIUM Pinon,activa,,
