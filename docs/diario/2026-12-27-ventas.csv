@@ -19,6 +19,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 7a32c93e-2416-43f5-8b54-4e5c718faa9a,2026-12-27,PALETA-CREMA-PAY-DE-LIMON,1,35.0,35.0,633,efectivo,client:7a32c93e-2416-43f5-8b54-4e5c718faa9a#0,PALETA CREMA Pay de Limon,activa,,
 7a32c93e-2416-43f5-8b54-4e5c718faa9a,2026-12-27,PALETA-CREMA-PREMIUM-BAILEYS,2,40.0,80.0,633,efectivo,client:7a32c93e-2416-43f5-8b54-4e5c718faa9a#1,PALETA CREMA PREMIUM Baileys,activa,,
 7a32c93e-2416-43f5-8b54-4e5c718faa9a,2026-12-27,PALETA-CREMA-PREMIUM-FERRERO,1,40.0,40.0,633,efectivo,client:7a32c93e-2416-43f5-8b54-4e5c718faa9a#6,PALETA CREMA PREMIUM Ferrero,activa,,
+7d2ef1f6-2aa0-482c-8390-01a0bd18230e,2026-12-27,HELADO-GOURMET-DOBLE,1,80.0,80.0,635,efectivo,client:7d2ef1f6-2aa0-482c-8390-01a0bd18230e#0,Helado Gourmet Doble,activa,,
 8812d8ad-c925-4aa0-8743-14bc7e3408ae,2026-12-27,PALETA-AGUA-LIMON,1,30.0,30.0,630,efectivo,client:8812d8ad-c925-4aa0-8743-14bc7e3408ae#0,PALETA AGUA Limon,activa,,
 8812d8ad-c925-4aa0-8743-14bc7e3408ae,2026-12-27,PALETA-SIN-AZUCAR-FRESA-CHAMOY,1,45.0,45.0,630,efectivo,client:8812d8ad-c925-4aa0-8743-14bc7e3408ae#1,PALETA SIN AZUCAR Fresa-Chamoy,activa,,
 9ca4fa04-148e-4973-be55-8c27bb2d8436,2026-12-27,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,634,efectivo,client:9ca4fa04-148e-4973-be55-8c27bb2d8436#0,Helado Sin Azucar Sencillo,activa,,
