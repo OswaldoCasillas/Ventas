@@ -331,3 +331,6 @@ c300c165-2a0e-435b-864b-a8351c1a4cf2,2026-12-26,MALTEADA-SIN-AZUCAR,1,85.00,85.0
 71055e35-ac3b-40e3-92f4-44821ba1f4fc,2026-12-27,HELADO-SIN-AZUCAR-SENCILLO,1,50.00,50.00,625,tarjeta,client:71055e35-ac3b-40e3-92f4-44821ba1f4fc#2,Helado Sin Azucar Sencillo,activa,,
 2ec63f6c-5816-41f4-a44b-da51c0b42aa4,2026-12-27,PALETA-CREMA-FRESA,1,35.00,35.00,626,efectivo,client:2ec63f6c-5816-41f4-a44b-da51c0b42aa4#0,Paleta de crema Fresa,activa,,
 2ec63f6c-5816-41f4-a44b-da51c0b42aa4,2026-12-27,PALETA-CREMA-DURAZNOS-CON-CREMA,1,35.00,35.00,626,efectivo,client:2ec63f6c-5816-41f4-a44b-da51c0b42aa4#1,PALETA CREMA Duraznos con Crema,activa,,
+4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,HELADO-SIN-AZUCAR-SENCILLO,1,50.00,50.00,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#0,Helado Sin Azucar Sencillo,activa,,
+4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,PALETA-CREMA-CHICLE,1,35.00,35.00,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#1,PALETA CREMA Chicle,activa,,
+4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,PALETA-CREMA-OREO,1,35.00,35.00,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#2,PALETA CREMA Oreo,activa,,

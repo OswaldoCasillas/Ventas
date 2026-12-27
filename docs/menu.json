@@ -551,7 +551,7 @@
   {
     "item": "PALETA-CREMA-CHICLE",
     "descripcion": "PALETA CREMA Chicle",
-    "stock": 26,
+    "stock": 25,
     "precio": 35.0,
     "product_id": "053D0623",
     "control_stock": "1",
@@ -632,7 +632,7 @@
   {
     "item": "PALETA-CREMA-OREO",
     "descripcion": "PALETA CREMA Oreo",
-    "stock": 31,
+    "stock": 30,
     "precio": 35.0,
     "product_id": "02298874",
     "control_stock": "1",
