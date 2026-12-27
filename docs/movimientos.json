@@ -8474,5 +8474,36 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 3
+  },
+  "2ec63f6c-5816-41f4-a44b-da51c0b42aa4": {
+    "issue": 626,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "e924f8c29789a5bfd6b3bcf9fee482ab254a609e561056592a196a1a475e6636",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "2ec63f6c-5816-41f4-a44b-da51c0b42aa4",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-DURAZNOS-CON-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 2
   }
 }
