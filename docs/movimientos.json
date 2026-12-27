@@ -8867,5 +8867,36 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "c96e126b-5f0e-4206-b8c1-0600b4a5167b": {
+    "issue": 638,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "57da3caefb4a4753e63c2b4aef7947084338b96479560715ce073b0aff21a17b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c96e126b-5f0e-4206-b8c1-0600b4a5167b",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "MALTEADA-GOURMET",
+          "cantidad": 1,
+          "precio": 80
+        },
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 2,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 3
   }
 }
