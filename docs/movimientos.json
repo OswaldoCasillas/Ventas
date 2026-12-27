@@ -8578,5 +8578,36 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 3
+  },
+  "ce3ca1b9-7b6d-4a0a-b644-84b783968685": {
+    "issue": 629,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "c1cbfd8c0ccb1fa27579ae93852e636d7f090c40fa4c0a9dd600173794adcd35",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ce3ca1b9-7b6d-4a0a-b644-84b783968685",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "65.00",
+    "unidades": 2
   }
 }
