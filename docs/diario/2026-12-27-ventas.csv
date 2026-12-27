@@ -1,2 +1,5 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
 457baf0e-2e6b-480d-870b-72c8f0bb09e4,2026-12-27,PALETA-CREMA-PREMIUM-VINO-TINTO-RELLENO,1,40.0,40.0,624,tarjeta,client:457baf0e-2e6b-480d-870b-72c8f0bb09e4#0,PALETA CREMA PREMIUM Vino Tinto,activa,,
+71055e35-ac3b-40e3-92f4-44821ba1f4fc,2026-12-27,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,625,tarjeta,client:71055e35-ac3b-40e3-92f4-44821ba1f4fc#2,Helado Sin Azucar Sencillo,activa,,
+71055e35-ac3b-40e3-92f4-44821ba1f4fc,2026-12-27,PALETA-CREMA-PREMIUM-PINON,1,40.0,40.0,625,tarjeta,client:71055e35-ac3b-40e3-92f4-44821ba1f4fc#0,PALETA CREMA PREMIUM Pinon,activa,,
+71055e35-ac3b-40e3-92f4-44821ba1f4fc,2026-12-27,PALETA-MINI-MINI-CREMA,1,10.0,10.0,625,tarjeta,client:71055e35-ac3b-40e3-92f4-44821ba1f4fc#1,PALETA MINI Mini Crema,activa,,
