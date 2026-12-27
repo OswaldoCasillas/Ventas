@@ -8281,5 +8281,136 @@
     "status": "confirmado",
     "total": "255.00",
     "unidades": 4
+  },
+  "9ec08237-6d22-405d-b1f0-1be73bba03eb": {
+    "issue": 623,
+    "type": "venta",
+    "scope": "mercado",
+    "fecha": "2026-12-26",
+    "hash": "35fc2198aba67bacc9e3b2c5fbe2b755dbdf5bd340e750720c4217f345b1d4a4",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "9ec08237-6d22-405d-b1f0-1be73bba03eb",
+      "type": "venta",
+      "scope": "mercado",
+      "fecha": "2026-12-26",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-ALGODON",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-ARROZ",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-CAPUCHINO",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-CHONGOS",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-COCO",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-FERRERO",
+          "cantidad": 3,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 2,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-MAMEY",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-MARACUYA",
+          "cantidad": 3,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-MENTA-CHOCOLATE",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-NUEZ",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PAY-DE-LIMON",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-AGUA-ZAPOTE",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 7,
+          "precio": 10
+        },
+        {
+          "item": "PALETAS-PERRO",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "1220.00",
+    "unidades": 39
   }
 }
