@@ -641,7 +641,7 @@
   {
     "item": "PALETA-CREMA-PAY-DE-LIMON",
     "descripcion": "PALETA CREMA Pay de Limon",
-    "stock": 27,
+    "stock": 26,
     "precio": 35.0,
     "product_id": "7B72DC7E",
     "control_stock": "1",
@@ -650,7 +650,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-BAILEYS",
     "descripcion": "PALETA CREMA PREMIUM Baileys",
-    "stock": 41,
+    "stock": 39,
     "precio": 40.0,
     "product_id": "71F27465",
     "control_stock": "1",
@@ -677,7 +677,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-FERRERO",
     "descripcion": "PALETA CREMA PREMIUM Ferrero",
-    "stock": 29,
+    "stock": 28,
     "precio": 40.0,
     "product_id": "516E1BCF",
     "control_stock": "1",

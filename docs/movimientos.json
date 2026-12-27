@@ -8707,5 +8707,61 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "7a32c93e-2416-43f5-8b54-4e5c718faa9a": {
+    "issue": 633,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "6cd7da50af43427250faf77cf16ba2316012c82f53fcf4ea578663fb35da7c30",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "7a32c93e-2416-43f5-8b54-4e5c718faa9a",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PAY-DE-LIMON",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-BAILEYS",
+          "cantidad": 2,
+          "precio": 40
+        },
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 2,
+          "precio": 45
+        },
+        {
+          "item": "MALTEADA-CLASICA",
+          "cantidad": 1,
+          "precio": 75
+        },
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-SIN-AZUCAR-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 110
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-FERRERO",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "460.00",
+    "unidades": 9
   }
 }
