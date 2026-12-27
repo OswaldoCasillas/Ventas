@@ -8609,5 +8609,36 @@
     "status": "confirmado",
     "total": "65.00",
     "unidades": 2
+  },
+  "8812d8ad-c925-4aa0-8743-14bc7e3408ae": {
+    "issue": 630,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "cc536d36ccc8595cccab2725db34aa36af0faa8ff411c2e2f11c4e27ffd534c3",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "8812d8ad-c925-4aa0-8743-14bc7e3408ae",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
+          "cantidad": 1,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 2
   }
 }

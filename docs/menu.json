@@ -326,7 +326,7 @@
   {
     "item": "PALETA-AGUA-LIMON",
     "descripcion": "PALETA AGUA Limon",
-    "stock": 21,
+    "stock": 20,
     "precio": 30.0,
     "product_id": "FFFB8948",
     "control_stock": "1",
@@ -947,7 +947,7 @@
   {
     "item": "PALETA-SIN-AZUCAR-FRESA-CHAMOY",
     "descripcion": "PALETA SIN AZUCAR Fresa-Chamoy",
-    "stock": 46,
+    "stock": 45,
     "precio": 45.0,
     "product_id": "498B2E60",
     "control_stock": "1",

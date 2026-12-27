@@ -8,5 +8,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,HELADO-SIN-AZUCAR-SENCILLO,1,50.0,50.0,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#0,Helado Sin Azucar Sencillo,activa,,
 4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,PALETA-CREMA-CHICLE,1,35.0,35.0,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#1,PALETA CREMA Chicle,activa,,
 4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500,2026-12-27,PALETA-CREMA-OREO,1,35.0,35.0,627,tarjeta,client:4738cc14-0bb2-4dc0-a9a3-da9dc5cb8500#2,PALETA CREMA Oreo,activa,,
+8812d8ad-c925-4aa0-8743-14bc7e3408ae,2026-12-27,PALETA-AGUA-LIMON,1,30.0,30.0,630,efectivo,client:8812d8ad-c925-4aa0-8743-14bc7e3408ae#0,PALETA AGUA Limon,activa,,
+8812d8ad-c925-4aa0-8743-14bc7e3408ae,2026-12-27,PALETA-SIN-AZUCAR-FRESA-CHAMOY,1,45.0,45.0,630,efectivo,client:8812d8ad-c925-4aa0-8743-14bc7e3408ae#1,PALETA SIN AZUCAR Fresa-Chamoy,activa,,
 ce3ca1b9-7b6d-4a0a-b644-84b783968685,2026-12-27,AGUA-FRESCA-GRANDE,1,35.0,35.0,629,efectivo,client:ce3ca1b9-7b6d-4a0a-b644-84b783968685#0,AGUA FRESCA Grande,activa,,
 ce3ca1b9-7b6d-4a0a-b644-84b783968685,2026-12-27,HELADO-NIEVE-SENCILLO,1,30.0,30.0,629,efectivo,client:ce3ca1b9-7b6d-4a0a-b644-84b783968685#1,Helado Nieve Sencillo,activa,,
