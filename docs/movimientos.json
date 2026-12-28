@@ -9392,5 +9392,31 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 5
+  },
+  "acef1ddd-f69b-4987-9bfd-614de287e099": {
+    "issue": 653,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "bfbfe97ca2209a6e51a31cfe5f382c4f86ea2daed2e400920cc40a77e053d377",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "acef1ddd-f69b-4987-9bfd-614de287e099",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-COCO",
+          "cantidad": 2,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "70.00",
+    "unidades": 2
   }
 }
