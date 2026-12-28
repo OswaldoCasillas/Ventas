@@ -1,4 +1,6 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+24c9fdba-4677-4955-a87d-c82de8ad5079,2026-12-28,HELADO-GOURMET-SENCILLO,1,45.0,45.0,650,tarjeta,client:24c9fdba-4677-4955-a87d-c82de8ad5079#1,Helado Gourmet Sencillo,activa,,
+24c9fdba-4677-4955-a87d-c82de8ad5079,2026-12-28,PALETA-AGUA-LIMON,1,30.0,30.0,650,tarjeta,client:24c9fdba-4677-4955-a87d-c82de8ad5079#0,PALETA AGUA Limon,activa,,
 631829c5-17c7-4f1d-b4c8-2bb1952ade45,2026-12-28,PALETA-MINI-MINI-AGUA,1,7.0,7.0,644,efectivo,client:631829c5-17c7-4f1d-b4c8-2bb1952ade45#0,PALETA MINI Mini Agua,activa,,
 631829c5-17c7-4f1d-b4c8-2bb1952ade45,2026-12-28,PALETA-MINI-MINI-AGUA,5,6.0,30.0,644,efectivo,client:631829c5-17c7-4f1d-b4c8-2bb1952ade45#1,PALETA MINI Mini Agua,activa,,
 631829c5-17c7-4f1d-b4c8-2bb1952ade45,2026-12-28,PALETA-MINI-MINI-CREMA,2,10.0,20.0,644,efectivo,client:631829c5-17c7-4f1d-b4c8-2bb1952ade45#2,PALETA MINI Mini Crema,activa,,

@@ -9284,5 +9284,36 @@
     "status": "confirmado",
     "total": "130.00",
     "unidades": 4
+  },
+  "24c9fdba-4677-4955-a87d-c82de8ad5079": {
+    "issue": 650,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "4fc6748e2191d3624466eadfcb7bb28c44e18da9e5c12f622fede72281fd90c7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "24c9fdba-4677-4955-a87d-c82de8ad5079",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 1,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "75.00",
+    "unidades": 2
   }
 }
