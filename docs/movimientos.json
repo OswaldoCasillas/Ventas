@@ -9212,5 +9212,77 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "93683220-375c-4d89-9052-b9b0632657c0": {
+    "issue": 648,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "1ccfee8f6997a045c62a07905f2626ef47396c0190919a85534293ff75680153",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "93683220-375c-4d89-9052-b9b0632657c0",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "65.00",
+    "unidades": 2
+  },
+  "6cecbe5f-f361-417b-b00f-a2f2eeb538fa": {
+    "issue": 649,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "2c2373cfe25dac5416067ca19218562b631cd18f58a0c0c46760f6613ef42993",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "6cecbe5f-f361-417b-b00f-a2f2eeb538fa",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-ARROZ",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "HELADO-NIEVE-SENCILLO",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "130.00",
+    "unidades": 4
   }
 }
