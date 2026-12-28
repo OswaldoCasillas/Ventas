@@ -9016,5 +9016,28 @@
     "status": "confirmado",
     "total": "180.00",
     "unidades": 7
+  },
+  "643adad9-66d0-469f-92bf-d6a65eff17a8": {
+    "issue": 642,
+    "type": "ajuste",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "a44c0409d376afc49a9caa952cad2c69b2a5b8353df8d1f3485afbedf63037e6",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "643adad9-66d0-469f-92bf-d6a65eff17a8",
+      "type": "ajuste",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-AGUA-LIMON",
+      "modo": "delta",
+      "valor": 40
+    },
+    "status": "confirmado",
+    "stock": "60",
+    "sku": "PALETA-AGUA-LIMON",
+    "antes": 20,
+    "despues": 60
   }
 }
