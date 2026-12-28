@@ -1,0 +1,6 @@
+txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+fab08836-4cce-4daa-a37c-9317d577855d,2026-12-28,PALETA-AGUA-GUANABANA,1,20.0,20.0,643,efectivo,client:fab08836-4cce-4daa-a37c-9317d577855d#0,PALETA AGUA Guanabana,activa,,
+fab08836-4cce-4daa-a37c-9317d577855d,2026-12-28,PALETA-AGUA-MANDARINA,1,20.0,20.0,643,efectivo,client:fab08836-4cce-4daa-a37c-9317d577855d#1,PALETA AGUA Mandarina,activa,,
+fab08836-4cce-4daa-a37c-9317d577855d,2026-12-28,PALETA-AGUA-MELON,1,20.0,20.0,643,efectivo,client:fab08836-4cce-4daa-a37c-9317d577855d#2,PALETA AGUA Melon,activa,,
+fab08836-4cce-4daa-a37c-9317d577855d,2026-12-28,PALETA-AGUA-PINA,1,20.0,20.0,643,efectivo,client:fab08836-4cce-4daa-a37c-9317d577855d#3,PALETA AGUA Pina,activa,,
+fab08836-4cce-4daa-a37c-9317d577855d,2026-12-28,PALETA-AGUA-ZAPOTE,1,20.0,20.0,643,efectivo,client:fab08836-4cce-4daa-a37c-9317d577855d#4,PALETA AGUA Zapote,activa,,

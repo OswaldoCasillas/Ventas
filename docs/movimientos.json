@@ -9039,5 +9039,51 @@
     "sku": "PALETA-AGUA-LIMON",
     "antes": 20,
     "despues": 60
+  },
+  "fab08836-4cce-4daa-a37c-9317d577855d": {
+    "issue": 643,
+    "type": "venta",
+    "scope": "mercado",
+    "fecha": "2026-12-28",
+    "hash": "9a42f82c6f7efc56a491229e45fd05247754f560e270e7541b776fa06b19288f",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "fab08836-4cce-4daa-a37c-9317d577855d",
+      "type": "venta",
+      "scope": "mercado",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GUANABANA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-ZAPOTE",
+          "cantidad": 1,
+          "precio": 20
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 5
   }
 }
