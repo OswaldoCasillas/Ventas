@@ -9418,5 +9418,41 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 2
+  },
+  "c69e0d40-dbc1-4842-aca7-69fb82a19f3d": {
+    "issue": 654,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "00dc3ed8f032e66f5b5cb3bb3f1f97d3e73f54a916bb0b3df18905a062481b6f",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c69e0d40-dbc1-4842-aca7-69fb82a19f3d",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "BOTANA-DORILOCOS",
+          "cantidad": 1,
+          "precio": 55
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 3,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 2,
+          "precio": 7
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "99.00",
+    "unidades": 6
   }
 }
