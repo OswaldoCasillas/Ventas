@@ -9,8 +9,15 @@
 <link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
 <link rel="stylesheet" href="pos-v3.css?v=2">
-<script src="pos-v3.js?v=20261226-cart" defer></script>
+<script src="pos-v3.js?v=20261228-ios12" defer></script>
 <style>
+dialog:not([open]){display:none!important}
+.dialog-shade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;background:rgba(23,62,88,.5)}
+dialog[role=dialog][open]{display:block;position:fixed;top:5vh;left:0;right:0;margin:auto;z-index:9999;background:white;width:92vw;max-width:520px;max-height:90vh;overflow:auto;-webkit-overflow-scrolling:touch}
+@supports not (width:min(1px,2px)){
+ #ticket label,#ticket input,#ticket select,#ticket .fields,#ticket .cash-box,#ticket .line>div{min-width:0}
+ main[data-screen=checkout] #ticket>.fields,main[data-screen=checkout] #ticket>#cashBox{order:2}
+}
 #promos.promo-panel{display:block;margin:14px 0;padding:14px;border:2px solid #16806b;border-radius:15px;background:#eef9f2;color:#145549}
 #promos.promo-panel[hidden],#promos [hidden]{display:none!important}
 #promos h3{font-size:17px;margin:0 0 6px}#promos p{margin:8px 0;font-size:14px}
@@ -43,7 +50,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  function restore(row){row.precio=row.promoOriginal;delete row.promoOriginal;delete row.promoTag}
  // Keep complete packs only even when quantity or price is edited; other packs stay intact.
  restoreInvalidPromos=()=>{for(const p of promos){const rows=cart.filter(x=>x.promoTag===p.tag),remainder=qty(rows)%p.pack;if(remainder){changePieces(rows.slice().reverse(),remainder,restore);$('message').textContent='Se ajustó la promoción a los paquetes completos restantes.'}}};
- const miniReady=()=>enabled()&&menu.some(p=>p.item===creamMiniSku&&String(p.activo??'1')!=='0')&&availableExtras().some(p=>p.item===chocolateCoverageSku)?qty(cart.filter(x=>x.item===creamMiniSku&&x.promoTag!=='miniCovered'&&(!x.extra||x.extra.item===chocolateCoverageSku))):0;
+ const miniReady=()=>enabled()&&menu.some(p=>p.item===creamMiniSku&&String(p.activo)!=='0')&&availableExtras().some(p=>p.item===chocolateCoverageSku)?qty(cart.filter(x=>x.item===creamMiniSku&&x.promoTag!=='miniCovered'&&(!x.extra||x.extra.item===chocolateCoverageSku))):0;
  const miniApplied=()=>qty(cart.filter(x=>x.promoTag==='miniCovered'));
  for(const p of promos){const b=$(p.id);p.remove=button('',()=>{if(!eligibleSale(p)||!applied(p))return;changePieces(cart.filter(x=>x.promoTag===p.tag).reverse(),p.pack,restore);renderCart();saveDraft()},'applied');b.after(p.remove);b.onclick=()=>{if(!available(p))return;changePieces(unpriced(p),p.pack,x=>{x.promoOriginal=x.precio;x.promoTag=p.tag;x.precio=p.unit});renderCart();saveDraft();$('message').textContent='Promoción aplicada a '+p.pack+' piezas.'}}
  const miniRemove=button('',()=>{if(!enabled()||!miniApplied())return;changePieces(cart.filter(x=>x.promoTag==='miniCovered').reverse(),1,clearMiniCovered);renderCart();saveDraft()},'applied');$('promoMiniCovered').after(miniRemove);
@@ -55,7 +62,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  renderCart();
 });
 </script>
-<script>document.addEventListener("DOMContentLoaded",()=>{const quick=node("div",null,"chips");quick.id="quickExtras";$("cart").after(quick);const prior=renderCart;renderCart=()=>{prior();quick.replaceChildren();if(!paymentType()||!cart.length){quick.hidden=true;return}for(const sku of ["EXTRA-CONO","EXTRA-CHAMOY"]){const p=menu.find(x=>x.item===sku&&String(x.activo??"1")!=="0");if(p)quick.append(button("+ "+displayName(p)+" · "+money(Number(p.precio)),()=>add(p),"subtle"))}quick.hidden=!quick.childElementCount};renderCart()});</script><style>
+<script>document.addEventListener("DOMContentLoaded",()=>{const quick=node("div",null,"chips");quick.id="quickExtras";$("cart").after(quick);const prior=renderCart;renderCart=()=>{prior();quick.replaceChildren();if(!paymentType()||!cart.length){quick.hidden=true;return}for(const sku of ["EXTRA-CONO","EXTRA-CHAMOY"]){const p=menu.find(x=>x.item===sku&&String(x.activo)!=="0");if(p)quick.append(button("+ "+displayName(p)+" · "+money(Number(p.precio)),()=>add(p),"subtle"))}quick.hidden=!quick.childElementCount};renderCart()});</script><style>
 main[data-screen=checkout] #sale>a[href="cierre_mercado.html"]{display:none!important}
 main[data-screen=checkout] #ticket{display:flex;flex-direction:column;gap:12px;padding:14px;min-width:0}
 #ticket .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -102,7 +109,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(!price)return
    line.classList.add('compact')
    const edit=node('details',null,'options')
-   const canExtra=extra?.querySelector('select')
+   const canExtra=extra && extra.querySelector('select')
    const title=item.extra?(item.extra.descripcion||item.extra.item)+' · Editar':canExtra?'Editar precio o agregar extra':'Editar precio'
    edit.append(node('summary',title),price)
    if(extra)edit.append(extra)
@@ -166,3 +173,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
