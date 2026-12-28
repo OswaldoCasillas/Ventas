@@ -8965,5 +8965,56 @@
     "status": "confirmado",
     "total": "40.00",
     "unidades": 1
+  },
+  "5d6befec-dcbb-4699-8b13-8cb39cd6c4f5": {
+    "issue": 641,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-27",
+    "hash": "c92ccc229384b83572181f85d75a6e14c7f56974b0be99ad1d47ba41bd081024",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5d6befec-dcbb-4699-8b13-8cb39cd6c4f5",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-27",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-AGUA-FRESA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 2,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-PINON",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-CAJETA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "180.00",
+    "unidades": 7
   }
 }
