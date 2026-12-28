@@ -1,7 +1,47 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><script>// Compatibilidad local para Safari 12. Sin red ni almacenamiento.
+function ncValue(value, fallback){return value==null?fallback:value}
+function ncEntries(entries){
+ var result={};
+ for(const pair of entries)Object.defineProperty(result,pair[0],{value:pair[1],enumerable:true,writable:true,configurable:true});
+ return result;
+}
+function ncToday(){
+ var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).match(/[0-9]+/g);
+ return [parts[2],parts[0].padStart(2,'0'),parts[1].padStart(2,'0')].join('-');
+}
+function ncID(){
+ if(crypto.randomUUID)return crypto.randomUUID();
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;
+ bytes[8]=(bytes[8]&63)|128;
+ return Array.from(bytes,(v,i)=>([4,6,8,10].includes(i)?'-':'')+('0'+v.toString(16)).slice(-2)).join('');
+}
+function ncRead(file){
+ if(file.text)return file.text();
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onload=function(){resolve(reader.result)};
+  reader.onerror=function(){reject(reader.error)};
+  reader.readAsText(file);
+ });
+}
+function ncClone(data){return window.structuredClone?window.structuredClone(data):JSON.parse(JSON.stringify(data))}
+if(!Element.prototype.replaceChildren)Object.defineProperty(Element.prototype,'replaceChildren',{configurable:true,writable:true,value:function(...children){this.textContent='';this.append(...children)}});
+document.addEventListener('DOMContentLoaded',function(){
+ var el=document.getElementById('auth');
+ if(!el||el.showModal||el.tagName!=='DIALOG')return;
+ var shade=document.createElement('div');
+ shade.style.cssText='position:fixed;top:0;bottom:0;left:0;right:0;background:rgba(23,62,88,.5);z-index:9998';
+ el.style.cssText='display:none;position:fixed;top:8vh;left:0;right:0;z-index:9999;width:88vw;max-width:420px;max-height:80vh;overflow:auto;margin:auto;background:white';
+ el.setAttribute('role','dialog');
+ el.showModal=function(){document.body.append(shade);el.style.display='block';el.open=true;el.querySelector('input').focus()};
+ el.close=function(){el.style.display='none';el.open=false;shade.remove()};
+ el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();el.close()});
+});
+</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Ventas del día</title>
   <script src="config.js"></script>
@@ -65,7 +105,7 @@ function parseCSV(text){ const rows=[]; let row=[]; let cur=''; let q=false;
   if(cur.length || row.length){ row.push(cur); rows.push(row); }
   if(!rows.length) return [];
   const headers=rows[0].map(h=>String(h||'').trim());
-  return rows.slice(1).map(r=>{ const o={}; headers.forEach((h,idx)=>o[h]=(r[idx]??'').trim()); return o; });
+  return rows.slice(1).map(r=>{ const o={}; headers.forEach((h,idx)=>o[h]=(ncValue(r[idx],'')).trim()); return o; });
 }
 function normalizeSales(rows){ return rows.filter(r => (r.status || 'activa') === 'activa' || !r.status).map(r => ({
   txn_id:r.txn_id||'', fecha:r.fecha||'', item:r.item||'', cantidad:Number(r.cantidad||0), precio_unit:Number(r.precio_unit||0), importe:Number(r.importe||0), issue:r.issue||'', metodo_pago:r.metodo_pago||'efectivo', descripcion:r.descripcion||r.item||'', notas:r.notas||''
@@ -125,4 +165,5 @@ document.getElementById('reportePaletas').addEventListener('click', async ()=>{
 </script>
 </body>
 </html>
+
 

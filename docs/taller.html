@@ -1,5 +1,45 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="es"><meta charset="utf-8"><script>// Compatibilidad local para Safari 12. Sin red ni almacenamiento.
+function ncValue(value, fallback){return value==null?fallback:value}
+function ncEntries(entries){
+ var result={};
+ for(const pair of entries)Object.defineProperty(result,pair[0],{value:pair[1],enumerable:true,writable:true,configurable:true});
+ return result;
+}
+function ncToday(){
+ var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).match(/[0-9]+/g);
+ return [parts[2],parts[0].padStart(2,'0'),parts[1].padStart(2,'0')].join('-');
+}
+function ncID(){
+ if(crypto.randomUUID)return crypto.randomUUID();
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;
+ bytes[8]=(bytes[8]&63)|128;
+ return Array.from(bytes,(v,i)=>([4,6,8,10].includes(i)?'-':'')+('0'+v.toString(16)).slice(-2)).join('');
+}
+function ncRead(file){
+ if(file.text)return file.text();
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onload=function(){resolve(reader.result)};
+  reader.onerror=function(){reject(reader.error)};
+  reader.readAsText(file);
+ });
+}
+function ncClone(data){return window.structuredClone?window.structuredClone(data):JSON.parse(JSON.stringify(data))}
+if(!Element.prototype.replaceChildren)Object.defineProperty(Element.prototype,'replaceChildren',{configurable:true,writable:true,value:function(...children){this.textContent='';this.append(...children)}});
+document.addEventListener('DOMContentLoaded',function(){
+ var el=document.getElementById('auth');
+ if(!el||el.showModal||el.tagName!=='DIALOG')return;
+ var shade=document.createElement('div');
+ shade.style.cssText='position:fixed;top:0;bottom:0;left:0;right:0;background:rgba(23,62,88,.5);z-index:9998';
+ el.style.cssText='display:none;position:fixed;top:8vh;left:0;right:0;z-index:9999;width:88vw;max-width:420px;max-height:80vh;overflow:auto;margin:auto;background:white';
+ el.setAttribute('role','dialog');
+ el.showModal=function(){document.body.append(shade);el.style.display='block';el.open=true;el.querySelector('input').focus()};
+ el.close=function(){el.style.display='none';el.open=false;shade.remove()};
+ el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();el.close()});
+});
+</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NiceCream · Taller</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#17394b;font:16px/1.45 system-ui}header{background:#173e58;color:white}header div,main{max-width:780px;margin:auto;padding:16px}header div,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:inherit;text-decoration:none}header b{font-size:23px;letter-spacing:-1px}button,input,select,textarea{font:inherit;color:inherit;border-radius:13px;border:1px solid #cddbd7;padding:12px;min-height:46px;background:white}button{cursor:pointer;font-weight:650;border:0;background:#e5eeea}button:active{transform:scale(.98)}button:disabled{opacity:.5}input,select,textarea{width:100%;margin:5px 0 13px}textarea{min-height:130px;resize:vertical}label{font-weight:600}label input,label textarea{font-weight:400}nav{display:flex;gap:6px;overflow:auto;padding:4px 0 10px}nav button{font-size:14px;white-space:nowrap;padding:10px}.on,form button[type=submit]{background:#126957;color:white}form button[type=submit]{width:100%}h1,h2,h3{line-height:1.15;letter-spacing:-.5px}h1{font-size:27px}small,p{color:#506973}small{display:block}article,form,details{background:white;padding:18px;border:1px solid #dce4de;border-radius:20px;margin:12px 0;overflow-wrap:anywhere}article h2,form h2{margin-top:0}li{padding:10px 0;border-bottom:1px solid #edf0e8}ol,ul{padding-left:23px}li::marker{color:#137364;font-weight:bold}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,45%),1fr));gap:10px}.flavor{display:grid;gap:20px;text-align:left;align-content:space-between;padding:17px;line-height:1.25;border-radius:18px;background:color-mix(in srgb,var(--c) 15%,white)}.row{width:100%;text-align:left;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;border:1px solid #dde6df}.row span{overflow-wrap:anywhere}.row strong{font-size:15px;text-align:right;color:#106653}.row small{font-weight:400}#msg{background:#fff0c9;border-radius:13px;padding:12px;position:sticky;top:4px;z-index:2}#msg:empty,[hidden]{display:none!important}summary{cursor:pointer;font-weight:650}#lock{color:#fff;background:#ffffff21}footer{margin:28px 0;color:#52676a}#login{max-width:460px;margin:7vh auto}header a{font-size:14px}
@@ -9,7 +49,7 @@
 <script>
 const app=document.querySelector('#app'),msg=document.querySelector('#msg'),lock=document.querySelector('#lock');
 const store='nc.taller.v1', encoder=new TextEncoder();
-const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const esc=x=>String(ncValue(x,'')).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;');
 const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const fmt=n=>n==null?'Sin precio':n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:5});
 const colors='c62850 91bf36 ffa219 f07c85 96bfa4 e9a31e 9b5133 f3c332 58372c ed5163 da3044 80ae38 82549f aa4827 991e54 b62834'.split(' ');
@@ -34,7 +74,7 @@ async function addBatch(data,base){
  data.batch261226v2=true;return true;
 }
 function productArt(r){
- const kind=s=>norm(s||'').match(/\b(malteada|batido|milkshake|postre|pastel|pay|helado|nieve|paleta|mini)s?\b/)?.[1]
+ const kind=s=>(norm(s||'').match(/\b(malteada|batido|milkshake|postre|pastel|pay|helado|nieve|paleta|mini)s?\b/)||[])[1]
  const type=kind(r.group)||kind(r.name)||'paleta'
  let shape
  if(/malteada|batido|milkshake/.test(type))shape='<path d="M36 30L46 5h10" stroke="#e55269" stroke-width="5"/><path d="M13 26Q10 19 20 17Q19 10 29 11Q35 4 40 13Q52 13 51 26Z" fill="#fffaf1"/><path d="M12 25H52L46 62H18Z" fill="currentColor"/><path d="M17 34H47L45 49H19Z" fill="#fff" opacity=".8"/><path d="M21 30l3 26" stroke="#fff" opacity=".55"/><circle cx="25" cy="11" r="6" fill="#cc3650"/>'
@@ -58,7 +98,7 @@ function login(){
     return await res.json();
    }
    if(!old&&!file)seed=await loadBook();
-   const input=file?(await file.text()).trim():old;
+   const input=file?(await ncRead(file)).trim():old;
    const bytes=Uint8Array.from(atob(input||""),c=>c.charCodeAt(0));
    const base=await crypto.subtle.importKey('raw',encoder.encode(f.pw.value),'PBKDF2',false,['deriveKey']);
    const s=seed?crypto.getRandomValues(new Uint8Array(16)):bytes.slice(0,16);
@@ -75,10 +115,10 @@ function login(){
       }
       data.bookVersion=2;merged=true;
      }
-    }catch{}
+    }catch(ignored){}
    }
    let failed=false;
-   try{if(await addBatch(data,base))merged=true}catch{failed=true}
+   try{if(await addBatch(data,base))merged=true}catch(ignored){failed=true}
    if(old&&file&&old!==input&&!confirm('¿Reemplazar los datos de este navegador con el respaldo?'))return;
    if(localStorage.getItem(store)!==old)throw Error();
    if(file)localStorage.setItem(store,input);
@@ -125,7 +165,7 @@ function family(r){
   const index=extra.findIndex(rule=>rule.test(value))
   if(index>=0)return families[index+6]
  }
- return /^(fresas?|mangos?|limones?|limon|pina|melon|sandia|kiwi|mamey|maracuya|guayaba|guanabana|durazno|mandarina|naranja|platano|uva|zapote|frambuesa|zarzamora|papaya|aguacate|tuna|arandano|coco)( fresc[ao]| natural| verde| amarillo| sin semilla)?$/.test(name)?families[1]:families.at(-1)
+ return /^(fresas?|mangos?|limones?|limon|pina|melon|sandia|kiwi|mamey|maracuya|guayaba|guanabana|durazno|mandarina|naranja|platano|uva|zapote|frambuesa|zarzamora|papaya|aguacate|tuna|arandano|coco)( fresc[ao]| natural| verde| amarillo| sin semilla)?$/.test(name)?families[1]:families[families.length-1]
 }
 function ordered(items){
  return items.map((r,i)=>({r,i,f:family(r)})).sort((a,b)=>families.indexOf(a.f)-families.indexOf(b.f)||a.r.name.localeCompare(b.r.name,'es',{sensitivity:'base',numeric:true}))
@@ -183,7 +223,7 @@ function suggest(line){
  name=({'goma xantana':'xantana','azucar refinada':'azucar blanca','agua':'agua purificada'})[name]||name
  const unit=/^g|^k/.test(u)?'g':/^p/.test(u)?'pza':'ml'
  const item=db.items.find(x=>norm(x.name)===name&&(x.unit===unit||(name==='agua purificada'&&unit==='g'&&x.unit==='ml')))
- return {name:item?.name,qty:Number(q.replaceAll(',',''))*(/^[kl]/.test(u)?1000:1),unit}
+ return {name:(item||{}).name,qty:Number(q.split(',').join(''))*(/^[kl]/.test(u)?1000:1),unit}
 }
 function totals(lines,n,extra){
  let sum=0,missing=0,used=0
@@ -202,13 +242,13 @@ function overhead(values,pieces,share){
  return {sum,unit:sum===0?0:pieces>0&&share>0&&share<=100?sum*share/100/pieces:null}
 }
 function costs(i){
- const r=db.recipes[i],c=r.costing||{},yieldGuess=r.yield.match(/(?:aproximadamente\s+|rinde:?\s+)(\d+)\s+paletas/i)?.[1]||''
+ const r=db.recipes[i],c=r.costing||{},yieldGuess=(r.yield.match(/(?:aproximadamente\s+|rinde:?\s+)(\d+)\s+paletas/i)||[])[1]||''
  const labels=[...r.ingredients,'Palito de paleta','Bolsa de paleta']
  const monthly=db.monthlyCosts||{}
- const section='<details class="batch"><summary>Gastos mensuales · renta, luz y más</summary><p>Se usan en todas las recetas de paletas de este navegador. Captura el mes completo en pesos y evita repetir gastos del lote.</p>'+monthlyLabels.map((label,j)=>field(label,'expense'+j,monthly.values?.[j]||'',true,false)).join('')+field('Porcentaje de gastos atribuible a paletas (1 a 100)','share',monthly.share||'',true,false)+field('Paletas vendibles de todas las recetas al mes','volume',monthly.pieces||'',true,false)+'<p id="monthlySummary"></p></details>'
+ const section='<details class="batch"><summary>Gastos mensuales · renta, luz y más</summary><p>Se usan en todas las recetas de paletas de este navegador. Captura el mes completo en pesos y evita repetir gastos del lote.</p>'+monthlyLabels.map((label,j)=>field(label,'expense'+j,(monthly.values||[])[j]||'',true,false)).join('')+field('Porcentaje de gastos atribuible a paletas (1 a 100)','share',monthly.share||'',true,false)+field('Paletas vendibles de todas las recetas al mes','volume',monthly.pieces||'',true,false)+'<p id="monthlySummary"></p></details>'
  const choices=families.map(label=>'<optgroup label="'+esc(label)+'">'+ordered(db.items).filter(e=>e.f===label).map(({r:x,i:j})=>'<option value="'+j+'">'+esc(x.name)+' · '+esc(x.unit)+'</option>').join('')+'</optgroup>').join('')
  scrollTo(0,0)
- app.innerHTML='<button onclick="recipe('+i+')">← Receta</button><h1>Costo por paleta</h1><b>'+esc(r.name)+'</b><p>'+esc(r.yield)+'</p><form id="calc">'+field('Paletas vendibles del lote','pieces',c.n||yieldGuess,true)+section+field('Otros costos exclusivos del lote (MXN)','extra',c.extra??0,true)+'<p>Revisa cantidades y unidades sugeridas. Usa precio de Insumos o captura el costo de toda la cantidad usada. Para agua se estima 1 g = 1 ml.</p><section id="rows"></section><button type="button" id="more">＋ Otro ingrediente</button><p>Los importes manuales se guardan solo en esta receta. El cálculo no descuenta inventario.</p><button type="submit">Guardar cálculo</button></form><article id="result" role="status" style="position:sticky;bottom:0;border-top:3px solid teal"></article>'
+ app.innerHTML='<button onclick="recipe('+i+')">← Receta</button><h1>Costo por paleta</h1><b>'+esc(r.name)+'</b><p>'+esc(r.yield)+'</p><form id="calc">'+field('Paletas vendibles del lote','pieces',c.n||yieldGuess,true)+section+field('Otros costos exclusivos del lote (MXN)','extra',ncValue(c.extra,0),true)+'<p>Revisa cantidades y unidades sugeridas. Usa precio de Insumos o captura el costo de toda la cantidad usada. Para agua se estima 1 g = 1 ml.</p><section id="rows"></section><button type="button" id="more">＋ Otro ingrediente</button><p>Los importes manuales se guardan solo en esta receta. El cálculo no descuenta inventario.</p><button type="submit">Guardar cálculo</button></form><article id="result" role="status" style="position:sticky;bottom:0;border-top:3px solid teal"></article>'
  const f=app.querySelector('form'),rows=f.querySelector('#rows'),result=app.querySelector('#result')
  function add(label,j,prev={}){
   const pack=j>=r.ingredients.length&&j<r.ingredients.length+2
@@ -216,9 +256,9 @@ function costs(i){
   a.innerHTML='<b>'+esc(label)+'</b><select aria-label="Insumo"><option value="">Seleccionar insumo</option>'+choices+'<option value="manual">Importe manual del lote</option><option value="skip">Excluir del cálculo</option></select><label class="amount">Cantidad<input type="number" min="0" step="any" inputmode="decimal"></label><small></small>'
   rows.append(a)
   const sel=a.querySelector('select'),inp=a.querySelector('input')
-  let idx=db.items.findIndex(x=>x.name===(prev.name??s.name))
+  let idx=db.items.findIndex(x=>x.name===(ncValue(prev.name,s.name)))
   sel.value=prev.mode|| (idx<0?'':String(idx))
-  inp.value=prev.qty??s.qty??''
+  inp.value=ncValue(prev.qty,ncValue(s.qty,''))
   sel.onchange=()=>{inp.value='';refresh()}
   a.read=()=>{
    let mode=sel.value,x=mode===''?null:db.items[mode],skip=mode==='skip',manual=mode==='manual'
@@ -227,10 +267,10 @@ function costs(i){
    let cost=manual?q:x&&q>0?x.price*q:null
    const note=skip?'Excluido':manual?'Importe MXN':!x?'Falta vincular'+(s.qty?' · '+s.qty+' '+s.unit:''):q+' '+x.unit+' × '+fmt(x.price)+' / '+x.unit
    a.querySelector('small').textContent=note+(cost>0?' = '+fmt(cost):skip?'':' · Pendiente')
-   return {label,mode:x?'':mode,name:x?.name||'',qty:inp.value,skip,cost}
+   return {label,mode:x?'':mode,name:(x||{}).name||'',qty:inp.value,skip,cost}
   }
  }
- labels.forEach((l,j)=>add(l,j,c.lines?.[j]))
+ labels.forEach((l,j)=>add(l,j,(c.lines||[])[j]))
  for(const line of (c.lines||[]).slice(labels.length))add(line.label,rows.children.length,line)
  function refresh(){
   const lines=Array.from(rows.children,a=>a.read()),n=Number(f.pieces.value),extra=Number(f.extra.value),v=totals(lines,n,extra)
@@ -247,7 +287,7 @@ function costs(i){
   e.preventDefault()
   const b=f.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true
   try{
-   const next=structuredClone(db),data=refresh()
+   const next=ncClone(db),data=refresh()
    if(!Number.isSafeInteger(data.n)||data.n<1)throw Error('Indica las piezas vendibles.')
    const {values,pieces,share}=data.settings
    if(overhead(values,pieces,share).unit==null||!Number.isSafeInteger(pieces)||share>100)throw Error('Revisa el porcentaje y las piezas mensuales.')
@@ -261,7 +301,7 @@ function costs(i){
 
 
 const amount=/^(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(kg|kilogramos?|g|gramos?|litros?|l|ml|piezas?|pza|tazas?|cucharadas?|cucharaditas?|sobres?|paquetes?|tapas?|gotas?)\b\s*(?:de\s+)?(.+)/i
-const numberOf=x=>Number(x.replaceAll(',',''))
+const numberOf=x=>Number(x.split(',').join(''))
 const pretty=x=>x.toLocaleString('en-US',{maximumFractionDigits:6})
 function parts(line){
  const m=line.trim().match(amount)
@@ -271,7 +311,7 @@ function revise(before,after,steps){
  const changes=new Map(),review=new Set()
  for(const a of before.map(parts).filter(Boolean)){
   const matches=after.map(parts).filter(b=>b&&b.key===a.key)
-  if(matches.length!==1||before.filter(l=>parts(l)?.key===a.key).length!==1){review.add(a.name);continue}
+  if(matches.length!==1||before.filter(l=>(parts(l)||{}).key===a.key).length!==1){review.add(a.name);continue}
   const b=matches[0]
   if(a.q===b.q)continue
   const unit=norm(a.u),key=a.q+' '+unit
@@ -290,7 +330,8 @@ function revise(before,after,steps){
    }
   }
  }
- const result=steps.map(line=>line.replace(/(?<![\d.,/–-])(\d+(?:,\d{3})*(?:\.\d+)?)(\s*)([a-záéíóú]+)\b/gi,(full,num,space,u,pos)=>{
+ const result=steps.map(line=>line.replace(/(\d+(?:,\d{3})*(?:\.\d+)?)(\s*)([a-záéíóú]+)\b/gi,(full,num,space,u,pos)=>{
+  if(pos && /[\d.,/–-]/.test(line[pos-1]))return full
   const list=changes.get(numberOf(num)+' '+norm(u))
   if(!list)return full
   const tail=norm(line.slice(pos+full.length))
@@ -373,7 +414,7 @@ function form(title,html,apply,done){
  f.onsubmit=async e=>{
   e.preventDefault();const button=f.querySelector('[type=submit]');if(button.disabled)return;button.disabled=true;
   try{
-   const next=structuredClone(db),values=Object.fromEntries(new FormData(f));
+   const next=ncClone(db),values=ncEntries(new FormData(f));
    apply(next,values);await save(next);done();msg.textContent='Guardado en este navegador.';
   }catch(err){msg.textContent=err.message||'No se pudo guardar.'}finally{button.disabled=false}
  };return f;
@@ -390,13 +431,13 @@ function edit(i){
   if(recipeMode&&r.costing&&JSON.stringify(r.ingredients)===JSON.stringify(v.ingredients))v.costing=r.costing;
   if(recipeMode&&r.ingredients){
    v.steps=revise(r.ingredients,v.ingredients,v.steps).result
-   if(r.costing&&!v.costing&&r.ingredients.length===v.ingredients.length&&r.ingredients.every((l,j)=>l===v.ingredients[j]||parts(l)&&parts(l).key===parts(v.ingredients[j])?.key)){
-    v.costing=structuredClone(r.costing)
+   if(r.costing&&!v.costing&&r.ingredients.length===v.ingredients.length&&r.ingredients.every((l,j)=>l===v.ingredients[j]||parts(l)&&parts(l).key===(parts(v.ingredients[j])||{}).key)){
+    v.costing=ncClone(r.costing)
     v.ingredients.forEach((l,j)=>{
-     const old=v.costing.lines?.[j]
+     const old=(v.costing.lines||[])[j]
      if(!old||l===r.ingredients[j])return
      const q=suggest(l).qty
-     old.label=l;old.qty=old.mode==='skip'?'':old.mode==='manual'?'':q??''
+     old.label=l;old.qty=old.mode==='skip'?'':old.mode==='manual'?'':ncValue(q,'')
      old.cost=null
     })
    }
@@ -420,9 +461,9 @@ function movement(i){
   else if(v.type!=='Precio de referencia'){
    const exit=['Consumo','Merma'].includes(v.type);
    if(exit&&(x.stock==null||x.stock<qty))throw Error('Existencia insuficiente. Verifica el conteo.');
-   x.stock=Number(((x.stock??0)+(exit?-qty:qty)).toFixed(6));
+   x.stock=Number(((ncValue(x.stock,0))+(exit?-qty:qty)).toFixed(6));
   }
-  d.moves.unshift({...v,total:amount,name:r.name,id:crypto.randomUUID()});
+  d.moves.unshift({...v,total:amount,name:r.name,id:ncID()});
  },()=>home(tab));
  f.oninput=()=>{
   const cost=['Compra','Precio de referencia'].includes(f.elements.type.value);
@@ -432,5 +473,6 @@ function movement(i){
 }
 login();
 </script></html>
+
 
 

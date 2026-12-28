@@ -1,7 +1,47 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8"><script>// Compatibilidad local para Safari 12. Sin red ni almacenamiento.
+function ncValue(value, fallback){return value==null?fallback:value}
+function ncEntries(entries){
+ var result={};
+ for(const pair of entries)Object.defineProperty(result,pair[0],{value:pair[1],enumerable:true,writable:true,configurable:true});
+ return result;
+}
+function ncToday(){
+ var parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).match(/[0-9]+/g);
+ return [parts[2],parts[0].padStart(2,'0'),parts[1].padStart(2,'0')].join('-');
+}
+function ncID(){
+ if(crypto.randomUUID)return crypto.randomUUID();
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;
+ bytes[8]=(bytes[8]&63)|128;
+ return Array.from(bytes,(v,i)=>([4,6,8,10].includes(i)?'-':'')+('0'+v.toString(16)).slice(-2)).join('');
+}
+function ncRead(file){
+ if(file.text)return file.text();
+ return new Promise(function(resolve,reject){
+  var reader=new FileReader();
+  reader.onload=function(){resolve(reader.result)};
+  reader.onerror=function(){reject(reader.error)};
+  reader.readAsText(file);
+ });
+}
+function ncClone(data){return window.structuredClone?window.structuredClone(data):JSON.parse(JSON.stringify(data))}
+if(!Element.prototype.replaceChildren)Object.defineProperty(Element.prototype,'replaceChildren',{configurable:true,writable:true,value:function(...children){this.textContent='';this.append(...children)}});
+document.addEventListener('DOMContentLoaded',function(){
+ var el=document.getElementById('auth');
+ if(!el||el.showModal||el.tagName!=='DIALOG')return;
+ var shade=document.createElement('div');
+ shade.style.cssText='position:fixed;top:0;bottom:0;left:0;right:0;background:rgba(23,62,88,.5);z-index:9998';
+ el.style.cssText='display:none;position:fixed;top:8vh;left:0;right:0;z-index:9999;width:88vw;max-width:420px;max-height:80vh;overflow:auto;margin:auto;background:white';
+ el.setAttribute('role','dialog');
+ el.showModal=function(){document.body.append(shade);el.style.display='block';el.open=true;el.querySelector('input').focus()};
+ el.close=function(){el.style.display='none';el.open=false;shade.remove()};
+ el.querySelector('form').addEventListener('submit',function(e){e.preventDefault();el.close()});
+});
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Inventario total</title>
   <style>
     :root{--bg:#f7f7fb;--card:#fff;--line:#e5e7eb;--text:#1f2937;--muted:#6b7280;--shadow:0 6px 16px rgba(0,0,0,.05);--brand:#0f62fe;--brand-soft:#eaf1ff}
@@ -50,7 +90,7 @@
     function normalizeText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[-_/]/g," ").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();}
     function getCategoryOf(sku){const parts=String(sku||"").split("-"); if(parts.length>=3){const c=`${parts[0]}-${parts[1]}-${parts[2]}`; if(CAT_LABELS[c]) return c;} if(parts.length>=2){const c=`${parts[0]}-${parts[1]}`; if(CAT_LABELS[c]) return c;} return "EXTRA";}
     async function fetchJSON(url){const r=await fetch(url+"?_="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error(`${r.status} ${url}`); return r.json();}
-    function normalizeProduct(raw){const item=String(raw?.item||"").trim(); const descripcion=String(raw?.descripcion||"").trim(); if(!item) return null; const bad=["<<<<<<<","=======",">>>>>>>","Updated upstream","Stashed changes"]; if(bad.some(x => `${item} ${descripcion}`.includes(x))) return null; return {item,descripcion,stock:Number(raw?.stock||0),precio:Number(raw?.precio||0),product_id:String(raw?.product_id||"").trim(),control_stock:String(raw?.control_stock??"1")};}
+    function normalizeProduct(raw){const item=String((raw||{}).item||"").trim(); const descripcion=String((raw||{}).descripcion||"").trim(); if(!item) return null; const bad=["<<<<<<<","=======",">>>>>>>","Updated upstream","Stashed changes"]; if(bad.some(x => `${item} ${descripcion}`.includes(x))) return null; return {item,descripcion,stock:Number((raw||{}).stock||0),precio:Number((raw||{}).precio||0),product_id:String((raw||{}).product_id||"").trim(),control_stock:String(ncValue((raw||{}).control_stock,"1"))};}
     async function loadMenu(){
       try {
         const one = (await fetchJSON(SRC1)).map(normalizeProduct).filter(Boolean);
@@ -86,7 +126,7 @@
     function syncChips(){document.querySelectorAll(".chip").forEach(btn=>btn.classList.toggle("active", btn.dataset.cat===FILTER_CATEGORY));}
     function filteredRows(){const q=normalizeText(document.getElementById("search").value); const terms=q?q.split(" ").filter(Boolean):[]; return MENU.filter(r=>{ if(FILTER_CATEGORY!=="ALL"&&getCategoryOf(r.item)!==FILTER_CATEGORY)return false; if(!terms.length)return true; const hay=normalizeText(`${r.item} ${r.descripcion}`); return terms.every(t=>hay.includes(t)); }).sort((a,b)=>a.descripcion.localeCompare(b.descripcion));}
     function render(){const rows=filteredRows(); document.getElementById("tbody").innerHTML=rows.map(r=>`<tr><td>${r.item}<div class="sku">${r.product_id||""}</div></td><td>${r.descripcion||""}</td><td>${String(r.control_stock)==="0"?"Sin control":Number(r.stock||0)}</td><td>$${Number(r.precio||0).toFixed(2)}</td><td>${CAT_LABELS[getCategoryOf(r.item)]||getCategoryOf(r.item)}</td></tr>`).join(""); document.getElementById("count").textContent=String(rows.length); document.getElementById("stockTotal").textContent=String(rows.reduce((s,r)=>s+Number(r.stock||0),0)); document.getElementById("status").textContent=rows.length?"Inventario cargado.":"No hay datos para ese filtro.";}
-    function downloadCSV(){const rows=filteredRows(); const header=["item","descripcion","stock","precio","product_id"]; const csv=[header.join(",")].concat(rows.map(r=>[r.item,`"${String(r.descripcion||"").replaceAll('"','""')}"`,Number(r.stock||0),Number(r.precio||0),r.product_id||""].join(","))).join("\n"); const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="inventario_total.csv"; a.click(); URL.revokeObjectURL(a.href);}
+    function downloadCSV(){const rows=filteredRows(); const header=["item","descripcion","stock","precio","product_id"]; const csv=[header.join(",")].concat(rows.map(r=>[r.item,`"${String(r.descripcion||"").split('"').join('""')}"`,Number(r.stock||0),Number(r.precio||0),r.product_id||""].join(","))).join("\n"); const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="inventario_total.csv"; a.click(); URL.revokeObjectURL(a.href);}
     document.getElementById("search").addEventListener("input", render);
     document.getElementById("reload").onclick = loadMenu;
     document.getElementById("download").onclick = downloadCSV;
@@ -94,5 +134,6 @@
   </script>
 </body>
 </html>
+
 
 
