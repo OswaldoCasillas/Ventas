@@ -9121,5 +9121,51 @@
     "status": "confirmado",
     "total": "57.00",
     "unidades": 8
+  },
+  "e3034fd7-5957-4e6b-a17e-f688cf79dc6e": {
+    "issue": 645,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "19acd5bd9a2e24fa4e1b050958bf51b854e6acae6c01bd98abea90487a92659c",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "e3034fd7-5957-4e6b-a17e-f688cf79dc6e",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "Cambio de sucursal del folio 643 de Mercado a Retoño",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GUANABANA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-ZAPOTE",
+          "cantidad": 1,
+          "precio": 20
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 5
   }
 }
