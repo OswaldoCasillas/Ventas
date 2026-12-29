@@ -9805,5 +9805,31 @@
     "status": "confirmado",
     "total": "80.00",
     "unidades": 1
+  },
+  "8263cf86-c803-4ff2-88bc-cf05719dae79": {
+    "issue": 666,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-29",
+    "hash": "1056262c43128ed0b9f068281306cdfcc7f7b5d1e64b79ffdd2bcefd9b1ae8af",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "8263cf86-c803-4ff2-88bc-cf05719dae79",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-29",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "BOTANA-PLATANITOS",
+          "cantidad": 1,
+          "precio": 15
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "15.00",
+    "unidades": 1
   }
 }
