@@ -1,4 +1,5 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+2fecef26-c33a-4272-9c82-bda9f8a4f6d3,2026-12-29,MALTEADA-GOURMET,1,80.0,80.0,665,efectivo,client:2fecef26-c33a-4272-9c82-bda9f8a4f6d3#0,MALTEADA Gourmet,activa,,
 500ea01d-3f5b-401d-b3e7-1f17d61013c7,2026-12-29,HELADO-SIN-AZUCAR-SENCILLO,2,50.0,100.0,663,efectivo,client:500ea01d-3f5b-401d-b3e7-1f17d61013c7#1,Helado Sin Azucar Sencillo,activa,,
 500ea01d-3f5b-401d-b3e7-1f17d61013c7,2026-12-29,PALETA-SIN-AZUCAR-MAZAPAN,1,45.0,45.0,663,efectivo,client:500ea01d-3f5b-401d-b3e7-1f17d61013c7#0,PALETA SIN AZUCAR Mazapan,activa,,
 f953b064-1b47-4e8b-bb57-9eb23efdb1b2,2026-12-29,AGUA-FRESCA-GRANDE,1,35.0,35.0,664,efectivo,client:f953b064-1b47-4e8b-bb57-9eb23efdb1b2#1,AGUA FRESCA Grande,activa,,
