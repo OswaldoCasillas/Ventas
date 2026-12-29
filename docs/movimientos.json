@@ -9661,5 +9661,56 @@
     "status": "confirmado",
     "total": "100.00",
     "unidades": 10
+  },
+  "ee7353bf-f5c9-4fe2-8797-27c0113b120a": {
+    "issue": 662,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "3fc4b43b3e4097de8a4867c820ad2766d85c8be0847e6b0bd1dea5065a68fbd5",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ee7353bf-f5c9-4fe2-8797-27c0113b120a",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-GROSSELLA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANDARINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MELON",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-MANGO",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "PALETA-AGUA-PINA",
+          "cantidad": 1,
+          "precio": 20
+        },
+        {
+          "item": "HELADO-GOURMET-SENCILLO",
+          "cantidad": 1,
+          "precio": 45
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "145.00",
+    "unidades": 6
   }
 }

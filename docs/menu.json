@@ -290,7 +290,7 @@
   {
     "item": "PALETA-AGUA-GROSSELLA",
     "descripcion": "PALETA AGUA Grosella",
-    "stock": 22,
+    "stock": 21,
     "precio": 30.0,
     "product_id": "81CEF3B7",
     "control_stock": "1",
@@ -335,7 +335,7 @@
   {
     "item": "PALETA-AGUA-MANDARINA",
     "descripcion": "PALETA AGUA Mandarina",
-    "stock": 16,
+    "stock": 15,
     "precio": 30.0,
     "product_id": "3D2B18C9",
     "control_stock": "1",
@@ -344,7 +344,7 @@
   {
     "item": "PALETA-AGUA-MANGO",
     "descripcion": "PALETA AGUA Mango",
-    "stock": 16,
+    "stock": 15,
     "precio": 30.0,
     "product_id": "6263D0A1",
     "control_stock": "1",
@@ -362,7 +362,7 @@
   {
     "item": "PALETA-AGUA-MELON",
     "descripcion": "PALETA AGUA Melon",
-    "stock": 50,
+    "stock": 49,
     "precio": 30.0,
     "product_id": "5A40D3E3",
     "control_stock": "1",
@@ -371,7 +371,7 @@
   {
     "item": "PALETA-AGUA-PINA",
     "descripcion": "PALETA AGUA Pina",
-    "stock": 42,
+    "stock": 41,
     "precio": 30.0,
     "product_id": "BFE88BE3",
     "control_stock": "1",
