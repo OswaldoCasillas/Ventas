@@ -9743,5 +9743,41 @@
     "status": "confirmado",
     "total": "145.00",
     "unidades": 3
+  },
+  "f953b064-1b47-4e8b-bb57-9eb23efdb1b2": {
+    "issue": 664,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-29",
+    "hash": "67ee709b1ffb674b173cac7f2e0306b7035c7fb80e9e64b7904c38c19bb2f07b",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "f953b064-1b47-4e8b-bb57-9eb23efdb1b2",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-29",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 1,
+          "precio": 7
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "72.00",
+    "unidades": 3
   }
 }
