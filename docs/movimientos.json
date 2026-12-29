@@ -9630,5 +9630,36 @@
     "status": "confirmado",
     "total": "60.00",
     "unidades": 10
+  },
+  "c0cf0e20-8362-4507-bcb9-f7462f900ce7": {
+    "issue": 661,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "91622bed54b694a43b667576aacf9f5338093775fe80fc1a96798a5871768f37",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c0cf0e20-8362-4507-bcb9-f7462f900ce7",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-PERRO",
+          "cantidad": 1,
+          "precio": 10
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 9,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "100.00",
+    "unidades": 10
   }
 }
