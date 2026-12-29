@@ -9924,5 +9924,31 @@
     "status": "confirmado",
     "total": "65.00",
     "unidades": 2
+  },
+  "84f1d375-5940-407a-9b95-fbfbcb23c8de": {
+    "issue": 670,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-29",
+    "hash": "5d14c66fc59cf37a65d3ab600bf2049720d22df9f89893fc9e2c4133d8657022",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "84f1d375-5940-407a-9b95-fbfbcb23c8de",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-29",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "BOTANA-DORILOCOS",
+          "cantidad": 1,
+          "precio": 55
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "55.00",
+    "unidades": 1
   }
 }
