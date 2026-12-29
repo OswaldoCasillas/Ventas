@@ -9862,5 +9862,36 @@
     "status": "confirmado",
     "total": "115.00",
     "unidades": 2
+  },
+  "9ba9803a-55a9-4a4f-92d5-184aebe56c55": {
+    "issue": 668,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-29",
+    "hash": "a10b82e25a50fc458d4652fb3d2137f8163ec5d2164fe9fa16d0b73e239f1de0",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "9ba9803a-55a9-4a4f-92d5-184aebe56c55",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-29",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "AGUA-FRESCA-GRANDE",
+          "cantidad": 3,
+          "precio": 35
+        },
+        {
+          "item": "BOTANA-PLATANITOS",
+          "cantidad": 1,
+          "precio": 15
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "120.00",
+    "unidades": 4
   }
 }

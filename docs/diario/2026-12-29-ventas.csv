@@ -3,6 +3,8 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 500ea01d-3f5b-401d-b3e7-1f17d61013c7,2026-12-29,HELADO-SIN-AZUCAR-SENCILLO,2,50.0,100.0,663,efectivo,client:500ea01d-3f5b-401d-b3e7-1f17d61013c7#1,Helado Sin Azucar Sencillo,activa,,
 500ea01d-3f5b-401d-b3e7-1f17d61013c7,2026-12-29,PALETA-SIN-AZUCAR-MAZAPAN,1,45.0,45.0,663,efectivo,client:500ea01d-3f5b-401d-b3e7-1f17d61013c7#0,PALETA SIN AZUCAR Mazapan,activa,,
 8263cf86-c803-4ff2-88bc-cf05719dae79,2026-12-29,BOTANA-PLATANITOS,1,15.0,15.0,666,efectivo,client:8263cf86-c803-4ff2-88bc-cf05719dae79#0,BOTANA Platanitos,activa,,
+9ba9803a-55a9-4a4f-92d5-184aebe56c55,2026-12-29,AGUA-FRESCA-GRANDE,3,35.0,105.0,668,efectivo,client:9ba9803a-55a9-4a4f-92d5-184aebe56c55#0,AGUA FRESCA Grande,activa,,
+9ba9803a-55a9-4a4f-92d5-184aebe56c55,2026-12-29,BOTANA-PLATANITOS,1,15.0,15.0,668,efectivo,client:9ba9803a-55a9-4a4f-92d5-184aebe56c55#1,BOTANA Platanitos,activa,,
 c9d409e0-9a7c-45e6-89a1-cd3e57d118e9,2026-12-29,HELADO-CLASICO-DOBLE,1,70.0,70.0,667,tarjeta,client:c9d409e0-9a7c-45e6-89a1-cd3e57d118e9#0,Helado Clasico Doble,activa,,
 c9d409e0-9a7c-45e6-89a1-cd3e57d118e9,2026-12-29,HELADO-GOURMET-SENCILLO,1,45.0,45.0,667,tarjeta,client:c9d409e0-9a7c-45e6-89a1-cd3e57d118e9#1,Helado Gourmet Sencillo,activa,,
 f953b064-1b47-4e8b-bb57-9eb23efdb1b2,2026-12-29,AGUA-FRESCA-GRANDE,1,35.0,35.0,664,efectivo,client:f953b064-1b47-4e8b-bb57-9eb23efdb1b2#1,AGUA FRESCA Grande,activa,,
