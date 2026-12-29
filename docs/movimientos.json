@@ -9712,5 +9712,36 @@
     "status": "confirmado",
     "total": "145.00",
     "unidades": 6
+  },
+  "500ea01d-3f5b-401d-b3e7-1f17d61013c7": {
+    "issue": 663,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-29",
+    "hash": "858b54df6aa9a11f41987c34d14eb224074ca2a4bab4c9a4daf61dc3111ee59a",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "500ea01d-3f5b-401d-b3e7-1f17d61013c7",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-29",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-SIN-AZUCAR-MAZAPAN",
+          "cantidad": 1,
+          "precio": 45
+        },
+        {
+          "item": "HELADO-SIN-AZUCAR-SENCILLO",
+          "cantidad": 2,
+          "precio": 50
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "145.00",
+    "unidades": 3
   }
 }
