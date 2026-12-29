@@ -1,4 +1,5 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+17b3b2c8-fc06-4170-aafe-8b4751448383,2026-12-28,PALETA-MINI-MINI-SIN-AZUCAR,4,12.0,48.0,656,efectivo,client:17b3b2c8-fc06-4170-aafe-8b4751448383#0,PALETA MINI Sin Azucar,activa,,
 1ceab8e5-0c50-47d3-b6e4-fab17e811cb9,2026-12-28,EXTRA-COBERTURA-CHOCOLATE,1,3.0,3.0,651,tarjeta,client:1ceab8e5-0c50-47d3-b6e4-fab17e811cb9#1,EXTRA Cobertura Chocolate,activa,,
 1ceab8e5-0c50-47d3-b6e4-fab17e811cb9,2026-12-28,PALETA-MINI-MINI-CREMA,1,10.0,10.0,651,tarjeta,client:1ceab8e5-0c50-47d3-b6e4-fab17e811cb9#0,PALETA MINI Mini Crema,activa,,
 24c9fdba-4677-4955-a87d-c82de8ad5079,2026-12-28,HELADO-GOURMET-SENCILLO,1,45.0,45.0,650,tarjeta,client:24c9fdba-4677-4955-a87d-c82de8ad5079#1,Helado Gourmet Sencillo,activa,,
