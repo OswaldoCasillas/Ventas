@@ -168,7 +168,7 @@ const sugarWater=new Set(["FRESA","FRESA-CHAMOY","GROSELLA","GUANABANA","LIMON",
 $("promoSugar").onclick=()=>applyPromo(s=>s.startsWith("PALETA-SIN-AZUCAR-")&&sugarWater.has(s.slice("PALETA-SIN-AZUCAR-".length)),4,37.5,"sugar");
 $("promoMini").onclick=()=>applyPromo(s=>s==="PALETA-MINI-MINI-AGUA",5,6,"mini");
 $("promoMiniCovered").onclick=miniCoveredPromo;
-function setup(){const t=$("type").value;$("promos").hidden=t!=="venta"||$("scope").value!=="normal";$("ticketTitle").textContent=labels[t];$("paymentLabel").hidden=!paymentType();$("refFields").hidden=!["correccion","cancelacion"].includes(t);$("adjustFields").hidden=t!=="ajuste";$("catalog").hidden=t==="cancelacion"||screen==="checkout";$("notesLabel").firstChild.textContent=["ajuste","correccion","cancelacion"].includes(t)?"Motivo obligatorio":"Notas";$("submit").textContent=t==="venta"?"Confirmar cobro":"Enviar movimiento";renderCart();renderCatalog()}
+function setup(){const t=$("type").value;$("promos").hidden=t!=="venta"||$("scope").value!=="normal";$("ticketTitle").textContent=labels[t];$("paymentLabel").hidden=!paymentType();$("refFields").hidden=!["correccion","cancelacion"].includes(t);$("adjustFields").hidden=t!=="ajuste";$("catalog").hidden=t==="cancelacion"||screen==="checkout";$("notesLabel").firstChild.textContent=["ajuste","cancelacion"].includes(t)?"Motivo obligatorio":t==="correccion"?"Nota opcional":"Notas";$("submit").textContent=t==="venta"?"Confirmar cobro":"Enviar movimiento";renderCart();renderCatalog()}
 function resetDraft(){$("receivedCash").value="";draftId=newTxnId();cart=[];$("notes").value="";$("sku").value="";$("value").value="";$("ref").value="";$("fecha").value=dateToday();renderCart();saveDraft()}
 $("clear").onclick=()=>{if(busy)return;if(!cart.length||confirm("¿Vaciar el carrito completo?")){resetDraft();$("search").value="";limit=60;renderCatalog()}};
 if($("emptyCart"))$("emptyCart").onclick=()=>$("clear").click();
@@ -179,8 +179,10 @@ $("scope").onchange=changeContext;$("type").onchange=changeContext;$("search").o
 function payload(){const d=draft(),t=d.type,p={version:2,client_txn_id:draftId,type:t,scope:d.scope,fecha:d.fecha,notas:d.notas.trim()};
  if(!p.fecha)throw Error("Selecciona fecha");
  if(t==="venta"&&d.metodo_pago==="efectivo"&&$("receivedCash").value!==""&&cents($("receivedCash").value)<ticketCents())throw Error("El efectivo recibido es menor al total.");
- if(["ajuste","correccion","cancelacion"].includes(t)&&!p.notas)throw Error("Escribe el motivo");
- if(["correccion","cancelacion"].includes(t)){if(!/^\d+$/.test(d.ref))throw Error("Escribe el número de issue original");p.issue_ref=d.ref}
+ if(["ajuste","cancelacion"].includes(t)&&!p.notas)throw Error("Escribe el motivo");
+ if(["correccion","cancelacion"].includes(t)){if(!/^\d+$/.test(d.ref))throw Error("Escribe el número de issue original");p.issue_ref=d.ref;
+  if(t==="correccion"&&!p.notas)p.notas="Corrección de venta · folio "+d.ref+" (nota automática)";
+ }
  if(t==="ajuste"){if(!d.sku||d.value===""||!Number.isSafeInteger(Number(d.value)))throw Error("Selecciona producto y cantidad entera");Object.assign(p,{sku:d.sku,modo:d.mode,valor:Number(d.value)})}
  else if(t!=="cancelacion"){if(!cart.length)throw Error("Agrega productos");const lines=[],offer=halfOffer();for(const [i,x] of cart.entries()){const free=offer.free.get(i)||0,paid=x.cantidad-free;if(paid)lines.push({item:x.item,cantidad:paid,...(paymentType()?{precio:x.precio}:{})});if(free)lines.push({item:x.item,cantidad:free,precio:0});if(paymentType()&&x.extra)lines.push({item:x.extra.item,cantidad:x.cantidad,precio:x.extra.precio})}const merged=new Map();for(const x of lines){const key=JSON.stringify([x.item,x.precio]);const prev=merged.get(key);if(prev)prev.cantidad+=x.cantidad;else merged.set(key,x)}p.items=[...merged.values()]}
  if(paymentType())p.metodo_pago=d.metodo_pago;
@@ -251,5 +253,6 @@ lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.
  async function submit(){if(saving||!picked().length)return;if(!checking){checking=true;draw();dialog.scrollTop=0;return}if(!auth()){dialog.close();requestKey();return}if(!storageOK){message.textContent='No se puede guardar el folio en este dispositivo.';return}
  saving=true;total();try{const rec={payload:{version:2,type:'abasto',scope:'normal',fecha:dateToday(),client_txn_id:newTxnId(),notas:'Traslado de paletas',items:picked().map(x=>({item:x.item,cantidad:x.qty}))},created:new Date().toISOString(),status:'por enviar'};outbox.unshift(rec);persist();if(!read(keyName,[]).some(r=>r.payload.client_txn_id===rec.payload.client_txn_id)){outbox.shift();message.textContent='No se guardó el folio. No se envió.';return}dialog.close();rows=[];await send(rec);showScreen('history')}finally{saving=false;total()}}
 })();
+
 
 

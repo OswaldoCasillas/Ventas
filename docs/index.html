@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
 <link rel="stylesheet" href="pos-v3.css?v=2">
-<script src="pos-v3.js?v=20261228-helado1" defer></script>
+<script src="pos-v3.js?v=20261228-nota-opcional" defer></script>
 <style>
 dialog:not([open]){display:none!important}
 .dialog-shade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;background:rgba(23,62,88,.5)}
@@ -101,8 +101,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   extras.hidden=quick.hidden
   extras.open=!pay
   notes.hidden=label.hidden
-  notes.open=!pay||!!$('notes').value
-  notes.querySelector('summary').textContent=pay?($('notes').value?'Nota del ticket':'Agregar nota'):'Notas y motivo'
+  const correcting=$('type').value==='correccion'
+  notes.open=(!pay&&!correcting)||!!$('notes').value
+  notes.querySelector('summary').textContent=correcting?'Nota opcional':pay?($('notes').value?'Nota del ticket':'Agregar nota'):'Notas y motivo'
   if(!pay)return
   $('ticketTitle').textContent='Tu pedido'
   if(!halfOffer().count)$('halfOfferInfo').hidden=true
@@ -178,5 +179,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
 
 
