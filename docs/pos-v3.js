@@ -109,7 +109,12 @@ const creamMiniSku="PALETA-MINI-MINI-CREMA", chocolateCoverageSku="EXTRA-COBERTU
 function extraPrice(x,p){return x.item===creamMiniSku&&p.item===chocolateCoverageSku&&$("scope").value==="normal"&&$("type").value==="venta"?5:Number(p.precio)}
 function miniCoveredPromo(){if($("type").value!=="venta"||$("scope").value!=="normal")return;const mini=menu.find(p=>p.item===creamMiniSku&&String(p.activo)!=="0"),cover=availableExtras().find(p=>p.item===chocolateCoverageSku);if(!mini||!cover){$("message").textContent="Mini crema o cobertura no disponible.";return}const index=cart.findIndex(x=>x.item===creamMiniSku&&x.promoTag!=="miniCovered"&&(!x.extra||x.extra.item===chocolateCoverageSku));if(index<0){$("message").textContent="Agrega una mini crema sin topping al carrito; luego toca la promoción.";return}const x=cart[index],base=Math.min(13,Math.max(0,Number(mini.precio))),piece={...x,cantidad:1,precio:base,promoOriginal:Number(mini.precio),promoTag:"miniCovered",extra:{item:cover.item,descripcion:cover.descripcion,precio:Math.round((13-base)*100)/100}};if(x.cantidad>1){x.cantidad--;cart.splice(index+1,0,piece)}else cart[index]=piece;renderCart();saveDraft();$("message").textContent="Promo aplicada a 1 mini crema cubierta · $13. Puedes repetir para otra pieza."}
 function clearMiniCovered(x){if(x.promoTag!=="miniCovered")return;x.precio=x.promoOriginal;delete x.promoOriginal;delete x.promoTag;if((x.extra||{}).item===chocolateCoverageSku)x.extra={...x.extra,precio:5}}
-function eligibleExtra(x){return $("scope").value==="normal"&&paymentType()&&(x.item.startsWith("PALETA-")||x.item==="PALETAS-PERRO")&&!/PERRO/.test(x.item)}
+function iceCreamPortion(x){return /^HELADO-(CLASICO|GOURMET|NIEVE|SIN-AZUCAR)-(SENCILLO|DOBLE)$/.test(x.item)}
+function extrasFor(x){
+ const choices=availableExtras();
+ return iceCreamPortion(x)?choices.filter(p=>p.item===chocolateCoverageSku||p.item==="EXTRA-COBERTURA-CON-TOPPING"):choices;
+}
+function eligibleExtra(x){return $("scope").value==="normal"&&paymentType()&&(x.item.startsWith("PALETA-")||iceCreamPortion(x))&&!/PERRO/.test(x.item)}
 function availableExtras(){return paletaExtraSkus.map(s=>menu.find(p=>p.item===s)).filter(p=>p&&String(p.activo)!=="0")}
 // 3x2 en medios: el precio de catálogo del carrito no se modifica.
 const halfScopes=new Set(["normal"]);
@@ -129,15 +134,15 @@ function showHalfOffer(offer){const enabled=halfOfferEnabled();$("halfOfferCatal
  $("halfOfferCatalog").textContent="3×2 en medios litros · se cobran los dos más caros";
  $("halfOfferInfo").textContent=gifts?"3×2 medios litros: "+gifts+" "+(gifts===1?"medio gratis":"medios gratis")+" · Ahorras "+money(offer.discount/100):offer.count?"3×2 en medios litros: agrega "+missing+" "+(missing===1?"medio más":"medios más")+" para activar la promoción.":"3×2 en medios litros: agrega tres y se cobran los dos más caros.";
 }
-function changeExtra(index,sku){const x=cart[index];if(!x||!eligibleExtra(x))return;const product=sku?availableExtras().find(p=>p.item===sku):null;if(sku&&!product){$("message").textContent="Este extra no está disponible en la sucursal.";return}if(((x.extra||{}).item||"")===sku)return;
+function changeExtra(index,sku){const x=cart[index];if(!x||!eligibleExtra(x))return;const product=sku?extrasFor(x).find(p=>p.item===sku):null;if(sku&&!product){$("message").textContent="Este extra no está disponible en la sucursal.";return}if(((x.extra||{}).item||"")===sku)return;
  const piece={...x,cantidad:1};clearMiniCovered(piece);if(product)piece.extra={item:product.item,descripcion:product.descripcion,precio:extraPrice(piece,product)};else delete piece.extra;
  if(x.cantidad>1){x.cantidad--;cart.splice(index+1,0,piece)}else cart[index]=piece;
  // Consolidate identical configurations without changing promotion eligibility.
  const same=(a,b)=>a.item===b.item&&a.precio===b.precio&&a.promoTag===b.promoTag&&a.promoOriginal===b.promoOriginal&&((a.extra||{}).item||"")===((b.extra||{}).item||"")&&(a.extra||{}).precio===(b.extra||{}).precio;
  const merged=[];for(const row of cart){const old=merged.find(r=>same(r,row));if(old)old.cantidad+=row.cantidad;else merged.push(row)}cart=merged;renderCart();saveDraft();
 }
-function extraControl(x,i){const wrap=node("div",null,"extra-control"),choices=availableExtras();if(!choices.length&&!x.extra){wrap.append(node("small",menu.length?"Sin coberturas en esta sucursal":"Cargando extras…"));return wrap}
- const label=node("label",x.cantidad>1?"Cambiar extra de 1 pieza":"Extra de esta paleta"),select=node("select");select.setAttribute("aria-label","Extra de "+(x.descripcion||x.item));select.append(new Option("Sin extra",""));
+function extraControl(x,i){const wrap=node("div",null,"extra-control"),choices=extrasFor(x);if(!choices.length&&!x.extra){wrap.append(node("small",menu.length?"Sin coberturas en esta sucursal":"Cargando extras…"));return wrap}
+ const label=node("label",x.cantidad>1?"Cambiar extra de 1 pieza":iceCreamPortion(x)?"Cobertura del helado":"Extra de esta paleta"),select=node("select");select.setAttribute("aria-label","Extra de "+(x.descripcion||x.item));select.append(new Option("Sin extra",""));
  for(const p of choices)select.append(new Option(p.descripcion.replace(/^EXTRA\s+/i,"")+" +"+money(x.promoTag==="miniCovered"&&p.item===chocolateCoverageSku?x.extra.precio:extraPrice(x,p)),p.item));
  if(x.extra&&!choices.some(p=>p.item===x.extra.item))select.append(new Option(x.extra.descripcion+" +"+money(x.extra.precio),x.extra.item));
  select.value=(x.extra||{}).item||"";select.onchange=()=>changeExtra(i,select.value);label.append(select);wrap.append(label);
@@ -246,4 +251,5 @@ lastType=$("type").value;lastScope=$("scope").value;if(outbox.some(r=>r.payload.
  async function submit(){if(saving||!picked().length)return;if(!checking){checking=true;draw();dialog.scrollTop=0;return}if(!auth()){dialog.close();requestKey();return}if(!storageOK){message.textContent='No se puede guardar el folio en este dispositivo.';return}
  saving=true;total();try{const rec={payload:{version:2,type:'abasto',scope:'normal',fecha:dateToday(),client_txn_id:newTxnId(),notas:'Traslado de paletas',items:picked().map(x=>({item:x.item,cantidad:x.qty}))},created:new Date().toISOString(),status:'por enviar'};outbox.unshift(rec);persist();if(!read(keyName,[]).some(r=>r.payload.client_txn_id===rec.payload.client_txn_id)){outbox.shift();message.textContent='No se guardó el folio. No se envió.';return}dialog.close();rows=[];await send(rec);showScreen('history')}finally{saving=false;total()}}
 })();
+
 

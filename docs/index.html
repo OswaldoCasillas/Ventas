@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="pos.css?v=20261219c">
 <script src="config.js" defer></script>
 <link rel="stylesheet" href="pos-v3.css?v=2">
-<script src="pos-v3.js?v=20261228-ios12" defer></script>
+<script src="pos-v3.js?v=20261228-helado1" defer></script>
 <style>
 dialog:not([open]){display:none!important}
 .dialog-shade{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;background:rgba(23,62,88,.5)}
@@ -31,7 +31,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  paletaExtraSkus.push(chamoy);
  const getExtras=availableExtras;
  availableExtras=()=>getExtras().filter(p=>$('scope').value==='normal'||p.item===chamoy);
- eligibleExtra=x=>paymentType()&&x.item.startsWith('PALETA-')&&!x.item.includes('PERRO')&&availableExtras().length>0;
+ eligibleExtra=x=>paymentType()&&(
+  (x.item.startsWith('PALETA-')&&!x.item.includes('PERRO'))||
+  ($('scope').value==='normal'&&iceCreamPortion(x))
+ )&&extrasFor(x).length>0;
  const panel=$('promos');panel.className='promo-panel';$('cart').before(panel);
  const heading=node('h3','Promociones del ticket'),prompt=node('p','¿Deseas aplicar alguna de estas promociones?'),hint=node('p','Si no deseas aplicarlas, continúa con el cobro normal.','hint');prompt.setAttribute('role','status');panel.prepend(heading,prompt);panel.append(hint);
  const promos=[
@@ -110,9 +113,11 @@ document.addEventListener('DOMContentLoaded',()=>{
    line.classList.add('compact')
    const edit=node('details',null,'options')
    const canExtra=extra && extra.querySelector('select')
-   const title=item.extra?(item.extra.descripcion||item.extra.item)+' · Editar':canExtra?'Editar precio o agregar extra':'Editar precio'
+   const ice=canExtra&&iceCreamPortion(item)
+   const title=ice?'Editar precio':item.extra?(item.extra.descripcion||item.extra.item)+' · Editar':canExtra?'Editar precio o agregar extra':'Editar precio'
    edit.append(node('summary',title),price)
-   if(extra)edit.append(extra)
+   if(ice){extra.style.gridColumn='1 / -1';line.append(extra)}
+   else if(extra)edit.append(extra)
    line.append(edit)
    if(item.cantidad>1)info.append(node('span',money(Number(item.precio))+' c/u antes de extras y descuentos','hint'))
    if(item.promoTag)info.append(node('span','Promoción aplicada','extra-selected'))
@@ -173,4 +178,5 @@ document.addEventListener('DOMContentLoaded',()=>{
 </main>
 <dialog id="auth"><form method="dialog"><h2>Acceso a caja</h2><p class="hint">Usa la clave privada configurada en Vercel. Se conserva solo en esta sesión.</p><label>Clave<input id="key" type="password" autocomplete="current-password"></label><div class="dialog-actions"><button value="cancel" class="subtle">Cancelar</button><button id="saveKey" value="default">Guardar</button></div></form></dialog>
 </body></html>
+
 
