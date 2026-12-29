@@ -9578,5 +9578,57 @@
     "status": "confirmado",
     "total": "70.00",
     "unidades": 2
+  },
+  "09222b15-6878-4ad6-8b22-a07c0d13fc86": {
+    "issue": 659,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "8334492896e50b68fad04527ebe5fc852c85f6d3ee8bdc108c93375a15542f31",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "09222b15-6878-4ad6-8b22-a07c0d13fc86",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-FRESA-CON-CREMA",
+          "cantidad": 1,
+          "precio": 35
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "35.00",
+    "unidades": 1
+  },
+  "91d25222-6e6e-4a55-97e8-a3d2cb18d1ef": {
+    "issue": 660,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-28",
+    "hash": "a4ec4be9baaab1a44273806615bc7702819dc74985c1d3f5f27255e5c5f0705e",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "91d25222-6e6e-4a55-97e8-a3d2cb18d1ef",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-28",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 10,
+          "precio": 6
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "60.00",
+    "unidades": 10
   }
 }
