@@ -10233,5 +10233,28 @@
     "sku": "PALETA-CREMA-CHOCOLATE",
     "antes": 3,
     "despues": 4
+  },
+  "89ca31a2-3e93-4174-a368-786e4a4ad032": {
+    "issue": 680,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-29",
+    "hash": "cce9dc54e5c5b9369cc403f2b3c875de2d68771b4eed0c3258ad217085eb4890",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "89ca31a2-3e93-4174-a368-786e4a4ad032",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-29",
+      "notas": "Salida por ajuste directo",
+      "sku": "PALETA-CREMA-OREO",
+      "modo": "delta",
+      "valor": -1
+    },
+    "status": "confirmado",
+    "stock": "3",
+    "sku": "PALETA-CREMA-OREO",
+    "antes": 4,
+    "despues": 3
   }
 }
