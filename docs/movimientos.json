@@ -10164,5 +10164,28 @@
     "sku": "PALETA-AGUA-PINA",
     "antes": 2,
     "despues": 3
+  },
+  "5727db38-a654-4e7e-96f3-07939899d333": {
+    "issue": 677,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-29",
+    "hash": "5ea7249fbb3b88d1a7960c417432ef31feec99c115ef6e9076171908ac198422",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "5727db38-a654-4e7e-96f3-07939899d333",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-29",
+      "notas": "Salida por ajuste directo",
+      "sku": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+      "modo": "delta",
+      "valor": -1
+    },
+    "status": "confirmado",
+    "stock": "5",
+    "sku": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
+    "antes": 6,
+    "despues": 5
   }
 }
