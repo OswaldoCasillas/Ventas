@@ -10118,5 +10118,28 @@
     "status": "confirmado",
     "total": "0.00",
     "unidades": 25
+  },
+  "cc8ae229-8f0b-42d8-a9d6-23adbccd0de6": {
+    "issue": 675,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2026-12-29",
+    "hash": "8082fca739a76f5ded51644f010d3bc800bf5a2285964da022dcc44064424163",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "cc8ae229-8f0b-42d8-a9d6-23adbccd0de6",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2026-12-29",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-AGUA-KIWI",
+      "modo": "delta",
+      "valor": 1
+    },
+    "status": "confirmado",
+    "stock": "2",
+    "sku": "PALETA-AGUA-KIWI",
+    "antes": 1,
+    "despues": 2
   }
 }
