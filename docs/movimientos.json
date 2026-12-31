@@ -10344,5 +10344,31 @@
     "status": "confirmado",
     "total": "10.00",
     "unidades": 1
+  },
+  "3ad8f063-2fb1-47eb-82b5-5b01295452c6": {
+    "issue": 684,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-31",
+    "hash": "46c53e1bdba71321b8463bf879dd49529045728427310c37236107640abcbcc3",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "3ad8f063-2fb1-47eb-82b5-5b01295452c6",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-31",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-NEGRA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }
