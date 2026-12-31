@@ -6,7 +6,63 @@ main{max-width:1000px}.intro{align-items:start}.summary-controls{display:grid;gr
 <nav class="scope-picker" aria-label="Sucursal"><button data-scope="ambos" aria-pressed="true">Ambos</button><button data-scope="normal" aria-pressed="false">Paletería Retoño</button><button data-scope="mercado" aria-pressed="false">Mercado</button></nav>
 <button id="paletasReport" class="subtle report-download" type="button" disabled>↓ Descargar reporte de paletas (Excel)</button><a class="subtle report-download" href="https://docs.google.com/spreadsheets/d/1ORtpIE1vKr0KeLlO0w1RDAl1yJ_oUrhSeZrQOTheMpA/edit#gid=506" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:12px;padding:12px;text-decoration:none;background:#e6ebe7;color:#173e58">Abrir Google Sheets ↗</a><p id="state" class="status-note" role="status">Cargando datos confirmados…</p>
 <section id="summary" hidden><div class="kpis"><div class="kpi main"><small>Ventas confirmadas</small><strong id="total">—</strong></div><div class="kpi"><small>Tickets</small><strong id="tickets">—</strong></div><div class="kpi"><small>Piezas vendidas</small><strong id="units">—</strong></div><div class="kpi"><small>Ticket promedio</small><strong id="average">—</strong></div></div>
-<div class="sections"><section class="panel"><h2>Cobros</h2><div id="payments"></div></section><section class="panel"><h2>Por sucursal</h2><div id="branches"></div></section><section class="panel"><h2>Inventario actual</h2><div id="stocks"></div><p class="hint">Solo paletas y minis con control de stock; existencia actual, no histórica.</p></section><section class="panel"><h2>Otros movimientos</h2><div id="movements"></div></section><section class="panel wide"><h2>Productos más vendidos</h2><div id="products"></div></section><section class="panel wide"><h2>Tickets del día</h2><div id="recent"></div></section></div></section></main></body></html>
+<style>
+#viejo{margin:14px 0;min-width:0;max-width:100%;box-sizing:border-box}
+#viejo summary{cursor:pointer;font-size:18px;font-weight:800;color:#173e58;padding:5px}
+#viejo a{color:#146452;font-weight:bold}
+#gridOld{overflow:auto;max-height:60vh;border-radius:9px;-webkit-overflow-scrolling:touch}
+#gridOld table{border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+#gridOld td,#gridOld th{padding:8px 10px;text-align:center;white-space:nowrap;border-right:1px solid white;border-bottom:1px solid #dce5e4}
+#gridOld tr>*:first-child{position:sticky;left:0;background:#fff;text-align:left;max-width:132px;white-space:normal;font-size:12px;z-index:1}
+#gridOld thead th{position:sticky;top:0;z-index:2}
+#gridOld thead th:first-child{z-index:3}
+#gridOld thead tr th,#gridOld tfoot tr th{background:#193e56;color:white}
+#gridOld .d0{background:#e3f2fc}#gridOld .d1{background:#fce7ee}#gridOld .d2{background:#dcf3e8}#gridOld .d3{background:#fff0ce}
+#gridOld thead .d0,#gridOld thead .d1,#gridOld thead .d2,#gridOld thead .d3{color:#173e58}
+#gridOld .pick{box-shadow:inset 0 0 0 2px #187565;font-weight:bold}
+#gridOld tbody tr:nth-child(even)>:first-child{background:#f2f6f7}
+</style>
+<details class="panel" id="viejo"><summary>Resumen viejo · Semana de paletas</summary>
+<p id="periodOld" class="hint"></p><div id="gridOld" tabindex="0" role="region" aria-label="Ventas por sabor y día"></div>
+<p class="hint">R = Retoño · BZ = Mercado · T = total vendido. El borde marca la fecha elegida. Existencias al día de hoy. Desliza para ver la semana completa.</p>
+<a href="https://docs.google.com/spreadsheets/d/1ORtpIE1vKr0KeLlO0w1RDAl1yJ_oUrhSeZrQOTheMpA/edit#gid=122948959" target="_blank" rel="noopener noreferrer">Ver surtidos y semáforo en Sheets ↗</a></details>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const box=$("viejo"),grid=$("gridOld");
+ function drawOld(){
+ if(!box.open)return;
+ const day=$("date").value;
+ if(!day||!data){grid.textContent="";$("periodOld").textContent="Selecciona una fecha con datos disponibles.";return}
+ const d=new Date(day+"T12:00:00Z"),start=d.getTime()-((d.getUTCDay()+6)%7)*86400000;
+ const dates=Array.from({length:7},(_,i)=>new Date(start+i*86400000).toISOString().slice(0,10));
+ const chosen=scope==="ambos"?branches:[scope],now=today();
+ const fmt=s=>s.slice(8)+"/"+s.slice(5,7);
+ $("periodOld").textContent=fmt(dates[0])+" – "+fmt(dates[6])+" · "+(scope==="ambos"?"Ambas sucursales":label(scope))+" · Ventas sin mermas";
+ const columns=[];
+ dates.forEach((date,i)=>{
+ const sums=PALETAS_ORDEN.map(()=>0),title=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"][i]+" "+fmt(date);
+ const add=(tag,values)=>columns.push({name:title+" "+tag,values:values,cls:"d"+i%4+(date===day?" pick":"")});
+ chosen.forEach(s=>{
+ const values=paletasColumn(data.sales,date,s).split("\n").map(x=>date>now?0:Number(x));
+ values.forEach((v,k)=>sums[k]+=v);add(s==="normal"?"R":"BZ",values)
+ });if(chosen.length===2)add("T",sums)
+ });
+ const totals=PALETAS_ORDEN.map((_,i)=>columns.reduce((sum,c)=>sum+(chosen.length===1||c.name.endsWith(" T")?c.values[i]:0),0));
+ columns.push({name:"Semana",values:totals});
+ chosen.forEach(s=>{const stock=new Map(data.stock[s].filter(x=>String(x.control_stock)!=="0").map(x=>[x.item,Number(x.stock)]));
+ columns.push({name:"Stock "+(s==="normal"?"R":"BZ"),stock:true,values:PALETAS_ORDEN.map(x=>stock.get(x[0]))})});
+ const table=el("table"),head=el("thead"),body=el("tbody"),foot=el("tfoot");
+ function row(parent,name,k){const tr=el("tr");tr.append(el("th",name));columns.forEach(c=>{
+ const v=k===-1?c.name:k===-2?c.values.reduce((a,b)=>a+(b||0),0):c.values[k];
+ tr.append(el(k<0?"th":"td",v===0&&!c.stock?"":v,k===-2?null:c.cls))
+ });parent.append(tr)}
+ row(head,"Sabor",-1);PALETAS_ORDEN.forEach((x,i)=>row(body,x[1],i));row(foot,"Total",-2);table.append(head,body,foot);
+ const left=grid.scrollLeft,top=grid.scrollTop;grid.textContent="";grid.append(table);grid.scrollLeft=left;grid.scrollTop=top
+ }
+ box.ontoggle=drawOld;new MutationObserver(drawOld).observe($("total"),{childList:true,subtree:true});
+});
+</script><div class="sections"><section class="panel"><h2>Cobros</h2><div id="payments"></div></section><section class="panel"><h2>Por sucursal</h2><div id="branches"></div></section><section class="panel"><h2>Inventario actual</h2><div id="stocks"></div><p class="hint">Solo paletas y minis con control de stock; existencia actual, no histórica.</p></section><section class="panel"><h2>Otros movimientos</h2><div id="movements"></div></section><section class="panel wide"><h2>Productos más vendidos</h2><div id="products"></div></section><section class="panel wide"><h2>Tickets del día</h2><div id="recent"></div></section></div></section></main></body></html>
+
 
 
 
