@@ -10473,5 +10473,31 @@
     "status": "confirmado",
     "total": "13.00",
     "unidades": 2
+  },
+  "3c852537-753c-4282-a5b8-0332400b7d02": {
+    "issue": 688,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-31",
+    "hash": "a9b057b7f37aebc908d0216fec41d811c977f0d7bd57d782c8bc375a5816dd27",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "3c852537-753c-4282-a5b8-0332400b7d02",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-31",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-UVA",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 1
   }
 }
