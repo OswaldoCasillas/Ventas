@@ -10442,5 +10442,36 @@
     "status": "confirmado",
     "total": "135.00",
     "unidades": 6
+  },
+  "c8e17cc4-c49a-44e7-8211-94393a7dc633": {
+    "issue": 687,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2026-12-31",
+    "hash": "8641f963fc6d45bba173fe7a60e97b2d3b305d39df8e4244922b965af735dc48",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "c8e17cc4-c49a-44e7-8211-94393a7dc633",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2026-12-31",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 1,
+          "precio": 10
+        },
+        {
+          "item": "EXTRA-COBERTURA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 3
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "13.00",
+    "unidades": 2
   }
 }
