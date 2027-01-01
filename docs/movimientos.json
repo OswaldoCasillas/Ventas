@@ -11057,5 +11057,41 @@
     "status": "confirmado",
     "total": "82.00",
     "unidades": 4
+  },
+  "ef9b6203-32bb-4310-9b1a-43ff831b47eb": {
+    "issue": 707,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "ef85c2ab35eb12e2a5e6bb7ddb7bceaab061e3239a90c425d964415fec7e7902",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "ef9b6203-32bb-4310-9b1a-43ff831b47eb",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-FERRERO",
+          "cantidad": 1,
+          "precio": 40
+        },
+        {
+          "item": "MALTEADA-CLASICA",
+          "cantidad": 1,
+          "precio": 75
+        },
+        {
+          "item": "HELADO-SIN-AZUCAR-DOBLE",
+          "cantidad": 2,
+          "precio": 90
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "295.00",
+    "unidades": 4
   }
 }
