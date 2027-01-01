@@ -10954,5 +10954,31 @@
     "status": "confirmado",
     "total": "35.00",
     "unidades": 1
+  },
+  "3abe4469-b5b7-488e-ac4a-f5662424caaf": {
+    "issue": 704,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "969652a5c748e078775317aa402a8071927bb796d06a89cb448d6f3c7bc988ba",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "3abe4469-b5b7-488e-ac4a-f5662424caaf",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "HELADO-NIEVE-MEDIO-LITRO",
+          "cantidad": 1,
+          "precio": 80
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "80.00",
+    "unidades": 1
   }
 }
