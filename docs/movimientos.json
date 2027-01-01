@@ -10737,5 +10737,31 @@
     "status": "confirmado",
     "total": "12.00",
     "unidades": 1
+  },
+  "23ef9f75-0be3-41af-95db-21b138845426": {
+    "issue": 697,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "83fb4f488952c1015086080237f15aa5d7a6b4966ff30eb61e473dd05f4eca16",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "23ef9f75-0be3-41af-95db-21b138845426",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-LIMON",
+          "cantidad": 1,
+          "precio": 30
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "30.00",
+    "unidades": 1
   }
 }
