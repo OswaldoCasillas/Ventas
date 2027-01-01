@@ -335,7 +335,7 @@
   {
     "item": "PALETA-AGUA-MANDARINA",
     "descripcion": "PALETA AGUA Mandarina",
-    "stock": 15,
+    "stock": 14,
     "precio": 30.0,
     "product_id": "3D2B18C9",
     "control_stock": "1",
@@ -380,7 +380,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-FRUTOS-ROJOS",
     "descripcion": "PALETA AGUA PREMIUM Frutos Rojos",
-    "stock": 47,
+    "stock": 46,
     "precio": 30.0,
     "product_id": "746FF175",
     "control_stock": "1",
@@ -398,7 +398,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-MANGO-CHAMOY",
     "descripcion": "PALETA AGUA PREMIUM Mango-Chamoy",
-    "stock": 27,
+    "stock": 26,
     "precio": 30.0,
     "product_id": "331268B8",
     "control_stock": "1",
@@ -407,7 +407,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-PICAFRESA",
     "descripcion": "PALETA AGUA PREMIUM Picafresa",
-    "stock": 44,
+    "stock": 43,
     "precio": 30.0,
     "product_id": "331378B8",
     "control_stock": "1",
@@ -416,7 +416,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-PICAPANDA",
     "descripcion": "PALETA AGUA PREMIUM Picapanda",
-    "stock": 57,
+    "stock": 56,
     "precio": 30.0,
     "product_id": "431378B8",
     "control_stock": "1",
@@ -434,7 +434,7 @@
   {
     "item": "PALETA-AGUA-PREMIUM-PULPARINDO",
     "descripcion": "PALETA AGUA PREMIUM Pulparindo",
-    "stock": 36,
+    "stock": 35,
     "precio": 30.0,
     "product_id": "430P78B8",
     "control_stock": "1",
@@ -605,7 +605,7 @@
   {
     "item": "PALETA-CREMA-MAMEY",
     "descripcion": "PALETA CREMA Mamey",
-    "stock": 44,
+    "stock": 43,
     "precio": 35.0,
     "product_id": "07A7670E",
     "control_stock": "1",
