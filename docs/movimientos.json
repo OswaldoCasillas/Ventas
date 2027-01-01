@@ -10876,5 +10876,31 @@
     "status": "confirmado",
     "total": "215.00",
     "unidades": 7
+  },
+  "56761c3d-f1fb-4e86-b433-f1adbbcc5779": {
+    "issue": 701,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "f04d79a36b5ab2f1932f9f56189685584b2c466232e6afe6a3efa21ee612a3e2",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "56761c3d-f1fb-4e86-b433-f1adbbcc5779",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-CREMA-PREMIUM-CAJETA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "40.00",
+    "unidades": 1
   }
 }
