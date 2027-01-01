@@ -10980,5 +10980,41 @@
     "status": "confirmado",
     "total": "80.00",
     "unidades": 1
+  },
+  "9a4e6495-a1dc-43fb-8bb4-8149274e0647": {
+    "issue": 705,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "22ed0dc290c6cc79190a2ba18ef9d413e2e9f500695079be05463f7cf2f19eb4",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "9a4e6495-a1dc-43fb-8bb4-8149274e0647",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "tarjeta",
+      "items": [
+        {
+          "item": "HELADO-SIN-AZUCAR-SENCILLO",
+          "cantidad": 3,
+          "precio": 50
+        },
+        {
+          "item": "PALETA-CREMA-CIRUELA",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
+          "cantidad": 1,
+          "precio": 40
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "225.00",
+    "unidades": 5
   }
 }

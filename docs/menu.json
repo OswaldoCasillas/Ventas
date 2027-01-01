@@ -776,7 +776,7 @@
   {
     "item": "PALETA-CREMA-PREMIUM-SELVA-BLANCA",
     "descripcion": "PALETA CREMA PREMIUM Selva Blanca",
-    "stock": 26,
+    "stock": 25,
     "precio": 40.0,
     "product_id": "05833dE3",
     "control_stock": "1",
@@ -1172,7 +1172,7 @@
   {
     "item": "PALETA-CREMA-CIRUELA",
     "descripcion": "Paleta de crema Ciruela",
-    "stock": 19,
+    "stock": 18,
     "precio": 35.0,
     "product_id": "8D1F092D6A9D",
     "control_stock": "1",
