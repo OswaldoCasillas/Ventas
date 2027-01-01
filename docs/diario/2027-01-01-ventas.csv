@@ -2,6 +2,7 @@ txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descr
 23ef9f75-0be3-41af-95db-21b138845426,2027-01-01,PALETA-AGUA-LIMON,1,30.0,30.0,697,efectivo,client:23ef9f75-0be3-41af-95db-21b138845426#0,PALETA AGUA Limon,activa,,
 56761c3d-f1fb-4e86-b433-f1adbbcc5779,2027-01-01,PALETA-CREMA-PREMIUM-CAJETA,1,40.0,40.0,701,efectivo,client:56761c3d-f1fb-4e86-b433-f1adbbcc5779#0,PALETA CREMA PREMIUM Cajeta,activa,,
 5934ed5c-833d-4e0c-a109-f63f8ad18eae,2027-01-01,PALETA-MINI-MINI-SIN-AZUCAR,1,12.0,12.0,696,efectivo,client:5934ed5c-833d-4e0c-a109-f63f8ad18eae#0,PALETA MINI Sin Azucar,activa,,
+63a31758-bdb9-4f7e-adb6-88557f877748,2027-01-01,BOTANA-DORILOCOS,1,55.0,55.0,702,efectivo,client:63a31758-bdb9-4f7e-adb6-88557f877748#0,BOTANA Dorilocos,activa,,
 6bf469c7-c162-4c2a-a74f-5c71757997b3,2027-01-01,HELADO-NIEVE-SENCILLO,1,30.0,30.0,695,efectivo,client:6bf469c7-c162-4c2a-a74f-5c71757997b3#0,Helado Nieve Sencillo,activa,,
 7b55bc0d-7950-44b7-9665-1e31fe11c428,2027-01-01,PALETA-AGUA-MANDARINA,1,30.0,30.0,700,efectivo,client:7b55bc0d-7950-44b7-9665-1e31fe11c428#0,PALETA AGUA Mandarina,activa,,
 7b55bc0d-7950-44b7-9665-1e31fe11c428,2027-01-01,PALETA-AGUA-PREMIUM-FRUTOS-ROJOS,1,30.0,30.0,700,efectivo,client:7b55bc0d-7950-44b7-9665-1e31fe11c428#1,PALETA AGUA PREMIUM Frutos Rojos,activa,,
