@@ -11016,5 +11016,46 @@
     "status": "confirmado",
     "total": "225.00",
     "unidades": 5
+  },
+  "91f4ab71-8e32-4c8f-8c39-3d89bd8effb8": {
+    "issue": 706,
+    "type": "venta",
+    "scope": "normal",
+    "fecha": "2027-01-01",
+    "hash": "b8b54cfd7bd47b980e17aaabfc598ddb81de1e50292e226487237126779bb231",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "91f4ab71-8e32-4c8f-8c39-3d89bd8effb8",
+      "type": "venta",
+      "scope": "normal",
+      "fecha": "2027-01-01",
+      "notas": "",
+      "metodo_pago": "efectivo",
+      "items": [
+        {
+          "item": "PALETA-AGUA-MARACUYA",
+          "cantidad": 1,
+          "precio": 30
+        },
+        {
+          "item": "PALETA-CREMA-CHOCOLATE",
+          "cantidad": 1,
+          "precio": 35
+        },
+        {
+          "item": "PALETA-MINI-MINI-AGUA",
+          "cantidad": 1,
+          "precio": 7
+        },
+        {
+          "item": "PALETA-MINI-MINI-CREMA",
+          "cantidad": 1,
+          "precio": 10
+        }
+      ]
+    },
+    "status": "confirmado",
+    "total": "82.00",
+    "unidades": 4
   }
 }

@@ -353,7 +353,7 @@
   {
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "stock": 29,
+    "stock": 28,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
     "control_stock": "1",
@@ -560,7 +560,7 @@
   {
     "item": "PALETA-CREMA-CHOCOLATE",
     "descripcion": "PALETA CREMA Chocolate",
-    "stock": 42,
+    "stock": 41,
     "precio": 35.0,
     "product_id": "3D836156",
     "control_stock": "1",
