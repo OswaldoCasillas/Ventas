@@ -146,7 +146,7 @@
   {
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "stock": 3,
+    "stock": 4,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
     "control_stock": "1",
@@ -155,7 +155,7 @@
   {
     "item": "PALETA-AGUA-MELON",
     "descripcion": "PALETA AGUA Melon",
-    "stock": 3,
+    "stock": 4,
     "precio": 30.0,
     "product_id": "5A40D3E3",
     "control_stock": "1",

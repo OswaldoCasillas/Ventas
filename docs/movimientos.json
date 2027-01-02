@@ -11175,5 +11175,51 @@
     "sku": "PALETA-AGUA-MANGO",
     "antes": 3,
     "despues": 4
+  },
+  "75f6553a-3f95-4c97-8e9e-416a2c58cf63": {
+    "issue": 711,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2027-01-01",
+    "hash": "a6eff30ab197cb19f42171ce12d8ac6ee0f15c58f562e1793ef063737b2962ef",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "75f6553a-3f95-4c97-8e9e-416a2c58cf63",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2027-01-01",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-AGUA-MARACUYA",
+      "modo": "delta",
+      "valor": 1
+    },
+    "status": "confirmado",
+    "stock": "4",
+    "sku": "PALETA-AGUA-MARACUYA",
+    "antes": 3,
+    "despues": 4
+  },
+  "6d577c38-f565-408c-b362-752e728458dd": {
+    "issue": 712,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2027-01-01",
+    "hash": "0a9209c9bde35d6f60cc65cb26dcc6555b14689f0708d3162398241c2cf4a7b7",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "6d577c38-f565-408c-b362-752e728458dd",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2027-01-01",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-AGUA-MELON",
+      "modo": "delta",
+      "valor": 1
+    },
+    "status": "confirmado",
+    "stock": "4",
+    "sku": "PALETA-AGUA-MELON",
+    "antes": 3,
+    "despues": 4
   }
 }
