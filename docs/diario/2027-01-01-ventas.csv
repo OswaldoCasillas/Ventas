@@ -1,4 +1,7 @@
 txn_id,fecha,item,cantidad,precio_unit,importe,issue,metodo_pago,source_id,descripcion,status,correction_ref,notas
+1abd2592-3f0f-4d09-b8f5-903a90aafde6,2027-01-01,HELADO-SIN-AZUCAR-MEGA-CONO,1,75.0,75.0,708,tarjeta,client:1abd2592-3f0f-4d09-b8f5-903a90aafde6#1,Helado Sin Azucar Mega Cono,activa,,
+1abd2592-3f0f-4d09-b8f5-903a90aafde6,2027-01-01,MALTEADA-GOURMET,3,80.0,240.0,708,tarjeta,client:1abd2592-3f0f-4d09-b8f5-903a90aafde6#2,MALTEADA Gourmet,activa,,
+1abd2592-3f0f-4d09-b8f5-903a90aafde6,2027-01-01,PALETA-SIN-AZUCAR-GROSELLA,1,45.0,45.0,708,tarjeta,client:1abd2592-3f0f-4d09-b8f5-903a90aafde6#0,PALETA SIN AZUCAR Grosella,activa,,
 23ef9f75-0be3-41af-95db-21b138845426,2027-01-01,PALETA-AGUA-LIMON,1,30.0,30.0,697,efectivo,client:23ef9f75-0be3-41af-95db-21b138845426#0,PALETA AGUA Limon,activa,,
 3abe4469-b5b7-488e-ac4a-f5662424caaf,2027-01-01,HELADO-NIEVE-MEDIO-LITRO,1,80.0,80.0,704,efectivo,client:3abe4469-b5b7-488e-ac4a-f5662424caaf#0,Helado Nieve Medio Litro,activa,,
 56761c3d-f1fb-4e86-b433-f1adbbcc5779,2027-01-01,PALETA-CREMA-PREMIUM-CAJETA,1,40.0,40.0,701,efectivo,client:56761c3d-f1fb-4e86-b433-f1adbbcc5779#0,PALETA CREMA PREMIUM Cajeta,activa,,
