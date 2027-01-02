@@ -11221,5 +11221,51 @@
     "sku": "PALETA-AGUA-MELON",
     "antes": 3,
     "despues": 4
+  },
+  "89a0de72-6afe-412c-88a8-fc1aaa098739": {
+    "issue": 713,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2027-01-01",
+    "hash": "1be54eb221c26dc32231402146b6c3201081e88d88149d76eedfc6c7c6dfd14a",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "89a0de72-6afe-412c-88a8-fc1aaa098739",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2027-01-01",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-AGUA-MARACUYA",
+      "modo": "delta",
+      "valor": 1
+    },
+    "status": "confirmado",
+    "stock": "5",
+    "sku": "PALETA-AGUA-MARACUYA",
+    "antes": 4,
+    "despues": 5
+  },
+  "fa3e8281-c0db-41bf-a2eb-bb61b8b7123a": {
+    "issue": 714,
+    "type": "ajuste",
+    "scope": "mercado",
+    "fecha": "2027-01-01",
+    "hash": "cffdf19c8de887084ebbc4b3dd3e4b13523c77f3390e87a34cbef74968dad996",
+    "payload": {
+      "version": 2,
+      "client_txn_id": "fa3e8281-c0db-41bf-a2eb-bb61b8b7123a",
+      "type": "ajuste",
+      "scope": "mercado",
+      "fecha": "2027-01-01",
+      "notas": "Entrada de piezas desde inventario",
+      "sku": "PALETA-CREMA-CAPUCHINO",
+      "modo": "delta",
+      "valor": 2
+    },
+    "status": "confirmado",
+    "stock": "4",
+    "sku": "PALETA-CREMA-CAPUCHINO",
+    "antes": 2,
+    "despues": 4
   }
 }

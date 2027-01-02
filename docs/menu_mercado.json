@@ -146,7 +146,7 @@
   {
     "item": "PALETA-AGUA-MARACUYA",
     "descripcion": "PALETA AGUA Maracuya",
-    "stock": 4,
+    "stock": 5,
     "precio": 30.0,
     "product_id": "4E1A8D0F",
     "control_stock": "1",
@@ -335,7 +335,7 @@
   {
     "item": "PALETA-CREMA-CAPUCHINO",
     "descripcion": "PALETA CREMA Capuchino",
-    "stock": 2,
+    "stock": 4,
     "precio": 40.0,
     "product_id": "13A74508",
     "control_stock": "1",
